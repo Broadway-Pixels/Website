@@ -2,6 +2,7 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, connectAuthEmulator, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendEmailVerification, sendPasswordResetEmail, reload, signOut, EmailAuthProvider, reauthenticateWithCredential, verifyBeforeUpdateEmail, deleteUser } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, doc, getDocFromServer, deleteDoc } from 'firebase/firestore';
 import { authenticateForm } from './form-auth.mjs';
+import { accountErrorMessage } from './errors.mjs';
 import { accountWidget } from './turnstile.mjs';
 import {attachTickets} from './tickets.mjs';
 import { firebaseConfig } from './config.mjs';
@@ -25,13 +26,12 @@ let creating = false, busy = false, selectedAvatar = 'goldfish';
 function selectAvatar(id){selectedAvatar=id; $('profile-avatar').src=new URL(avatarUrl(id)).pathname; for(const button of $('avatar-picker').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.avatar===id));}
 for(const item of avatars){const button=document.createElement('button');button.type='button';button.dataset.avatar=item.id;button.setAttribute('aria-label',item.label);button.innerHTML='';const img=document.createElement('img');img.src=new URL(avatarUrl(item.id)).pathname;img.alt='';img.width=64;img.height=64;button.append(img,document.createTextNode(item.label));button.onclick=()=>selectAvatar(item.id);$('avatar-picker').append(button);}
 const status = (message,error=false) => { $('status').textContent=message; $('status').classList.toggle('error',error); };
-const run = async action => {
+const run = async (action, formMode) => {
   if(busy)return;
   busy=true; document.querySelectorAll('button:not(#tickets button)').forEach(button=>button.disabled=true);
   status('Connecting…');
   try{await action();}catch(error){
-    const code=error?.code;
-    status(code==='auth/web-challenge-required'?'Complete the security check and try again.':code==='auth/web-challenge-unavailable'?'The security check is unavailable. Please try again in a moment.':code==='auth/too-many-requests'?'Too many attempts. Wait a little and try again.':code==='auth/requires-recent-login'?'For your security, sign out and sign in again before retrying.':code==='auth/network-request-failed'?'Could not connect. Check your connection and try again.':'Could not complete that request. Check your details and try again.',true);
+    status(accountErrorMessage(error?.code, formMode), true);
   }finally{busy=false;document.querySelectorAll('button:not(#tickets button)').forEach(button=>button.disabled=false);}
 };
 function mode(create){
@@ -81,7 +81,7 @@ $('login-form').onsubmit=event=>{event.preventDefault();run(async()=>{
   $('password').value='';
   if(creating){await updateProfile(user,{displayName:name,photoURL:avatarUrl('goldfish')});await render(user);try{await sendEmailVerification(user);status('Account created. Check your inbox for the verification link.');}catch{status('Account created. Use Send verification email to try sending your verification link again.');}}
   else{await render(user);status('Signed in successfully.');}
-});};
+}, creating ? 'register' : 'signin');};
 async function reset(email) {
   if (!email || (!$('email').checkValidity() && !auth.currentUser)) {
     status('Enter your email first.', true);

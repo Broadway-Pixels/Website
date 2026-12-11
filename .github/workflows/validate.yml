@@ -56,5 +56,5 @@ jobs:
           npx --no-install wrangler d1 migrations apply broadwaypixels-prod --remote --config wrangler.jsonc
           npx --no-install wrangler deploy --config wrangler.jsonc
           npx --no-install wrangler deploy --config wrangler.accounts.jsonc
-          npx --no-install wrangler deploy --config support-site/wrangler.jsonc
+          (cd support-site && ../node_modules/.bin/wrangler deploy --config wrangler.jsonc)
           node scripts/check-support-deployment.mjs

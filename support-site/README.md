@@ -7,7 +7,7 @@ The help center runs at https://support.broadwaypixels.com. The website header o
 - Edit the six FAQ answers in `faq.py`, app and music guides in `source/resources.json`, and the Themes article in `source/theme-basics.md`.
 - Keep screenshots in `assets/`. Add them to a numbered step with descriptive alt text and their native pixel dimensions. The build checks the files and indexes the article sections.
 - The published product directory is `source/published-products.json`. Keep unreleased products, private screenshots and internal review material out of this public repository.
-- Run `python3 support-site/build.py` and `python3 support-site/check.py` from the repository root. To run locally, use `npx wrangler dev --config support-site/wrangler.jsonc`. The support Worker serves only its generated `dist` folder.
+- Run `python3 support-site/build.py` and `python3 support-site/check.py` from the repository root. To run locally, run `../node_modules/.bin/wrangler dev` from `support-site/`. The support Worker serves only its generated `dist` folder.
 
 ## Accounts and tickets
 

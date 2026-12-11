@@ -52,6 +52,7 @@ test("a verified account can read its migrated thread, reply once and close it",
   const lookup = t.mock.method(globalThis,"fetch",async (url, options) => {
     assert.equal(new URL(url).origin, "https://identitytoolkit.googleapis.com");
     assert.ok(JSON.parse(options.body).idToken);
+    assert.equal(options.redirect, "manual");
     return Response.json(googleStatus === 200 ? {users:[{localId:uid,email,emailVerified:verified}]} :
       {error:{message:"INVALID_ID_TOKEN"}}, {status:googleStatus});
   });

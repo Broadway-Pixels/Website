@@ -88,7 +88,7 @@ def contents(markdown, page_url, group):
 
 
 def shell(title, path, body, description):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} | Broadway Pixels Support</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{canonical}{path}"><link rel="stylesheet" href="/assets/support.css"><script src="/assets/search.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mast-row"><a class="studio" href="https://broadwaypixels.com/" aria-label="Broadway Pixels home"><img src="/assets/brand.webp" width="106" height="59" alt="Broadway Pixels"><span>Support</span></a><nav aria-label="Main navigation"><a href="{ACCOUNT_PORTAL}#tickets">My Account</a></nav></div></header>{body}<footer><div class="wrap foot"><span>© {date.today().year} Broadway Pixels</span><a href="/contact">Contact Us</a><a href="https://broadwaypixels.com/privacy">Privacy</a></div></footer></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} | Broadway Pixels Support</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{canonical}{path}"><link rel="stylesheet" href="/assets/support.css"><script src="/assets/search.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mast-row"><a class="studio" href="https://broadwaypixels.com/" aria-label="Broadway Pixels home"><img src="/assets/brand.webp" width="106" height="59" alt="Broadway Pixels"><span>Support</span></a><nav aria-label="Main navigation"><a href="{ACCOUNT_PORTAL}#tickets">My Account</a></nav></div></header>{body}<footer><div class="wrap foot"><span>© {date.today().year} Broadway Pixels</span><a href="https://broadwaypixels.com/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div></footer></body></html>'''
 
 
 def search_form():
@@ -112,6 +112,9 @@ links = ''.join(f'<a href="{escape(url, quote=True)}">{label}</a>' for label,url
 app_rows=''.join(f'<a class="resource" href="{url}"><img src="/assets/{image}" width="46" height="46" loading="lazy" alt=""><span><small>{product}</small><strong>{name}</strong><span class="summary">{desc}</span></span></a>' for product,name,desc,url,image in app_guides)
 main=f'''<main id="main"><section class="lead"><div class="wrap"><h1>How Can We Help?</h1><p>Get help with themes, apps, and music.</p>{search_form()}<div class="shortcuts"><strong>Quick Links</strong>{links}</div></div></section><section class="results wrap" id="results" aria-labelledby="results-heading" hidden><div class="results-top"><h2 id="results-heading">Search Results</h2><button type="button" id="clear-query">Clear Search</button></div><p id="result-status" role="status"></p><a id="search-support" href="/contact" hidden>Contact Us</a><ul id="result-list"></ul></section><div class="wrap library available-guides" id="library"><section id="apps"><div class="section-title"><h2>Apps</h2></div><div>{app_rows}</div></section></div></main>'''
 (out/'index.html').write_text(shell('Help Center','/',main,'Search guides for themes, apps, and music.'))
+
+terms = (root / 'source/terms.html').read_text()
+(out / 'terms.html').write_text(shell('Terms', '/terms', terms, 'Read the terms for Fishadise, Fleeterbase, and Steady.'))
 
 from library import extend_library
 extend_library(root, out, shell, contents, inline, search_data, slug, published)

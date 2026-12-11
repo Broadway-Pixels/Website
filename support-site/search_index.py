@@ -57,6 +57,7 @@ def finalize_search(out, index, items, categories):
     for name, path in categories.items():
         members = list(dict.fromkeys(item['product'] for item in items if item['category'] == name))
         put('/' + path.strip('/'), name, 'directory', 'Help Center', category=name, text=' '.join(members))
+    put('/terms', 'Terms', 'support-guide', 'Help Center', text='Fishadise Fleeterbase Steady terms of service and use')
     put('/contact', 'Contact Us', 'support', 'Help Center', topics=['contact', 'contact support', 'support request', 'email'])
 
     put(ACCOUNT_PORTAL, 'Account Portal', 'support-guide', 'Account', topics=(

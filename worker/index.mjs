@@ -8,6 +8,7 @@ import {
   verifyDashboardCredentials,
   verifyDashboardSession,
 } from "./auth.mjs";
+import { accountAccess, isAccountAccessPath } from "../lib/account-access.mjs";
 import { verifySupportChallenge } from "../lib/support-challenge.mjs";
 import { isAllowedOrigin, isAllowedSupportOrigin, sendSupportEmails, sendTicketReply, validateDeletionRequest, validateSupportSubmission, validateTicketReply } from "../lib/support.mjs";
 import { D1Store, validatePageView } from "./store.mjs";
@@ -211,6 +212,7 @@ async function handleTicketAction(request, env, store, ticketId, action) {
 
 async function handleRequest(request, env, ctx) {
   const url = new URL(request.url);
+  if (isAccountAccessPath(url.pathname)) return accountAccess(request, env.SUPPORT_TURNSTILE_SECRET);
   if (url.pathname === "/api/internal/fleeterbase-verification") return handleFleeterbaseVerification(request, env);
   if (url.pathname === "/api/reels" || url.pathname.startsWith("/api/reels/")) {
     return handleReels(request, {

@@ -22,6 +22,7 @@ async function check() {
   assert.ok(contact.includes("<h1>Contact Us</h1>"), "Contact heading");
   assert.match(contact, /class="cf-turnstile"[^>]+data-action="support_request"/, "Ticket security check");
   assert.match(account, /<footer>.*?©\s*<time[^>]*>\d{4}<\/time> Broadway Pixels/s, "Account copyright");
+  assert.match(account, /id="account-challenge" data-sitekey="[^"]+"/, "Account Turnstile widget");
   assert.ok(themes.includes("theme-step-preview.webp"), "Illustrated theme guide");
   assert.ok(account.includes('id="tickets"'), "My Tickets");
   for (const [oldPath, newPath] of [["/faq", "/faq"], ["/contact", "/contact"]]) {

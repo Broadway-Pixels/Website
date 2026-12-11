@@ -16,6 +16,7 @@ import {
 import { resolvePublicRequest } from "./lib/routes.mjs";
 import { sitemapXml, robotsTxt } from "./lib/seo.mjs";
 import { handleReels } from "./lib/reels.mjs";
+import { accountAccess, isAccountAccessPath } from "./lib/account-access.mjs";
 import { verifySupportChallenge } from "./lib/support-challenge.mjs";
 import { isAllowedOrigin, isAllowedSupportOrigin, sendSupportEmails, sendTicketReply, validateDeletionRequest, validateSupportSubmission, validateTicketReply } from "./lib/support.mjs";
 import { createTicketId, TicketStore } from "./lib/tickets.mjs";
@@ -273,6 +274,12 @@ function handleDashboardSession(request, response) {
 
 createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
+  if (isAccountAccessPath(url.pathname)) {
+    if (["broadwaypixels.com", "www.broadwaypixels.com"].includes(url.hostname)) url.protocol = "https:";
+    const result = await accountAccess(new Request(url, {method: request.method, headers: request.headers}), process.env.SUPPORT_TURNSTILE_SECRET);
+    response.writeHead(result.status, Object.fromEntries(result.headers));
+    return response.end(await result.text());
+  }
   if (url.pathname === "/api/reels" || url.pathname.startsWith("/api/reels/")) {
     try {
       const result = await handleReels(new Request(url, { method: request.method }));

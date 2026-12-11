@@ -1,6 +1,8 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, initializeRecaptchaConfig, connectAuthEmulator, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendEmailVerification, sendPasswordResetEmail, reload, signOut, EmailAuthProvider, reauthenticateWithCredential, verifyBeforeUpdateEmail, deleteUser } from 'firebase/auth';
+import { getAuth, connectAuthEmulator, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendEmailVerification, sendPasswordResetEmail, reload, signOut, EmailAuthProvider, reauthenticateWithCredential, verifyBeforeUpdateEmail, deleteUser } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, doc, getDocFromServer, deleteDoc } from 'firebase/firestore';
+import { authenticateForm } from './form-auth.mjs';
+import { accountWidget } from './turnstile.mjs';
 import {attachTickets} from './tickets.mjs';
 import { firebaseConfig } from './config.mjs';
 import { avatars, avatarId, avatarUrl } from './avatars.mjs';
@@ -14,10 +16,10 @@ if (testing) {
 }
 const $ = id => document.getElementById(id);
 $('copyright-year').textContent = String(new Date().getFullYear());
-const recaptchaReady = testing ? Promise.resolve() : initializeRecaptchaConfig(auth).catch(() => {
-  // Firebase can still retry the challenge on demand if preloading failed.
-  console.warn('Unable to preload the account security check.');
-});
+const challenge = accountWidget($('account-challenge'), $('challenge-help'), $('retry-challenge'));
+function showChallenge() {
+  if (!testing) void challenge.show(creating ? 'account_register' : 'account_signin');
+}
 const setTicketUser = attachTickets();
 let creating = false, busy = false, selectedAvatar = 'goldfish';
 function selectAvatar(id){selectedAvatar=id; $('profile-avatar').src=new URL(avatarUrl(id)).pathname; for(const button of $('avatar-picker').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.avatar===id));}
@@ -29,11 +31,11 @@ const run = async action => {
   status('Connecting…');
   try{await action();}catch(error){
     const code=error?.code;
-    status(code==='auth/too-many-requests'?'Too many attempts. Wait a little and try again.':code==='auth/requires-recent-login'?'For your security, sign out and sign in again before retrying.':code==='auth/network-request-failed'?'Could not connect. Check your connection and try again.':'Could not complete that request. Check your details and try again.',true);
+    status(code==='auth/web-challenge-required'?'Complete the security check and try again.':code==='auth/web-challenge-unavailable'?'The security check is unavailable. Please try again in a moment.':code==='auth/too-many-requests'?'Too many attempts. Wait a little and try again.':code==='auth/requires-recent-login'?'For your security, sign out and sign in again before retrying.':code==='auth/network-request-failed'?'Could not connect. Check your connection and try again.':'Could not complete that request. Check your details and try again.',true);
   }finally{busy=false;document.querySelectorAll('button:not(#tickets button)').forEach(button=>button.disabled=false);}
 };
 function mode(create){
-  creating=create; $('name-row').hidden=!create; $('new-name').required=create;
+  creating=create; showChallenge(); $('name-row').hidden=!create; $('new-name').required=create;
   $('password-help').hidden=!create; $('create-terms').hidden=!create;
   $('password').minLength=create?8:1; $('password').autocomplete=create?'new-password':'current-password';
   $('login-submit').textContent=create?'Create Account':'Sign In';
@@ -42,6 +44,7 @@ function mode(create){
 }
 async function render(user){
   $('guest').hidden=!!user; $('member').hidden=!user;
+  if (user) challenge.hide(); else showChallenge();
   setTicketUser(user);
   if(!user){$('player-name').value='';$('save-status').textContent='';return;}
   $('player-name').value=user.displayName||'';
@@ -65,18 +68,25 @@ $('sign-in-mode').onclick=()=>mode(false);$('create-mode').onclick=()=>mode(true
 $('login-form').onsubmit=event=>{event.preventDefault();run(async()=>{
   const email=$('email').value.trim(),password=$('password').value,name=$('new-name').value.trim();
   if(creating&&(!name||password.length<8)){status('Enter a username and a password of at least 8 characters.',true);return;}
-  await recaptchaReady;
-  const result=creating?await createUserWithEmailAndPassword(auth,email,password):await signInWithEmailAndPassword(auth,email,password);
+  let user;
+  if (testing) {
+    const operation = creating ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
+    user = (await operation(auth, email, password)).user;
+  } else {
+    const token = challenge.token();
+    if (!token) { status('Complete the security check to continue.', true); return; }
+    try { user = await authenticateForm(auth, email, password, creating, token); }
+    finally { challenge.reset(); }
+  }
   $('password').value='';
-  if(creating){await updateProfile(result.user,{displayName:name,photoURL:avatarUrl('goldfish')});await render(result.user);try{await sendEmailVerification(result.user);status('Account created. Check your inbox for the verification link.');}catch{status('Account created. Use Send verification email to try sending your verification link again.');}}
-  else{await render(result.user);status('Signed in successfully.');}
+  if(creating){await updateProfile(user,{displayName:name,photoURL:avatarUrl('goldfish')});await render(user);try{await sendEmailVerification(user);status('Account created. Check your inbox for the verification link.');}catch{status('Account created. Use Send verification email to try sending your verification link again.');}}
+  else{await render(user);status('Signed in successfully.');}
 });};
 async function reset(email) {
   if (!email || (!$('email').checkValidity() && !auth.currentUser)) {
     status('Enter your email first.', true);
     return;
   }
-  await recaptchaReady;
   await sendPasswordResetEmail(auth, email);
   status('If this email has an account, a password reset link is on its way.');
 }
@@ -89,7 +99,6 @@ $('refresh-account').onclick=()=>run(async()=>{await reload(auth.currentUser);aw
 async function reauthenticate(password) {
   const user = auth.currentUser;
   if (!user?.email) throw new Error('No email login');
-  await recaptchaReady;
   await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
   return user;
 }

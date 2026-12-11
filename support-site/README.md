@@ -17,7 +17,7 @@ For authentication or ticket changes, review `lib/customer-tickets.mjs`, `worker
 
 The support and deletion forms use the Broadway Pixels Support Turnstile widget. Store its secret as `SUPPORT_TURNSTILE_SECRET` on the main website Worker. Both handlers validate the response with Cloudflare before sending email or recording the ticket.
 
-My Account loads Firebase reCAPTCHA Enterprise for email sign-in, registration, and password resets. The shared Firebase project uses audit mode, which records assessments and allows sign-in to continue. Verify successful sign-ins and assessments from My Account and the supported Fishadise clients before enabling enforcement.
+My Account uses the same managed Cloudflare Turnstile widget on its guest sign-in and registration forms. The website Worker checks a single-use token against the exact hostname and form action before directing the Firebase SDK to Google. Password resets, existing sessions, and game sign-ins use Firebase directly. The shared Firebase project also uses reCAPTCHA Enterprise in audit mode. Verify successful sign-ins and assessments from My Account and the supported Fishadise clients before enabling enforcement.
 
 ## Production releases
 

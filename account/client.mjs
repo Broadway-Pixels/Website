@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, connectAuthEmulator, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendEmailVerification, sendPasswordResetEmail, reload, signOut, EmailAuthProvider, reauthenticateWithCredential, verifyBeforeUpdateEmail, deleteUser } from 'firebase/auth';
+import { getAuth, initializeRecaptchaConfig, connectAuthEmulator, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendEmailVerification, sendPasswordResetEmail, reload, signOut, EmailAuthProvider, reauthenticateWithCredential, verifyBeforeUpdateEmail, deleteUser } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, doc, getDocFromServer, deleteDoc } from 'firebase/firestore';
 import {attachTickets} from './tickets.mjs';
 import { firebaseConfig } from './config.mjs';
@@ -13,6 +13,11 @@ if (testing) {
   connectFirestoreEmulator(db,'127.0.0.1',18080);
 }
 const $ = id => document.getElementById(id);
+$('copyright-year').textContent = String(new Date().getFullYear());
+const recaptchaReady = testing ? Promise.resolve() : initializeRecaptchaConfig(auth).catch(() => {
+  // Firebase can still retry the challenge on demand if preloading failed.
+  console.warn('Unable to preload the account security check.');
+});
 const setTicketUser = attachTickets();
 let creating = false, busy = false, selectedAvatar = 'goldfish';
 function selectAvatar(id){selectedAvatar=id; $('profile-avatar').src=new URL(avatarUrl(id)).pathname; for(const button of $('avatar-picker').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.avatar===id));}
@@ -60,18 +65,33 @@ $('sign-in-mode').onclick=()=>mode(false);$('create-mode').onclick=()=>mode(true
 $('login-form').onsubmit=event=>{event.preventDefault();run(async()=>{
   const email=$('email').value.trim(),password=$('password').value,name=$('new-name').value.trim();
   if(creating&&(!name||password.length<8)){status('Enter a username and a password of at least 8 characters.',true);return;}
+  await recaptchaReady;
   const result=creating?await createUserWithEmailAndPassword(auth,email,password):await signInWithEmailAndPassword(auth,email,password);
   $('password').value='';
   if(creating){await updateProfile(result.user,{displayName:name,photoURL:avatarUrl('goldfish')});await render(result.user);try{await sendEmailVerification(result.user);status('Account created. Check your inbox for the verification link.');}catch{status('Account created. Use Send verification email to try sending your verification link again.');}}
   else{await render(result.user);status('Signed in successfully.');}
 });};
-async function reset(email){if(!email||!$('email').checkValidity()&&!auth.currentUser){status('Enter your email first.',true);return;}await sendPasswordResetEmail(auth,email);status('If this email has an account, a password reset link is on its way.');}
+async function reset(email) {
+  if (!email || (!$('email').checkValidity() && !auth.currentUser)) {
+    status('Enter your email first.', true);
+    return;
+  }
+  await recaptchaReady;
+  await sendPasswordResetEmail(auth, email);
+  status('If this email has an account, a password reset link is on its way.');
+}
 $('reset-password').onclick=()=>run(()=>reset($('email').value.trim()));
 $('member-reset').onclick=()=>run(()=>reset(auth.currentUser.email));
 $('sign-out').onclick=()=>run(async()=>{await signOut(auth);document.querySelectorAll('input').forEach(input=>{input.value='';if(input.type==='checkbox')input.checked=false;});status('Signed out.');});
 $('profile-form').onsubmit=event=>{event.preventDefault();run(async()=>{const name=$('player-name').value.trim();if(!name||name.length>32){status('Use a username of 1–32 characters.',true);return;}await updateProfile(auth.currentUser,{displayName:name,photoURL:avatarUrl(selectedAvatar)});status('Profile saved. Your fish icon will update in Fishadise when it reconnects.');});};
 $('verify-email').onclick=()=>run(async()=>{await sendEmailVerification(auth.currentUser);status('Check your email for a verification link.');});
 $('refresh-account').onclick=()=>run(async()=>{await reload(auth.currentUser);await auth.currentUser.getIdToken(true);await render(auth.currentUser);status('Account refreshed.');});
-async function reauthenticate(password){const user=auth.currentUser;if(!user?.email)throw new Error('No email login');await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,password));return user;}
+async function reauthenticate(password) {
+  const user = auth.currentUser;
+  if (!user?.email) throw new Error('No email login');
+  await recaptchaReady;
+  await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+  return user;
+}
 $('email-form').onsubmit=event=>{event.preventDefault();run(async()=>{const user=await reauthenticate($('email-password').value);await verifyBeforeUpdateEmail(user,$('updated-email').value.trim());$('email-password').value='';status('Check your new inbox for a verification link. Your sign-in email changes after verification.');});};
 $('delete-form').onsubmit=event=>{event.preventDefault();run(async()=>{if(!$('delete-confirm').checked)return;const user=await reauthenticate($('delete-password').value);await deleteDoc(doc(db,'players',user.uid,'saves','main'));await deleteUser(user);$('delete-password').value='';$('delete-confirm').checked=false;status('Account and cloud save deleted.');});};

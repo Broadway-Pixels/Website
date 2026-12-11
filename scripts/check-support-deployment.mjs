@@ -20,6 +20,8 @@ async function check() {
   assert.ok(support.includes('href="' + site + '/" aria-label="Broadway Pixels home"'), "Support logo");
   assert.ok(support.includes('href="' + site + '/account#tickets">My Account'), "Ticket portal link");
   assert.ok(contact.includes("<h1>Contact Us</h1>"), "Contact heading");
+  assert.match(contact, /class="cf-turnstile"[^>]+data-action="support_request"/, "Ticket security check");
+  assert.match(account, /<footer>.*?©\s*<time[^>]*>\d{4}<\/time> Broadway Pixels/s, "Account copyright");
   assert.ok(themes.includes("theme-step-preview.webp"), "Illustrated theme guide");
   assert.ok(account.includes('id="tickets"'), "My Tickets");
   for (const [oldPath, newPath] of [["/faq", "/faq"], ["/contact", "/contact"]]) {

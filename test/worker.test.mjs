@@ -12,6 +12,7 @@ import {
 import { normalizeTrafficSource, validatePageView } from "../worker/store.mjs";
 import { verifySupportChallenge } from "../lib/support-challenge.mjs";
 import { handleRequest } from "../worker/index.mjs";
+import supportSite from "../support-site/worker.mjs";
 
 const env = {
   DASHBOARD_USERNAME: "broadwaypixels",
@@ -109,6 +110,36 @@ test("deletion requests create a dedicated ticket and notification", async (t) =
   assert.equal(tickets[1][4], "Website");
   assert.match(emails[2].subject, /\[Deletion Requests\] Website/);
   assert.match(emails[3].text, /Game or website: Website/);
+});
+
+test("the public ticket route requires a valid CAPTCHA before it sends mail or saves a ticket", async t => {
+  const origin = "https://support.broadwaypixels.com";
+  const website = {
+    SUPPORT_FORM_ORIGIN: origin,
+    SUPPORT_TURNSTILE_SECRET: "test-only",
+    DB: {
+      prepare(sql) {
+        assert.match(sql, /INSERT INTO rate_limits/i);
+        return { bind: () => ({ first: async () => ({count: 1}) }) };
+      },
+    },
+  };
+  const provider = t.mock.method(globalThis, "fetch", async (url) => {
+    assert.equal(url, "https://challenges.cloudflare.com/turnstile/v0/siteverify");
+    return Response.json({success: false});
+  });
+  const ticket = {name: "Test User", email: "support@example.test", project: "General",
+    topic: "Help", message: "This is a local form validation test.", requestId: "example-request-id"};
+  for (const challengeToken of [undefined, "expired-test-response"]) {
+    const request = new Request(origin + "/api/support", {
+      method: "POST", headers: {Origin: origin, "Content-Type": "application/json"},
+      body: JSON.stringify({...ticket, challengeToken}),
+    });
+    const response = await supportSite.fetch(request, {TICKETS: {fetch: req => handleRequest(req, website)}});
+    assert.equal(response.status, 403);
+    assert.equal((await response.json()).message, "Complete the security check and try again.");
+  }
+  assert.equal(provider.mock.callCount(), 1);
 });
 
 test("support verification requires the form hostname and action from Cloudflare", async t => {

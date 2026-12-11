@@ -17,6 +17,8 @@ For authentication or ticket changes, review `lib/customer-tickets.mjs`, `worker
 
 The support and deletion forms use the Broadway Pixels Support Turnstile widget. Store its secret as `SUPPORT_TURNSTILE_SECRET` on the main website Worker. Both handlers validate the response with Cloudflare before sending email or recording the ticket.
 
+My Account loads Firebase reCAPTCHA Enterprise for email sign-in, registration, and password resets. The shared Firebase project uses audit mode, which records assessments and allows sign-in to continue. Verify successful sign-ins and assessments from My Account and the supported Fishadise clients before enabling enforcement.
+
 ## Production releases
 
 The website validation workflow runs tests and builds on pushes and pull requests. A successful push to main deploys the main website, the account portal and the support Worker. Production deployments run one at a time. Apply schema changes with backwards-compatible migrations so that the previous version of the website can serve requests during deployment.

@@ -1,21 +1,32 @@
+function loadTurnstile() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    const timer = setTimeout(failed, 15000);
+    function failed() {
+      clearTimeout(timer);
+      script.remove();
+      reject(new Error('Turnstile unavailable'));
+    }
+    window.onAccountTurnstileLoad = () => {
+      clearTimeout(timer);
+      if (typeof window.turnstile?.render === 'function') resolve();
+      else failed();
+    };
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onAccountTurnstileLoad';
+    script.onerror = failed;
+    document.head.append(script);
+  });
+}
+
 export function accountWidget(container, help, retry) {
   let action, scriptReady, widget;
   async function show(nextAction) {
     if (action === nextAction && widget != null) return;
     action = nextAction;
     remove();
-    help.textContent = '';
+    help.textContent = 'Loading security check…';
     retry.hidden = true;
-    if (!scriptReady) {
-      scriptReady = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        const failed = () => { script.remove(); reject(new Error('Turnstile unavailable')); };
-        script.onload = () => { if (window.turnstile?.ready) window.turnstile.ready(resolve); else failed(); };
-        script.onerror = failed;
-        document.head.append(script);
-      });
-    }
+    scriptReady ??= loadTurnstile();
     try {
       await scriptReady;
     } catch {
@@ -25,6 +36,7 @@ export function accountWidget(container, help, retry) {
     }
     if (action !== nextAction || widget != null) return;
     try {
+      help.textContent = '';
       widget = window.turnstile.render(container, {
         sitekey: container.dataset.sitekey, action, size: container.clientWidth < 300 ? 'compact' : 'flexible',
         callback: () => { help.textContent = ''; retry.hidden = true; },

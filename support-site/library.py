@@ -17,13 +17,22 @@ DESCRIPTIONS = {
 SUPPORT_CATEGORIES = {'Themes': ('Themes',), 'Apps': ('Apps',), 'Music': ()}
 
 
-def extend_library(root, out, shell, contents, inline, index, slug, published):
+def extend_library(root, out, shell, contents, inline, index, slug, published, preview_brightline):
     docs=out/'docs';docs.mkdir(exist_ok=True)
     home=out/'index.html'
     home_html=home.read_text()
     resources_file=root/'source/resources.json'
     supplied=json.loads(resources_file.read_text()) if resources_file.exists() else []
     if isinstance(supplied,dict): supplied=supplied['resources']
+    preview_guide = None
+    if preview_brightline:
+        preview_guide = {
+            'slug': 'brightline', 'title': 'Brightline', 'category': 'Themes', 'product': 'Brightline',
+            'theme_version': '1.0.0', 'summary': 'Install the theme, add your logo, and show condition grades and technical specifications on your products.',
+            'topics': ['Brightline', 'electronics', 'theme setup', 'logo', 'refurbished', 'specifications'],
+            'body': (root / 'source/brightline/guide.md').read_text(),
+        }
+        supplied.append(preview_guide)
     all_items = []
     for entry in supplied:
         if not re.fullmatch(r'[a-z0-9-]+', entry['slug']):
@@ -35,7 +44,7 @@ def extend_library(root, out, shell, contents, inline, index, slug, published):
             raise ValueError('Unknown resource category: ' + entry['category'])
         body=entry.get('body','').strip()
         is_public = entry['category'] == 'Music' or entry['product'] in published
-        if not is_public:
+        if not is_public and entry is not preview_guide:
             continue
         kind = 'Product Guide'
         if '/projects#' in entry.get('source_url',''):
@@ -50,7 +59,8 @@ def extend_library(root, out, shell, contents, inline, index, slug, published):
         source_link=f'<p class="source-link"><a href="{escape(source,quote=True)}">{source_label}</a></p>' if source and source.startswith('https://') else ''
         side=f'<aside><details class="toc"><summary>On This Page</summary><ol>{toc}</ol></details></aside>' if toc else ''
         subtitle = 'Theme Version ' + escape(entry['theme_version']) if entry.get('theme_version') else escape(entry['product'])
-        content=f'''<main id="main"><div class="wrap guide"><nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Help Center</a> / <a href="/{CATEGORIES[entry['category']]}">{escape(entry['category'])}</a></nav><header class="guide-head"><div><h1>{escape(entry['title'])}</h1><p>{subtitle}</p></div></header><div class="reading {'single' if not toc else ''}">{side}<article><p>{escape(entry['summary'])}</p>{fragment}{source_link}<p><a href="/contact?product={quote(entry['product'])}">Get Product Support</a></p></article></div></div></main>'''
+        support_query = 'category=Themes' if not is_public else 'product=' + quote(entry['product'])
+        content=f'''<main id="main"><div class="wrap guide"><nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Help Center</a> / <a href="/{CATEGORIES[entry['category']]}">{escape(entry['category'])}</a></nav><header class="guide-head"><div><h1>{escape(entry['title'])}</h1><p>{subtitle}</p></div></header><div class="reading {'single' if not toc else ''}">{side}<article><p>{escape(entry['summary'])}</p>{fragment}{source_link}<p><a href="/contact?{support_query}">Get Product Support</a></p></article></div></div></main>'''
         (docs / (entry['slug'] + '.html')).write_text(shell(entry['title'], url, content, entry['summary']))
         index.extend(found)
         entry={**entry,'url':url};all_items.append(entry)
@@ -71,8 +81,9 @@ def extend_library(root, out, shell, contents, inline, index, slug, published):
             continue
         rows=''
         for product in dict.fromkeys(e['product'] for e in group):
-            product_rows=''.join(row(entry) for entry in group if entry['product']==product)
-            if product == name:
+            product_entries = [entry for entry in group if entry['product'] == product]
+            product_rows = ''.join(row(entry) for entry in product_entries)
+            if product == name or (len(product_entries) == 1 and product_entries[0]['title'] == product):
                 rows += product_rows
             else:
                 rows += f'<section class="product-guides" id="{slug(product)}"><h2>{escape(product)}</h2>{product_rows}</section>'
@@ -91,7 +102,7 @@ def extend_library(root, out, shell, contents, inline, index, slug, published):
     home_html=home_html.replace('</main>','<section class="wrap help-strip"><div><h2>Need a Hand?</h2><p>Choose a category and tell us what you need help with.</p></div><a href="/contact">Contact Us</a></section></main>');home.write_text(home_html)
     picker = {}
     for category, source_categories in SUPPORT_CATEGORIES.items():
-        products = sorted({item['product'] for item in all_items if item['category'] in source_categories}, key=str.casefold)
+        products = sorted({item['product'] for item in all_items if item['category'] in source_categories and item['product'] in published}, key=str.casefold)
         picker[category] = {'products': products, 'reasons': reasons_for(category)}
     picker['Account Deletion'] = {'products': [], 'reasons': []}
     category_options = ''.join(f'<option>{escape(name)}</option>' for name in picker)

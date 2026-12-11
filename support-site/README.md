@@ -9,6 +9,8 @@ The help center runs at https://support.broadwaypixels.com. The website header o
 - The published product directory is `source/published-products.json`. Keep unreleased products, private screenshots and internal review material out of this public repository.
 - Run `python3 support-site/build.py` and `python3 support-site/check.py` from the repository root. To run locally, run `../node_modules/.bin/wrangler dev` from `support-site/`. The support Worker serves only its generated `dist` folder.
 
+For a private Brightline review, run `python3 support-site/build.py --preview-brightline` and `python3 support-site/check.py --preview-brightline`. The review build is in `support-site/dist-preview/`. The production build uses `dist/`. The guide and its editor screenshots are kept in `source/brightline/` in the local review checkout.
+
 ## Accounts and tickets
 
 The support form sends requests through its service binding to the website Worker. My Account uses the existing Firebase sign-in. Customers must verify the address used on their request before it appears. Each claimed ticket is then tied to the account ID. Customers can read staff replies, send replies and close their own tickets. Support staff can see customer replies in the existing dashboard.

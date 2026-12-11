@@ -15,3 +15,4 @@ node_modules/
 /firestore-debug.log
 
 /account-navigation.js
+/support-site/dist-preview/

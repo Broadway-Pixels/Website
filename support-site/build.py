@@ -1,4 +1,5 @@
 """Build the public help center and its search index."""
+import argparse
 from datetime import date
 from pathlib import Path
 from html import escape
@@ -7,8 +8,12 @@ import re
 from shutil import copyfile, rmtree
 from account_help import ACCOUNT_PORTAL, PASSWORD_RESET
 
+parser = argparse.ArgumentParser()
+parser.add_argument('--preview-brightline', action='store_true', help='Include the unpublished Brightline guide in this local build.')
+preview_brightline = parser.parse_args().preview_brightline
+
 root = Path(__file__).resolve().parent
-out = root / 'dist'
+out = root / ('dist-preview' if preview_brightline else 'dist')
 if out.exists():
     rmtree(out)
 assets = out / 'assets'
@@ -16,6 +21,9 @@ assets.mkdir(parents=True)
 for asset in (root / 'assets').iterdir():
     if asset.is_file():
         copyfile(asset, assets / asset.name)
+if preview_brightline:
+    for image in (root / 'source/brightline').glob('brightline-step-*.webp'):
+        copyfile(image, assets / image.name)
 copyfile(root / 'submit.mjs', assets / 'submit.mjs')
 copyfile(root / '_headers', out / '_headers')
 canonical = 'https://support.broadwaypixels.com'
@@ -51,7 +59,7 @@ def contents(markdown, page_url, group):
                 entries[-1]['text'] += ' ' + re.sub(r'<[^>]+>', ' ', example)
             continue
         # An indented screenshot belongs to the preceding numbered step.
-        image = re.fullmatch(r'!\[([^\]]+)\]\(/assets/((?:doggy|kitty|theme)-step-[a-z0-9-]+\.webp) (\d+)x(\d+)\)', line)
+        image = re.fullmatch(r'!\[([^\]]+)\]\(/assets/((?:brightline|doggy|kitty|theme)-step-[a-z0-9-]+\.webp) (\d+)x(\d+)\)', line)
         if image and current_list == 'ol':
             alt, filename, width, height = image.groups()
             if not (assets / filename).is_file():
@@ -114,4 +122,4 @@ main=f'''<main id="main"><section class="lead"><div class="wrap"><h1>How Can We 
 (out/'index.html').write_text(shell('Help Center','/',main,'Search guides for themes, apps, and music.'))
 
 from library import extend_library
-extend_library(root, out, shell, contents, inline, search_data, slug, published)
+extend_library(root, out, shell, contents, inline, search_data, slug, published, preview_brightline)

@@ -1,10 +1,14 @@
 """Check the release build, including every indexed destination and illustrated step."""
 import json
+import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
-dist = Path(__file__).resolve().parent / "dist"
+parser = argparse.ArgumentParser()
+parser.add_argument('--preview-brightline', action='store_true')
+preview_brightline = parser.parse_args().preview_brightline
+dist = Path(__file__).resolve().parent / ('dist-preview' if preview_brightline else 'dist')
 
 
 class Document(HTMLParser):
@@ -54,4 +58,12 @@ assert "/faq" in docs["/"].links
 assert "https://broadwaypixels.com/account" in docs["/"].links
 assert "https://broadwaypixels.com/" in docs["/"].links
 assert len([image for image in docs["/themes"].images if image.get("class") == "guide-step"]) == 2
+guide_url = '/docs/brightline'
+assert (guide_url in docs) == preview_brightline
+assert (guide_url in docs['/themes'].links) == preview_brightline
+assert any(item['url'] == guide_url for item in index) == preview_brightline
+if preview_brightline:
+    assert len([image for image in docs[guide_url].images if image.get('class') == 'guide-step']) == 4
+else:
+    assert not list((dist / 'assets').glob('brightline-step-*'))
 print(f"Verified {len(docs)} help pages and {len(index)} search destinations.")

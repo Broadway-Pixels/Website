@@ -31,7 +31,7 @@ function mode(create){
   creating=create; $('name-row').hidden=!create; $('new-name').required=create;
   $('password-help').hidden=!create; $('create-terms').hidden=!create;
   $('password').minLength=create?8:1; $('password').autocomplete=create?'new-password':'current-password';
-  $('login-submit').textContent=create?'Create account':'Sign in';
+  $('login-submit').textContent=create?'Create Account':'Sign In';
   $('reset-password').hidden=create;
   for(const [id,selected] of [['create-mode',create],['sign-in-mode',!create]]) { $(id).classList.toggle('selected',selected);$(id).setAttribute('aria-pressed',String(selected)); }
 }
@@ -62,7 +62,7 @@ $('login-form').onsubmit=event=>{event.preventDefault();run(async()=>{
   if(creating&&(!name||password.length<8)){status('Enter a username and a password of at least 8 characters.',true);return;}
   const result=creating?await createUserWithEmailAndPassword(auth,email,password):await signInWithEmailAndPassword(auth,email,password);
   $('password').value='';
-  if(creating){await updateProfile(result.user,{displayName:name,photoURL:avatarUrl('goldfish')});await render(result.user);try{await sendEmailVerification(result.user);status('Account created. Check your email to verify your address.');}catch{status('Account created. Use Send verification email to try sending your verification link again.');}}
+  if(creating){await updateProfile(result.user,{displayName:name,photoURL:avatarUrl('goldfish')});await render(result.user);try{await sendEmailVerification(result.user);status('Account created. Check your inbox for the verification link.');}catch{status('Account created. Use Send verification email to try sending your verification link again.');}}
   else{await render(result.user);status('Signed in successfully.');}
 });};
 async function reset(email){if(!email||!$('email').checkValidity()&&!auth.currentUser){status('Enter your email first.',true);return;}await sendPasswordResetEmail(auth,email);status('If this email has an account, a password reset link is on its way.');}
@@ -73,5 +73,5 @@ $('profile-form').onsubmit=event=>{event.preventDefault();run(async()=>{const na
 $('verify-email').onclick=()=>run(async()=>{await sendEmailVerification(auth.currentUser);status('Check your email for a verification link.');});
 $('refresh-account').onclick=()=>run(async()=>{await reload(auth.currentUser);await auth.currentUser.getIdToken(true);await render(auth.currentUser);status('Account refreshed.');});
 async function reauthenticate(password){const user=auth.currentUser;if(!user?.email)throw new Error('No email login');await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,password));return user;}
-$('email-form').onsubmit=event=>{event.preventDefault();run(async()=>{const user=await reauthenticate($('email-password').value);await verifyBeforeUpdateEmail(user,$('updated-email').value.trim());$('email-password').value='';status('Check your new inbox for a verification link. Your address changes after verification.');});};
+$('email-form').onsubmit=event=>{event.preventDefault();run(async()=>{const user=await reauthenticate($('email-password').value);await verifyBeforeUpdateEmail(user,$('updated-email').value.trim());$('email-password').value='';status('Check your new inbox for a verification link. Your sign-in email changes after verification.');});};
 $('delete-form').onsubmit=event=>{event.preventDefault();run(async()=>{if(!$('delete-confirm').checked)return;const user=await reauthenticate($('delete-password').value);await deleteDoc(doc(db,'players',user.uid,'saves','main'));await deleteUser(user);$('delete-password').value='';$('delete-confirm').checked=false;status('Account and cloud save deleted.');});};

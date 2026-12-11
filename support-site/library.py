@@ -59,7 +59,8 @@ def extend_library(root, out, shell, contents, inline, index, slug, published, p
         side=f'<aside><details class="toc"><summary>On This Page</summary><ol>{toc}</ol></details></aside>' if toc else ''
         subtitle = 'Theme Version ' + escape(entry['theme_version']) if entry.get('theme_version') else escape(entry['product'])
         support_query = 'category=Themes' if not is_public else 'product=' + quote(entry['product'])
-        content=f'''<main id="main"><div class="wrap guide"><nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Help Center</a> / <a href="/{CATEGORIES[entry['category']]}">{escape(entry['category'])}</a></nav><header class="guide-head"><div><h1>{escape(entry['title'])}</h1><p>{subtitle}</p></div></header><div class="reading {'single' if not toc else ''}">{side}<article><p>{escape(entry['summary'])}</p>{fragment}{source_link}<p><a href="/contact?{support_query}">Get Product Support</a></p></article></div></div></main>'''
+        support_link = f'<p><a href="/contact?{support_query}">Get Product Support</a></p>' if entry.get('show_support_link', True) else ''
+        content=f'''<main id="main"><div class="wrap guide"><nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Help Center</a> / <a href="/{CATEGORIES[entry['category']]}">{escape(entry['category'])}</a></nav><header class="guide-head"><div><h1>{escape(entry['title'])}</h1><p>{subtitle}</p></div></header><div class="reading {'single' if not toc else ''}">{side}<article><p>{escape(entry['summary'])}</p>{fragment}{source_link}{support_link}</article></div></div></main>'''
         listed = is_public or (is_brightline and preview_brightline)
         (docs / (entry['slug'] + '.html')).write_text(shell(entry['title'], url, content, entry['summary'], noindex=not is_public))
         if not listed:

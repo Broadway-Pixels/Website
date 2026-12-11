@@ -56,7 +56,7 @@ form.addEventListener("submit", async event => {
     }
     status.textContent = "Request received. Your ticket number is " + result.ticketId + ".";
     const tickets = document.createElement("a");
-    tickets.href = "https://broadwaypixels.com/account#tickets";
+    tickets.href = "https://broadwaypixels.com/account";
     tickets.textContent = "View my tickets";
     status.append(" ", tickets);
     if (JSON.stringify(requestDetails()) === snapshot) {

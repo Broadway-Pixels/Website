@@ -18,7 +18,7 @@ async function check() {
   assert.ok(home.includes('href="' + help + '/">Support</a>'), "Homepage support link");
   assert.ok(support.includes('href="/faq"><strong>Music</strong>'), "Music category");
   assert.ok(support.includes('href="' + site + '/" aria-label="Broadway Pixels home"'), "Support logo");
-  assert.ok(support.includes('href="' + site + '/account#tickets">My Account'), "Ticket portal link");
+  assert.ok(support.includes('href="' + site + '/account">My Account'), "Ticket portal link");
   assert.ok(contact.includes("<h1>Contact Us</h1>"), "Contact heading");
   assert.match(contact, /class="cf-turnstile"[^>]+data-action="support_request"/, "Ticket security check");
   assert.match(account, /<footer>.*?©\s*<time[^>]*>\d{4}<\/time> Broadway Pixels/s, "Account copyright");

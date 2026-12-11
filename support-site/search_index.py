@@ -36,7 +36,7 @@ def finalize_search(out, index, items, categories):
     records = {}
 
     def put(url, title, kind, group, text='', product='', category='', topics=()):
-        if url not in ('https://broadwaypixels.com/terms', ACCOUNT_PORTAL, PASSWORD_RESET, ACCOUNT_PORTAL + '#tickets'):
+        if url not in ('https://broadwaypixels.com/terms', ACCOUNT_PORTAL, PASSWORD_RESET):
             url = local_url(url)
         if not url:
             return
@@ -60,10 +60,9 @@ def finalize_search(out, index, items, categories):
     put('https://broadwaypixels.com/terms', 'Terms of Use', 'support-guide', 'Broadway Pixels', text='website account support music products terms')
     put('/contact', 'Contact Us', 'support', 'Help Center', topics=['contact', 'contact support', 'support request', 'email'])
 
-    put(ACCOUNT_PORTAL, 'Account Portal', 'support-guide', 'Account', topics=(
-        'account', 'profile', 'password', 'sign in', 'login', 'cannot log in', 'cannot sign in', 'locked out'))
-    put(ACCOUNT_PORTAL + '#tickets', 'My Tickets', 'support-guide', 'My Account',
-        topics=('my tickets', 'support tickets', 'reply to a ticket', 'close a ticket', 'ticket status'))
+    put(ACCOUNT_PORTAL, 'My Account', 'support-guide', 'Account', topics=(
+        'account', 'account portal', 'profile', 'password', 'sign in', 'login', 'cannot log in', 'cannot sign in', 'locked out',
+        'my tickets', 'support tickets', 'reply to a ticket', 'close a ticket', 'ticket status'))
     put(PASSWORD_RESET, 'Reset Password', 'support-guide', 'Account Portal',
         topics=('forgot password', 'forgotten password', 'password reset', 'recover password'))
     put('/contact#account-deletion', 'Account Deletion', 'support-guide', 'Contact Us',

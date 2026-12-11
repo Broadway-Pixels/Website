@@ -51,7 +51,7 @@ for route, doc in docs.items():
         if not url.scheme and url.path.startswith("/"):
             assert path_file(url.path).is_file(), (route, link)
 assert "/faq" in docs["/"].links
-assert "https://broadwaypixels.com/account#tickets" in docs["/"].links
+assert "https://broadwaypixels.com/account" in docs["/"].links
 assert "https://broadwaypixels.com/" in docs["/"].links
 assert len([image for image in docs["/themes"].images if image.get("class") == "guide-step"]) == 2
 print(f"Verified {len(docs)} help pages and {len(index)} search destinations.")

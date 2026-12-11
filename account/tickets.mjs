@@ -18,6 +18,20 @@ export function attachTickets() {
   const status = byId('ticket-status');
   const reply = byId('ticket-reply');
   let session;
+  let focusTickets = false;
+
+  function handleTicketBookmark() {
+    focusTickets = location.hash === '#tickets';
+    if (!focusTickets) return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    if (session) {
+      byId('tickets').focus();
+      focusTickets = false;
+    }
+  }
+
+  handleTicketBookmark();
+  window.addEventListener('hashchange', handleTicketBookmark);
 
   function announce(message, error = false) {
     status.textContent = message;
@@ -193,7 +207,10 @@ export function attachTickets() {
     announce('');
     if (!user) return;
     session = {user, email: user.email, verified: user.emailVerified, controller: new AbortController(), tickets: new Map(), drafts: new Map()};
-    if (location.hash === '#tickets') byId('tickets').focus();
+    if (focusTickets) {
+      byId('tickets').focus();
+      focusTickets = false;
+    }
     if (!user.emailVerified || !user.email) {
       announce('Verify your email in Profile, then refresh your account to see your tickets.');
       return;

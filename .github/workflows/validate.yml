@@ -44,6 +44,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 74e5863d8bfe799ac2e60352b3a05007
+          APPLIED_MIGRATIONS_TREE: ${{ vars.D1_APPLIED_MIGRATIONS_TREE }}
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
@@ -53,7 +54,10 @@ jobs:
             exit 0
           fi
           : "${CLOUDFLARE_API_TOKEN:?Add the production Cloudflare deployment secret in GitHub Settings}"
-          npx --no-install wrangler d1 migrations apply broadwaypixels-prod --remote --config wrangler.jsonc
+          if [[ "$(git rev-parse HEAD:migrations)" != "$APPLIED_MIGRATIONS_TREE" ]]; then
+            echo "::error::Verify the website D1 migrations and record the applied revision. See support-site/README.md."
+            exit 1
+          fi
           npx --no-install wrangler deploy --config wrangler.jsonc
           npx --no-install wrangler deploy --config wrangler.accounts.jsonc
           (cd support-site && ../node_modules/.bin/wrangler deploy --config wrangler.jsonc)

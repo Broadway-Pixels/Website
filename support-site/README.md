@@ -19,4 +19,16 @@ For authentication or ticket changes, review `lib/customer-tickets.mjs`, `worker
 
 The website validation workflow runs tests and builds on pushes and pull requests. A successful push to main deploys the main website, the account portal and the support Worker. Production deployments run one at a time. Apply schema changes with backwards-compatible migrations so that the previous version of the website can serve requests during deployment.
 
-GitHub’s `production` environment needs the secret `CLOUDFLARE_API_TOKEN`. Scope the credential to the Broadway Pixels account, its website Workers, website zone routes and the website D1 database. The workflow contains only the public account identifier. Never add a token to source. Use the workflow’s manual run on main to retry a failed deployment. The deployment job checks the public sites and verifies that unsigned requests to the ticket API require sign-in.
+GitHub’s `production` environment needs the secret `CLOUDFLARE_API_TOKEN`. Scope the credential to the Broadway Pixels account, the three website Workers and the broadwaypixels.com zone (Workers Routes Write and Zone Read). The workflow contains only the public account identifier. Never add a token to source. Use the workflow’s manual run on main to retry a failed deployment. The deployment job checks the public sites and verifies that unsigned requests to the ticket API require sign-in.
+
+### Database changes
+
+Ordinary releases use a Worker deployment token without a direct D1 grant. The production environment variable `D1_APPLIED_MIGRATIONS_TREE` records which version of the repository’s migrations has been applied to `broadwaypixels-prod`. GitHub compares the two before deploying.
+
+When adding a migration, use a clean checkout of the commit being released. Review the SQL, apply the pending migrations to the Broadway Pixels website database, then verify that Wrangler lists no pending migrations. After successful verification, record the applied version and rerun the deployment job.
+
+```sh
+npx --no-install wrangler d1 migrations apply broadwaypixels-prod --remote --config wrangler.jsonc
+npx --no-install wrangler d1 migrations list broadwaypixels-prod --remote --config wrangler.jsonc
+git rev-parse HEAD:migrations | gh variable set D1_APPLIED_MIGRATIONS_TREE --env production --repo Broadway-Pixels/Website
+```

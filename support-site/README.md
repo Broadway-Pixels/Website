@@ -15,6 +15,8 @@ The support form sends requests through its service binding to the website Worke
 
 For authentication or ticket changes, review `lib/customer-tickets.mjs`, `worker/store.mjs`, `account/tickets.mjs` and the customer ticket tests. Check account switching, retries, simultaneous replies and closing, and access across two different accounts. Verify error messages and keyboard focus on mobile and desktop. Use test records for end-to-end testing of mail and ticket delivery.
 
+The support and deletion forms use the Broadway Pixels Support Turnstile widget. Store its secret as `SUPPORT_TURNSTILE_SECRET` on the main website Worker. Both handlers validate the response with Cloudflare before sending email or recording the ticket.
+
 ## Production releases
 
 The website validation workflow runs tests and builds on pushes and pull requests. A successful push to main deploys the main website, the account portal and the support Worker. Production deployments run one at a time. Apply schema changes with backwards-compatible migrations so that the previous version of the website can serve requests during deployment.

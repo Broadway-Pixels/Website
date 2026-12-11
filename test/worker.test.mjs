@@ -10,6 +10,7 @@ import {
   verifyDashboardSession,
 } from "../worker/auth.mjs";
 import { normalizeTrafficSource, validatePageView } from "../worker/store.mjs";
+import { verifySupportChallenge } from "../lib/support-challenge.mjs";
 import { handleRequest } from "../worker/index.mjs";
 
 const env = {
@@ -47,6 +48,7 @@ test("deletion requests create a dedicated ticket and notification", async (t) =
   const tickets = [];
   const requestsEnv = {
     RESEND_API_KEY: "re_test",
+    SUPPORT_TURNSTILE_SECRET: "test-only",
     SUPPORT_FROM_EMAIL: "support@example.com",
     DB: {
       prepare(statement) {
@@ -58,6 +60,10 @@ test("deletion requests create a dedicated ticket and notification", async (t) =
     },
   };
   t.mock.method(globalThis, "fetch", async (_url, options) => {
+    if (_url === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+      assert.equal(options.body.get("secret"), "test-only");
+      return Response.json({success: true, hostname: "broadwaypixels.com", action: "support_request"});
+    }
     emails.push({ key: options.headers["Idempotency-Key"], ...JSON.parse(options.body) });
     return Response.json({ id: `email-${emails.length}` });
   });
@@ -84,6 +90,10 @@ test("deletion requests create a dedicated ticket and notification", async (t) =
   assert.equal(tickets.length, 0);
   assert.equal(emails.length, 0);
 
+  assert.equal((await submit(input)).status, 403);
+  assert.equal(emails.length, 0);
+  assert.equal(tickets.length, 0);
+  input.challengeToken = "fixture";
   const response = await submit(input);
   assert.equal(response.status, 200);
   const { ticketId, confirmationSent } = await response.json();
@@ -99,4 +109,22 @@ test("deletion requests create a dedicated ticket and notification", async (t) =
   assert.equal(tickets[1][4], "Website");
   assert.match(emails[2].subject, /\[Deletion Requests\] Website/);
   assert.match(emails[3].text, /Game or website: Website/);
+});
+
+test("support verification requires the form hostname and action from Cloudflare", async t => {
+  const origin = "https://support.broadwaypixels.com";
+  let verdict = {success: true, hostname: "support.broadwaypixels.com", action: "support_request"};
+  const verify = t.mock.method(globalThis, "fetch", async () => Response.json(verdict));
+  assert.equal(await verifySupportChallenge("fixture", "test-only", origin), null);
+  for (const invalid of [
+    {...verdict, hostname: "other.example"},
+    {...verdict, action: "other_form"},
+    {success: false, "error-codes": ["timeout-or-duplicate"]},
+  ]) {
+    verdict = invalid;
+    assert.equal((await verifySupportChallenge("fixture", "test-only", origin)).status, 403);
+  }
+  verify.mock.mockImplementation(async () => { throw new Error("offline"); });
+  assert.equal((await verifySupportChallenge("fixture", "test-only", origin)).status, 503);
+  assert.equal((await verifySupportChallenge("fixture", "", origin)).status, 503);
 });

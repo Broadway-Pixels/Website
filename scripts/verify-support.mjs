@@ -4,7 +4,8 @@ if (!baseUrl.startsWith("https://") || !testEmail) throw new Error("Usage: crede
 
 let input = "";
 for await (const chunk of process.stdin) input += chunk;
-const credentials = JSON.parse(input);
+const {challengeToken, ...credentials} = JSON.parse(input);
+if (!challengeToken) throw new Error("Include a fresh support form challengeToken in the input JSON.");
 const requestId = crypto.randomUUID();
 
 const support = await fetch(`${baseUrl}/api/support`, {
@@ -19,6 +20,7 @@ const support = await fetch(`${baseUrl}/api/support`, {
     link: "",
     company: "",
     requestId,
+    challengeToken,
   }),
 });
 const supportBody = await support.json();

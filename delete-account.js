@@ -31,6 +31,11 @@ deletionForm.addEventListener("submit", async (event) => {
   if (deletionSubmit.disabled || !deletionForm.reportValidity()) return;
 
   const fields = new FormData(deletionForm);
+  const challengeToken = fields.get("cf-turnstile-response");
+  if (!challengeToken) {
+    showDeletionStatus("error", "Complete the security check before sending.");
+    return;
+  }
   const gameField = fields.get("game") === "other" ? "otherGame" : "game";
   const payload = {
     name: fields.get("name").trim(),
@@ -40,6 +45,7 @@ deletionForm.addEventListener("submit", async (event) => {
     acknowledged: fields.has("acknowledged"),
     website: fields.get("website"),
     requestId: deletionRequestId,
+    challengeToken,
   };
 
   deletionSubmit.disabled = true;
@@ -68,6 +74,7 @@ deletionForm.addEventListener("submit", async (event) => {
   } catch {
     showDeletionStatus("error", deletionError);
   } finally {
+    window.turnstile?.reset();
     deletionSubmit.disabled = false;
   }
 });

@@ -55,23 +55,23 @@ async function render(user){
     $('save-status').textContent=save.exists() ? `Cloud save connected${date?'. Last saved '+date.toLocaleString():'.'}` : 'No cloud save yet. Sign in with this account in Fishadise. Progress syncs automatically while you play.';
   }catch{if(auth.currentUser?.uid===user.uid)$('save-status').textContent='Could not check your cloud save. Your account is signed in; refresh to try again.';}
 }
-onAuthStateChanged(auth,user=>{render(user);if(!busy)status(user?'You’re signed in.':location.hash==='#tickets'?'Sign in with the email address you used to contact support.':'Sign in or create an account to get started.');},()=>status('Account connection failed. Refresh to try again.',true));
+onAuthStateChanged(auth,user=>{render(user);if(!busy)status(user?'You’re signed in.':location.hash==='#tickets'?'Sign in with the email you used to contact support.':'Sign in or create an account to get started.');},()=>status('Account connection failed. Refresh to try again.',true));
 $('sign-in-mode').onclick=()=>mode(false);$('create-mode').onclick=()=>mode(true);
 $('login-form').onsubmit=event=>{event.preventDefault();run(async()=>{
   const email=$('email').value.trim(),password=$('password').value,name=$('new-name').value.trim();
-  if(creating&&(!name||password.length<8)){status('Enter a player name and a password of at least 8 characters.',true);return;}
+  if(creating&&(!name||password.length<8)){status('Enter a username and a password of at least 8 characters.',true);return;}
   const result=creating?await createUserWithEmailAndPassword(auth,email,password):await signInWithEmailAndPassword(auth,email,password);
   $('password').value='';
   if(creating){await updateProfile(result.user,{displayName:name,photoURL:avatarUrl('goldfish')});await render(result.user);try{await sendEmailVerification(result.user);status('Account created. Check your email to verify your address.');}catch{status('Account created. Use Send verification email to try sending your verification link again.');}}
   else{await render(result.user);status('Signed in successfully.');}
 });};
-async function reset(email){if(!email||!$('email').checkValidity()&&!auth.currentUser){status('Enter your email address first.',true);return;}await sendPasswordResetEmail(auth,email);status('If this email has an account, a password reset link is on its way.');}
+async function reset(email){if(!email||!$('email').checkValidity()&&!auth.currentUser){status('Enter your email first.',true);return;}await sendPasswordResetEmail(auth,email);status('If this email has an account, a password reset link is on its way.');}
 $('reset-password').onclick=()=>run(()=>reset($('email').value.trim()));
 $('member-reset').onclick=()=>run(()=>reset(auth.currentUser.email));
 $('sign-out').onclick=()=>run(async()=>{await signOut(auth);document.querySelectorAll('input').forEach(input=>{input.value='';if(input.type==='checkbox')input.checked=false;});status('Signed out.');});
-$('profile-form').onsubmit=event=>{event.preventDefault();run(async()=>{const name=$('player-name').value.trim();if(!name||name.length>32){status('Use a player name of 1–32 characters.',true);return;}await updateProfile(auth.currentUser,{displayName:name,photoURL:avatarUrl(selectedAvatar)});status('Profile saved. Your fish icon will update in Fishadise when it reconnects.');});};
+$('profile-form').onsubmit=event=>{event.preventDefault();run(async()=>{const name=$('player-name').value.trim();if(!name||name.length>32){status('Use a username of 1–32 characters.',true);return;}await updateProfile(auth.currentUser,{displayName:name,photoURL:avatarUrl(selectedAvatar)});status('Profile saved. Your fish icon will update in Fishadise when it reconnects.');});};
 $('verify-email').onclick=()=>run(async()=>{await sendEmailVerification(auth.currentUser);status('Check your email for a verification link.');});
 $('refresh-account').onclick=()=>run(async()=>{await reload(auth.currentUser);await auth.currentUser.getIdToken(true);await render(auth.currentUser);status('Account refreshed.');});
 async function reauthenticate(password){const user=auth.currentUser;if(!user?.email)throw new Error('No email login');await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,password));return user;}
-$('email-form').onsubmit=event=>{event.preventDefault();run(async()=>{const user=await reauthenticate($('email-password').value);await verifyBeforeUpdateEmail(user,$('updated-email').value.trim());$('email-password').value='';status('Check the new email address for a verification link. Your address changes after verification.');});};
+$('email-form').onsubmit=event=>{event.preventDefault();run(async()=>{const user=await reauthenticate($('email-password').value);await verifyBeforeUpdateEmail(user,$('updated-email').value.trim());$('email-password').value='';status('Check your new inbox for a verification link. Your address changes after verification.');});};
 $('delete-form').onsubmit=event=>{event.preventDefault();run(async()=>{if(!$('delete-confirm').checked)return;const user=await reauthenticate($('delete-password').value);await deleteDoc(doc(db,'players',user.uid,'saves','main'));await deleteUser(user);$('delete-password').value='';$('delete-confirm').checked=false;status('Account and cloud save deleted.');});};

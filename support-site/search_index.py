@@ -56,8 +56,7 @@ def finalize_search(out, index, items, categories):
     product_counts = Counter((item['category'], item['product']) for item in items if local_url(item['url']))
     for name, path in categories.items():
         members = list(dict.fromkeys(item['product'] for item in items if item['category'] == name))
-        label = 'FAQ' if name == 'Music' else name
-        put('/' + path.strip('/'), label, 'directory', 'Help Center', category=label, text=' '.join(members))
+        put('/' + path.strip('/'), name, 'directory', 'Help Center', category=name, text=' '.join(members))
     put('/contact', 'Contact Us', 'support', 'Help Center', topics=['contact', 'contact support', 'support request', 'email'])
 
     put(ACCOUNT_PORTAL, 'Account Portal', 'support-guide', 'Account', topics=(
@@ -93,7 +92,7 @@ def finalize_search(out, index, items, categories):
             continue
         path, _, fragment = url.partition('#')
         if path == FAQ_PATH and fragment:
-            put(url, entry['title'], 'answer', 'FAQ', entry.get('text', ''),
+            put(url, entry['title'], 'answer', entry['group'], entry.get('text', ''),
                 category=entry['category'], topics=entry.get('topics', ()))
         elif path == '/themes' and fragment:
             put(url, entry['title'], 'heading', 'Themes', entry['text'], category='Themes')

@@ -4,7 +4,7 @@ from html import escape
 
 
 FAQ_PATH = "/faq"
-FAQ_DESCRIPTION = "Releases, the record label, collaborations, apps, and games."
+FAQ_DESCRIPTION = "Find listening links, pitch a collaboration, or ask to use a song."
 QUESTIONS = (
     {
         "id": "listen-to-the-music",
@@ -60,7 +60,7 @@ def build_faq(out, shell, index, inline):
     entries = []
     for item in QUESTIONS:
         question, answer, anchor = item["question"], item["answer"], item["id"]
-        index.append({"title": question, "group": "FAQ", "category": item["category"],
+        index.append({"title": question, "group": "Music", "category": item["category"],
                       "url": FAQ_PATH + "#" + anchor, "text": answer, "topics": item.get("topics", ())})
         entries.append(
             f'<details class="faq-entry" id="{escape(anchor, quote=True)}"><summary>{escape(question)}</summary>'
@@ -69,7 +69,7 @@ def build_faq(out, shell, index, inline):
     content = (
         '<main id="main"><div class="wrap guide">'
         '<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Help Center</a> /</nav>'
-        '<header class="guide-head"><h1>FAQ</h1></header>'
+        '<header class="guide-head"><h1>Music</h1></header>'
         '<div class="directory faq-list">' + ''.join(entries) + '</div></div></main>'
     )
-    (out / "faq.html").write_text(shell("FAQ", FAQ_PATH, content, FAQ_DESCRIPTION), encoding="utf-8")
+    (out / "faq.html").write_text(shell("Music", FAQ_PATH, content, FAQ_DESCRIPTION), encoding="utf-8")

@@ -276,7 +276,7 @@ h3 {
 }
 .resource {
   display: grid;
-  grid-template-columns: 46px 1fr auto;
+  grid-template-columns: 46px 1fr;
   align-items: center;
   gap: 0.95rem;
   padding: 1.1rem 0.12rem;
@@ -308,10 +308,6 @@ h3 {
   font-size: 0.91rem;
   line-height: 1.45;
   color: var(--muted);
-}
-.resource .arrow {
-  color: var(--blue);
-  font-size: 1.2rem;
 }
 .resource:hover strong {
   text-decoration: underline;
@@ -615,7 +611,7 @@ footer {
   text-decoration: none;
   border-top: 2px solid #658dce;
   background: #f2f5fa;
-  padding: 1rem 2.1rem 1rem 1rem;
+  padding: 1rem;
   border-radius: 0 0 0.4rem 0.4rem;
   min-height: 6rem;
 }
@@ -635,12 +631,6 @@ footer {
   line-height: 1.45;
   color: var(--muted);
   margin-top: 0.28rem;
-}
-.section-link b {
-  position: absolute;
-  right: 0.8rem;
-  top: 1rem;
-  color: var(--blue);
 }
 .section-link:hover strong,
 .directory-row:hover strong {
@@ -780,14 +770,10 @@ footer {
   }
   .section-link {
     min-height: 5.25rem;
-    padding: 0.8rem 1.6rem 0.8rem 0.75rem;
+    padding: 0.8rem 0.75rem;
   }
   .section-link span {
     font-size: 0.82rem;
-  }
-  .section-link b {
-    right: 0.45rem;
-    top: 0.8rem;
   }
   .section-link strong {
     font-size: 1rem;

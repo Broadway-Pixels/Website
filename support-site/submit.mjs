@@ -25,6 +25,11 @@ send.disabled = false;
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (sending || !form.reportValidity()) return;
+  const challengeToken = new FormData(form).get("cf-turnstile-response");
+  if (!challengeToken) {
+    status.textContent = "Complete the security check before sending.";
+    return;
+  }
   const [endpoint, submission] = requestDetails();
   const snapshot = JSON.stringify([endpoint, submission]);
   if (snapshot !== lastPayload) {
@@ -38,7 +43,7 @@ form.addEventListener("submit", async event => {
   try {
     const response = await fetch(endpoint, {
       method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({...submission, requestId}), credentials: "omit",
+      body: JSON.stringify({...submission, requestId, challengeToken}), credentials: "omit",
     });
     const result = await response.json();
     if (!response.ok) {
@@ -65,6 +70,7 @@ form.addEventListener("submit", async event => {
     link.textContent = "support@broadwaypixels.com";
     status.replaceChildren("We could not confirm receipt. Try again or email ", link, ".");
   } finally {
+    window.turnstile?.reset();
     sending = false;
     send.disabled = false;
     send.textContent = "Send";

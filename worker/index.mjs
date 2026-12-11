@@ -8,6 +8,7 @@ import {
   verifyDashboardCredentials,
   verifyDashboardSession,
 } from "./auth.mjs";
+import { verifySupportChallenge } from "../lib/support-challenge.mjs";
 import { isAllowedOrigin, isAllowedSupportOrigin, sendSupportEmails, sendTicketReply, validateDeletionRequest, validateSupportSubmission, validateTicketReply } from "../lib/support.mjs";
 import { D1Store, validatePageView } from "./store.mjs";
 import { handleFleeterbaseVerification } from "../lib/fleeterbase-email.mjs";
@@ -83,6 +84,8 @@ async function handleSupport(request, env, store, validate = validateSupportSubm
   }
   const validation = validate(body);
   if (!validation.ok) return json(validation.silent ? 200 : 422, { message: validation.message });
+  const challengeError = await verifySupportChallenge(body.challengeToken, env.SUPPORT_TURNSTILE_SECRET, request.headers.get("Origin"));
+  if (challengeError) return json(challengeError.status, { message: challengeError.message });
   const ticketId = await createTicketId(validation.submission.requestId);
   const result = await sendSupportEmails(validation.submission, ticketId, env);
   if (!result.ok) return json(result.status, { message: result.message });

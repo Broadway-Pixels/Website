@@ -83,7 +83,7 @@ export function attachTickets() {
       for (const ticket of tickets) active.tickets.set(ticket.ticketId, ticket);
       active.cursor = nextCursor;
       showList();
-      announce(active.tickets.size ? '' : 'No tickets yet for this email address.');
+      announce(active.tickets.size ? '' : 'No tickets yet for this email.');
     });
   }
 
@@ -195,7 +195,7 @@ export function attachTickets() {
     session = {user, email: user.email, verified: user.emailVerified, controller: new AbortController(), tickets: new Map(), drafts: new Map()};
     if (location.hash === '#tickets') byId('tickets').focus();
     if (!user.emailVerified || !user.email) {
-      announce('Verify your email address in Profile, then refresh your account to see tickets sent from that address.');
+      announce('Verify your email in Profile, then refresh your account to see your tickets.');
       return;
     }
     byId('ticket-refresh').hidden = false;

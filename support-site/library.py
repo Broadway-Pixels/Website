@@ -11,7 +11,7 @@ import re
 CATEGORIES = {'Themes': 'themes', 'Apps': 'apps', 'Music': FAQ_PATH.lstrip('/')}
 DESCRIPTIONS = {
     'Themes': 'Set up and customize your storefront.',
-    'Apps': 'Get help with setup, accounts, and app features.',
+    'Apps': 'Set up your account or follow a gameplay walkthrough.',
     'Music': FAQ_DESCRIPTION,
 }
 SUPPORT_CATEGORIES = {'Themes': ('Themes',), 'Apps': ('Apps',), 'Music': ()}
@@ -50,7 +50,7 @@ def extend_library(root, out, shell, contents, inline, index, slug, published):
         source_link=f'<p class="source-link"><a href="{escape(source,quote=True)}">{source_label}</a></p>' if source and source.startswith('https://') else ''
         side=f'<aside><details class="toc"><summary>On This Page</summary><ol>{toc}</ol></details></aside>' if toc else ''
         subtitle = 'Theme Version ' + escape(entry['theme_version']) if entry.get('theme_version') else escape(entry['product'])
-        content=f'''<main id="main"><div class="wrap guide"><nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Help Center</a> / <a href="/{CATEGORIES[entry['category']]}">{'FAQ' if entry['category'] == 'Music' else escape(entry['category'])}</a></nav><header class="guide-head"><div><h1>{escape(entry['title'])}</h1><p>{subtitle}</p></div></header><div class="reading {'single' if not toc else ''}">{side}<article><p>{escape(entry['summary'])}</p>{fragment}{source_link}<p><a href="/contact?product={quote(entry['product'])}">Get Product Support</a></p></article></div></div></main>'''
+        content=f'''<main id="main"><div class="wrap guide"><nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Help Center</a> / <a href="/{CATEGORIES[entry['category']]}">{escape(entry['category'])}</a></nav><header class="guide-head"><div><h1>{escape(entry['title'])}</h1><p>{subtitle}</p></div></header><div class="reading {'single' if not toc else ''}">{side}<article><p>{escape(entry['summary'])}</p>{fragment}{source_link}<p><a href="/contact?product={quote(entry['product'])}">Get Product Support</a></p></article></div></div></main>'''
         (docs / (entry['slug'] + '.html')).write_text(shell(entry['title'], url, content, entry['summary']))
         index.extend(found)
         entry={**entry,'url':url};all_items.append(entry)
@@ -65,7 +65,7 @@ def extend_library(root, out, shell, contents, inline, index, slug, published):
         group=[item for item in all_items if item['category']==name]
         description=DESCRIPTIONS[name]
         if group or name in ('Themes', 'Music'):
-            category_tiles.append(f'<a class="section-link" href="/{path}"><strong>{name}</strong><span>{description}</span><b aria-hidden="true">→</b></a>')
+            category_tiles.append(f'<a class="section-link" href="/{path}"><strong>{name}</strong><span>{description}</span></a>')
         if name == 'Music':
             build_faq(out, shell, index, inline)
             continue
@@ -113,5 +113,5 @@ def extend_library(root, out, shell, contents, inline, index, slug, published):
     (out/'assets/product-guides.json').write_text(json.dumps(build_request_resources(all_items, index, CATEGORIES, slug),ensure_ascii=False))
     index.append({'title':'Get Product Support','group':'Help Center','url':'/contact','text':'Contact form report problem request help email support product'})
     finalize_search(out, index, all_items, CATEGORIES)
-    home_markup = home.read_text().replace('<h2>Apps</h2></div><div>', '<h2>Apps</h2><a href="/apps">All App Guides →</a></div><div>')
+    home_markup = home.read_text().replace('<h2>Apps</h2></div><div>', '<h2>Apps</h2><a href="/apps">All App Guides</a></div><div>')
     home.write_text(home_markup)

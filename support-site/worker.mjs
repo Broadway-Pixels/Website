@@ -1,5 +1,5 @@
 const formRoutes = new Set(["/api/support", "/api/deletion-requests"]);
-const aliases = new Map([["/get-support", "/contact"], ["/get-support.html", "/contact"], ["/support", "/contact"], ["/docs", "/"], ["/docs/music", "/faq"], ["/docs/music.html", "/faq"], ["/faq.html", "/faq"]]);
+const aliases = new Map([["/get-support", "/contact"], ["/get-support.html", "/contact"], ["/support", "/contact"], ["/docs", "/"], ["/docs/steady-app-support", "/docs/steady-help"], ["/docs/steady-app-support.html", "/docs/steady-help"], ["/docs/music", "/faq"], ["/docs/music.html", "/faq"], ["/faq.html", "/faq"]]);
 
 export default {
   async fetch(request, env) {

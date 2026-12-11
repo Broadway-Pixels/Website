@@ -3,14 +3,19 @@
     "slug": "steady-help",
     "product": "Steady",
     "category": "Apps",
-    "title": "Using Steady",
-    "summary": "Find the account, reminder, food scan, Apple Health and subscription settings in the app.",
-    "body": "## How do I sign in with Apple?\nOn iPhone, choose Sign in with Apple on the sign-in screen. Already signed in? Open Settings → Account and tap Sign in with Apple to connect it to your current Steady account, keeping your progress and subscription. If you see Apple connected, it is already set up. An Apple ID linked to a different Steady account cannot be connected here.\n\n## How do I connect Apple Health?\nOpen Settings, find Apple Health above Account, then choose Continue to view Apple's permission options. Sharing is optional. You control each permission in the Apple Health app and can disconnect at any time.\n\n## How do I manage or cancel Steady Pro?\nOpen Settings and choose Manage subscription. Apple handles billing, renewals, cancellations, and trial eligibility through your App Store account.\n\n## Why does a food scan need review?\nBarcode databases and photo estimates can be incomplete. Steady asks you to verify the serving and label values before logging so uncertain nutrition is never presented as exact.\n\n## Where can I change reminders?\nOpen Settings and use Smart Reminders. Every reminder can be enabled or disabled individually, and Steady uses your device’s local time.\n\n## How is my account data handled?\nSigned-in data is kept private with account-level access controls. You can sign out or permanently delete your account and app data from Settings.",
+    "title": "Quickstart",
+    "summary": "Sign in to Steady, log your first glass of water, and choose which reminders you want.",
+    "body": "## How do I sign in with Apple?\nOn iPhone, tap **Sign in with Apple**. If you already use Steady with email, choose **Have an account? Sign in**. You can connect Apple later in **Settings → Account**.\n\n## Log your first glass of water\n1. Open **Food** and find **Water** in your diary. Tap the **+** next to your daily total.\n2. Choose an amount or enter your own in ounces, then tap **Add water**. Your diary shows the updated total.\n\n## Where can I change reminders?\nOpen **Settings → Smart reminders**. Turn on the check-ins you want. Reminders use your device’s local time.\n\n## How do I connect Apple Health?\nOpen Settings, find Apple Health above Account, then choose Continue to view Apple's permission options. Sharing is optional. You control each permission in the Apple Health app and can disconnect at any time.\n\n## Why does a food scan need review?\nBarcode databases and photo estimates can be incomplete. Steady asks you to verify the serving and label values before logging so uncertain nutrition is never presented as exact.\n\n## How do I manage or cancel Steady Pro?\nOpen Settings and choose Manage subscription. Apple handles billing, renewals, cancellations, and trial eligibility through your App Store account.\n\n## How is my account data handled?\nSigned-in data is kept private with account-level access controls. You can sign out or permanently delete your account and app data from Settings.",
     "topics": [
       "iPhone",
       "settings",
       "food scan",
-      "subscription"
+      "subscription",
+      "quick start",
+      "getting started",
+      "water",
+      "diary",
+      "reminders"
     ]
   },
   {
@@ -215,22 +220,6 @@
       "expiry",
       "price correction",
       "station"
-    ]
-  },
-  {
-    "slug": "steady-app-support",
-    "product": "Steady",
-    "category": "Apps",
-    "source_url": "https://steadyhealthy.com/support",
-    "title": "Contact Steady support or report a bug",
-    "summary": "File an in-app ticket, describe a reproducible issue and keep the confirmation for follow-up.",
-    "body": "1. Open **Help and support** in Steady. Choose **Contact support** for an account, billing or Apple Health question. Choose **Report a bug** for an action that fails or gives an unexpected result.\n2. Enter an email you can receive replies at. For a bug, name the screen, list the taps in order, and describe what you expected and what you actually saw. For example, identify which reminder you changed and when it was due.\n3. Choose **Submit** or **Submit bug report**. Keep the ticket ID on the confirmation screen. If Steady says the ticket was saved but the notification may be delayed, keep that ID for follow-up.\n4. If you cannot reach the in-app help screen, use [Steady’s support website](https://steadyhealthy.com/support). For instructions on reminders, sign-in, food scanning or subscriptions, see [Using Steady](/docs/steady-help).",
-    "topics": [
-      "tickets",
-      "bug report",
-      "contact",
-      "iPhone",
-      "support"
     ]
   }
 ]

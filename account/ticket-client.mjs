@@ -14,7 +14,7 @@ export async function ticketRequest(user, path, {signal, body} = {}) {
   if (!response.ok) {
     const messages = {
       401: 'Sign out and sign in again to manage your tickets.',
-      403: 'Verify your email address, then refresh your account to see your tickets.',
+      403: 'Verify your email, then refresh your account to see your tickets.',
       404: 'This ticket is no longer available.',
       409: 'This ticket has changed. Open it again to see its latest status.',
       429: 'Too many requests. Wait a moment before trying again.',

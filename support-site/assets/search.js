@@ -8,8 +8,8 @@ if (search) {
   const stop = new Set("a an and are can do does for from how i in is it me my of on or the to what where with your".split(" "));
   const categorySuffix = new Set(["guide", "help", "support", "category", "directory"]);
   const categoryAlias = new Map([
-    ["application", "app"], ["gaming", "game"], ["frequently asked question", "faq"],
-    ["frequent question", "faq"], ["question", "faq"], ["music", "faq"], ["music faq", "faq"],
+    ["application", "app"], ["gaming", "game"], ["frequently asked question", "music"],
+    ["frequent question", "music"], ["question", "music"], ["faq", "music"], ["music faq", "music"],
   ]);
   let indexPromise;
   let generation = 0;
@@ -47,7 +47,7 @@ if (search) {
     const directory = entries.find(row => row.entry.kind === "directory" &&
       row.categoryPhrase === (categoryAlias.get(categoryKey) || categoryKey));
     if (directory) {
-      if (directory.categoryPhrase === "faq") {
+      if (directory.categoryPhrase === "music") {
         const musicOnly = categoryKey === "music" || categoryKey === "music faq";
         return [directory, ...entries.filter(row => row.entry.kind === "answer" && (!musicOnly || row.categoryPhrase === "music"))];
       }

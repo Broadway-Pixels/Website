@@ -16,6 +16,7 @@ import {
 import { resolvePublicRequest } from "./lib/routes.mjs";
 import { sitemapXml, robotsTxt } from "./lib/seo.mjs";
 import { handleReels } from "./lib/reels.mjs";
+import { verifySupportChallenge } from "./lib/support-challenge.mjs";
 import { isAllowedOrigin, isAllowedSupportOrigin, sendSupportEmails, sendTicketReply, validateDeletionRequest, validateSupportSubmission, validateTicketReply } from "./lib/support.mjs";
 import { createTicketId, TicketStore } from "./lib/tickets.mjs";
 
@@ -99,6 +100,8 @@ async function handleSupport(request, response, validate = validateSupportSubmis
     return json(response, 422, { message: validation.message });
   }
 
+  const challengeError = await verifySupportChallenge(body.challengeToken, process.env.SUPPORT_TURNSTILE_SECRET, request.headers.origin);
+  if (challengeError) return json(response, challengeError.status, { message: challengeError.message });
   const ticketId = createTicketId(validation.submission.requestId);
   const result = await sendSupportEmails(validation.submission, ticketId, process.env);
   if (!result.ok) return json(response, result.status, { message: result.message });
@@ -336,7 +339,7 @@ createServer(async (request, response) => {
 
   const responseHeaders = {
     "Content-Type": mimeTypes[extname(filePath)] || "application/octet-stream",
-    "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'",
+    "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",

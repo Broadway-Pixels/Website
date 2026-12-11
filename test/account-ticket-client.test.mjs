@@ -35,5 +35,5 @@ test('sends a reply retry using the same request ID', async t => {
 
 test('explains a verification requirement without rendering untrusted response text', async t => {
   t.mock.method(globalThis, 'fetch', async () => new Response('server detail', {status: 403}));
-  await assert.rejects(ticketRequest({getIdToken: async () => 'test-token'}, ''), /Verify your email address/);
+  await assert.rejects(ticketRequest({getIdToken: async () => 'test-token'}, ''), /Verify your email/);
 });

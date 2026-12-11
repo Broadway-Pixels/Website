@@ -28,7 +28,7 @@ PICKS = {
         'default': 'electric-buddy-support', START: 'electric-buddy-charging-guide',
     },
     'Steady': {
-        'default': 'steady-app-support', START: 'steady-help',
+        'default': 'steady-help', START: 'steady-help',
         SETUP: 'steady-help#how-do-i-connect-apple-health',
         ACCOUNT: 'steady-help#how-do-i-manage-or-cancel-steady-pro',
     },

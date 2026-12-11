@@ -15,7 +15,8 @@
     <script src="/theme.js?v=20260722-2"></script>
     <link rel="stylesheet" href="/styles.css?v=20261110-13deletion-ack" />
     <script src="/script.js?v=20260724-1" defer></script>
-    <script src="/delete-account.js?v=20261109-deletion-ack" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
+    <script src="/delete-account.js?v=20261211-challenge" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -77,6 +78,7 @@
             <input id="deletion-acknowledged" name="acknowledged" type="checkbox" autocomplete="off" required />
             <span>I understand that deleting my account is permanent and all data associated with it will be lost.</span>
           </label>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGqWlu6fAPCVcb8Q" data-action="support_request" data-size="flexible"></div>
           <div class="support-submit-row">
             <button class="button button-primary" type="submit" disabled>Submit</button>
           </div>

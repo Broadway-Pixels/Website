@@ -17,7 +17,7 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "wrangler": "^4.127.1"
+    "wrangler": "4.173.1"
   },
   "dependencies": {
     "esbuild": "0.25.12",

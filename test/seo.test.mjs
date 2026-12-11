@@ -17,7 +17,8 @@ test('sitemap covers every public HTML route but not private account/dashboard p
   const actual = [...sitemapXml().matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(actual, expected);
   assert.equal(new Set(actual).size, actual.length);
-  assert.equal(actual.length, 13);
+  assert.equal(actual.length, 14);
+  assert.ok(actual.includes('https://broadwaypixels.com/terms'));
   for (const retired of ["/support", "/contact", "/faq"]) assert.ok(!actual.includes("https://broadwaypixels.com" + retired));
   assert.ok(!actual.some((url) => /\.(?:html|png)$|#|\?/.test(url)));
   for (const [path] of indexablePages) assert.ok(!legacyPages.has(path), path);

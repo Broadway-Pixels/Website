@@ -14,6 +14,9 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response(null, {status: 405, headers: {Allow: "GET, HEAD"}});
     }
+    if (["/terms", "/terms/", "/terms.html"].includes(url.pathname)) {
+      return Response.redirect("https://broadwaypixels.com/terms" + url.search, 308);
+    }
     const target = aliases.get(url.pathname.replace(/\/$/, ""));
     if (target) {
       url.pathname = target;

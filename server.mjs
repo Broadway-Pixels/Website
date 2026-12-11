@@ -50,6 +50,7 @@ publicFiles.add("/fishadise.css");
 publicFiles.add("/label.html");
 publicFiles.add("/label.css");
 publicFiles.add("/match-mania-privacy.html");
+publicFiles.add("/terms.html");
 publicFiles.add("/delete-account.html");
 publicFiles.add("/delete-account.js");
 publicFiles.add("/reels.js");

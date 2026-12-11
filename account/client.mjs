@@ -55,7 +55,7 @@ async function render(user){
     $('save-status').textContent=save.exists() ? `Cloud save connected${date?'. Last saved '+date.toLocaleString():'.'}` : 'No cloud save yet. Sign in with this account in Fishadise. Progress syncs automatically while you play.';
   }catch{if(auth.currentUser?.uid===user.uid)$('save-status').textContent='Could not check your cloud save. Your account is signed in; refresh to try again.';}
 }
-onAuthStateChanged(auth,user=>{render(user);if(!busy)status(user?'You’re signed in.':location.hash==='#tickets'?'Sign in with the email you used to contact support.':'Sign in or create an account to get started.');},()=>status('Account connection failed. Refresh to try again.',true));
+onAuthStateChanged(auth,user=>{render(user);if(!busy)status(user?'You’re signed in.':'Sign in with the email you use in our apps or the one you used to contact support.');},()=>status('Account connection failed. Refresh to try again.',true));
 $('sign-in-mode').onclick=()=>mode(false);$('create-mode').onclick=()=>mode(true);
 $('login-form').onsubmit=event=>{event.preventDefault();run(async()=>{
   const email=$('email').value.trim(),password=$('password').value,name=$('new-name').value.trim();

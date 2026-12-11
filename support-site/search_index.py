@@ -36,7 +36,7 @@ def finalize_search(out, index, items, categories):
     records = {}
 
     def put(url, title, kind, group, text='', product='', category='', topics=()):
-        if url not in (ACCOUNT_PORTAL, PASSWORD_RESET, ACCOUNT_PORTAL + '#tickets'):
+        if url not in ('https://broadwaypixels.com/terms', ACCOUNT_PORTAL, PASSWORD_RESET, ACCOUNT_PORTAL + '#tickets'):
             url = local_url(url)
         if not url:
             return
@@ -57,7 +57,7 @@ def finalize_search(out, index, items, categories):
     for name, path in categories.items():
         members = list(dict.fromkeys(item['product'] for item in items if item['category'] == name))
         put('/' + path.strip('/'), name, 'directory', 'Help Center', category=name, text=' '.join(members))
-    put('/terms', 'Terms', 'support-guide', 'Help Center', text='Fishadise Fleeterbase Steady terms of service and use')
+    put('https://broadwaypixels.com/terms', 'Terms of Use', 'support-guide', 'Broadway Pixels', text='website account support music products terms')
     put('/contact', 'Contact Us', 'support', 'Help Center', topics=['contact', 'contact support', 'support request', 'email'])
 
     put(ACCOUNT_PORTAL, 'Account Portal', 'support-guide', 'Account', topics=(

@@ -11,7 +11,7 @@ const files = [
   "account.html", "account.css", "account-navigation.css",
   "label.html", "label.css",
   "index.html", "music.html", "projects.html", "dashboard.html",
-  "privacy.html", "delete-account.html", "delete-account.js", "fishadise.html", "fishadise.css", "styles.css", "script.js", "reels.js", "theme.js", "dashboard.js", "favicon.ico", "app-ads.txt",
+  "privacy.html", "terms.html", "delete-account.html", "delete-account.js", "fishadise.html", "fishadise.css", "styles.css", "script.js", "reels.js", "theme.js", "dashboard.js", "favicon.ico", "app-ads.txt",
 ];
 
 await rm(output, { recursive: true, force: true });

@@ -39,7 +39,7 @@ for file in dist.rglob("*.html"):
 for item in index:
     url = urlsplit(item["url"])
     if url.netloc:
-        assert url.scheme == "https" and url.netloc == "broadwaypixels.com" and url.path == "/account", item["url"]
+        assert url.scheme == "https" and url.netloc == "broadwaypixels.com" and url.path in ("/account", "/terms"), item["url"]
         continue
     assert url.path in docs, item["url"]
     assert not url.fragment or url.fragment in docs[url.path].ids, item["url"]

@@ -59,11 +59,18 @@ assert "https://broadwaypixels.com/account" in docs["/"].links
 assert "https://broadwaypixels.com/" in docs["/"].links
 assert len([image for image in docs["/themes"].images if image.get("class") == "guide-step"]) == 2
 guide_url = '/docs/brightline'
-assert (guide_url in docs) == preview_brightline
-assert (guide_url in docs['/themes'].links) == preview_brightline
-assert any(item['url'] == guide_url for item in index) == preview_brightline
-if preview_brightline:
-    assert len([image for image in docs[guide_url].images if image.get('class') == 'guide-step']) == 4
-else:
-    assert not list((dist / 'assets').glob('brightline-step-*'))
+published = json.loads((dist.parent / 'source/published-products.json').read_text())
+listed = preview_brightline or 'Brightline' in published
+assert guide_url in docs
+assert (guide_url in docs['/themes'].links) == listed
+assert any(item['url'] == guide_url for item in index) == listed
+assert len([image for image in docs[guide_url].images if image.get('class') == 'guide-step']) == 4
+if 'Brightline' not in published:
+    assert '<meta name="robots" content="noindex">' in path_file(guide_url).read_text()
+if not listed:
+    for route, page in docs.items():
+        if route != guide_url:
+            assert all(urlsplit(link).path != guide_url for link in page.links), route
+    for asset in ['search-index.json', 'product-guides.json']:
+        assert 'brightline' not in (dist / 'assets' / asset).read_text().casefold(), asset
 print(f"Verified {len(docs)} help pages and {len(index)} search destinations.")

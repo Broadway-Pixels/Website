@@ -9,7 +9,7 @@ The help center runs at https://support.broadwaypixels.com. The website header o
 - The published product directory is `source/published-products.json`. Keep unreleased products, private screenshots and internal review material out of this public repository.
 - Run `python3 support-site/build.py` and `python3 support-site/check.py` from the repository root. To run locally, run `../node_modules/.bin/wrangler dev` from `support-site/`. The support Worker serves only its generated `dist` folder.
 
-For a private Brightline review, run `python3 support-site/build.py --preview-brightline` and `python3 support-site/check.py --preview-brightline`. The review build is in `support-site/dist-preview/`. The production build uses `dist/`. The guide and its editor screenshots are kept in `source/brightline/` in the local review checkout.
+The approved Brightline guide is available by direct link at `/docs/brightline`. Until launch, the production build excludes it from navigation, search and product suggestions and adds a search-engine noindex directive. To preview the intended directory placement locally, run `python3 support-site/build.py --preview-brightline` and `python3 support-site/check.py --preview-brightline`. Add Brightline to `source/published-products.json` when its Theme Store listing goes live.
 
 ## Accounts and tickets
 

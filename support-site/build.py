@@ -21,9 +21,8 @@ assets.mkdir(parents=True)
 for asset in (root / 'assets').iterdir():
     if asset.is_file():
         copyfile(asset, assets / asset.name)
-if preview_brightline:
-    for image in (root / 'source/brightline').glob('brightline-step-*.webp'):
-        copyfile(image, assets / image.name)
+for image in (root / 'source/brightline').glob('brightline-step-*.webp'):
+    copyfile(image, assets / image.name)
 copyfile(root / 'submit.mjs', assets / 'submit.mjs')
 copyfile(root / '_headers', out / '_headers')
 canonical = 'https://support.broadwaypixels.com'
@@ -95,8 +94,9 @@ def contents(markdown, page_url, group):
     return '\n'.join(parts), headings, entries
 
 
-def shell(title, path, body, description):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} | Broadway Pixels Support</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{canonical}{path}"><link rel="stylesheet" href="/assets/support.css"><script src="/assets/search.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mast-row"><a class="studio" href="https://broadwaypixels.com/" aria-label="Broadway Pixels home"><img src="/assets/brand.webp" width="106" height="59" alt="Broadway Pixels"><span>Support</span></a><nav aria-label="Main navigation"><a href="{ACCOUNT_PORTAL}">My Account</a></nav></div></header>{body}<footer><div class="wrap foot"><span>© {date.today().year} Broadway Pixels</span><a href="https://broadwaypixels.com/privacy">Privacy</a><a href="https://broadwaypixels.com/terms">Terms</a><a href="/contact">Contact</a></div></footer></body></html>'''
+def shell(title, path, body, description, *, noindex=False):
+    robots = '<meta name="robots" content="noindex">' if noindex else ''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} | Broadway Pixels Support</title><meta name="description" content="{escape(description)}">{robots}<link rel="canonical" href="{canonical}{path}"><link rel="stylesheet" href="/assets/support.css"><script src="/assets/search.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mast-row"><a class="studio" href="https://broadwaypixels.com/" aria-label="Broadway Pixels home"><img src="/assets/brand.webp" width="106" height="59" alt="Broadway Pixels"><span>Support</span></a><nav aria-label="Main navigation"><a href="{ACCOUNT_PORTAL}">My Account</a></nav></div></header>{body}<footer><div class="wrap foot"><span>© {date.today().year} Broadway Pixels</span><a href="https://broadwaypixels.com/privacy">Privacy</a><a href="https://broadwaypixels.com/terms">Terms</a><a href="/contact">Contact</a></div></footer></body></html>'''
 
 
 def search_form():

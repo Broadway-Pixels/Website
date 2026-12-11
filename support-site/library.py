@@ -24,15 +24,13 @@ def extend_library(root, out, shell, contents, inline, index, slug, published, p
     resources_file=root/'source/resources.json'
     supplied=json.loads(resources_file.read_text()) if resources_file.exists() else []
     if isinstance(supplied,dict): supplied=supplied['resources']
-    preview_guide = None
-    if preview_brightline:
-        preview_guide = {
-            'slug': 'brightline', 'title': 'Brightline', 'category': 'Themes', 'product': 'Brightline',
-            'theme_version': '1.0.0', 'summary': 'Install the theme, add your logo, and show condition grades and technical specifications on your products.',
-            'topics': ['Brightline', 'electronics', 'theme setup', 'logo', 'refurbished', 'specifications'],
-            'body': (root / 'source/brightline/guide.md').read_text(),
-        }
-        supplied.append(preview_guide)
+    brightline_guide = {
+        'slug': 'brightline', 'title': 'Brightline', 'category': 'Themes', 'product': 'Brightline',
+        'theme_version': '1.0.0', 'summary': 'Install the theme, add your logo, and show condition grades and technical specifications on your products.',
+        'topics': ['Brightline', 'electronics', 'theme setup', 'logo', 'refurbished', 'specifications'],
+        'body': (root / 'source/brightline/guide.md').read_text(),
+    }
+    supplied.append(brightline_guide)
     all_items = []
     for entry in supplied:
         if not re.fullmatch(r'[a-z0-9-]+', entry['slug']):
@@ -44,7 +42,8 @@ def extend_library(root, out, shell, contents, inline, index, slug, published, p
             raise ValueError('Unknown resource category: ' + entry['category'])
         body=entry.get('body','').strip()
         is_public = entry['category'] == 'Music' or entry['product'] in published
-        if not is_public and entry is not preview_guide:
+        is_brightline = entry is brightline_guide
+        if not is_public and not is_brightline:
             continue
         kind = 'Product Guide'
         if '/projects#' in entry.get('source_url',''):
@@ -61,7 +60,10 @@ def extend_library(root, out, shell, contents, inline, index, slug, published, p
         subtitle = 'Theme Version ' + escape(entry['theme_version']) if entry.get('theme_version') else escape(entry['product'])
         support_query = 'category=Themes' if not is_public else 'product=' + quote(entry['product'])
         content=f'''<main id="main"><div class="wrap guide"><nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Help Center</a> / <a href="/{CATEGORIES[entry['category']]}">{escape(entry['category'])}</a></nav><header class="guide-head"><div><h1>{escape(entry['title'])}</h1><p>{subtitle}</p></div></header><div class="reading {'single' if not toc else ''}">{side}<article><p>{escape(entry['summary'])}</p>{fragment}{source_link}<p><a href="/contact?{support_query}">Get Product Support</a></p></article></div></div></main>'''
-        (docs / (entry['slug'] + '.html')).write_text(shell(entry['title'], url, content, entry['summary']))
+        listed = is_public or (is_brightline and preview_brightline)
+        (docs / (entry['slug'] + '.html')).write_text(shell(entry['title'], url, content, entry['summary'], noindex=not is_public))
+        if not listed:
+            continue
         index.extend(found)
         entry={**entry,'url':url};all_items.append(entry)
         index.append({'title':entry['title'],'url':url,'group':entry['product'],'text':entry['summary']+' '+' '.join(entry.get('topics',[]))+' '+entry['category']+' '+(body if body and not headings else '')})

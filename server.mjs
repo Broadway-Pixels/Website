@@ -1,3 +1,4 @@
+import { customerTickets, publicReply } from "./lib/customer-tickets.mjs";
 import { createReadStream, existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
@@ -13,8 +14,9 @@ import {
   verifyDashboardSession,
 } from "./lib/dashboard-auth.mjs";
 import { resolvePublicRequest } from "./lib/routes.mjs";
+import { sitemapXml, robotsTxt } from "./lib/seo.mjs";
 import { handleReels } from "./lib/reels.mjs";
-import { isAllowedOrigin, sendSupportEmails, sendTicketReply, validateDeletionRequest, validateSupportSubmission, validateTicketReply } from "./lib/support.mjs";
+import { isAllowedOrigin, isAllowedSupportOrigin, sendSupportEmails, sendTicketReply, validateDeletionRequest, validateSupportSubmission, validateTicketReply } from "./lib/support.mjs";
 import { createTicketId, TicketStore } from "./lib/tickets.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
@@ -23,6 +25,8 @@ const supportAttempts = new Map();
 const analyticsAttempts = new Map();
 const loginAttempts = new Map();
 const dashboardActionAttempts = new Map();
+const customerReadAttempts = new Map();
+const customerWriteAttempts = new Map();
 const analyticsStore = new AnalyticsStore(process.env.ANALYTICS_DATA_DIR || join(root, "data", "analytics"));
 const ticketStore = new TicketStore(process.env.SUPPORT_DATA_DIR || join(root, "data", "tickets"));
 const mimeTypes = {
@@ -37,7 +41,7 @@ const mimeTypes = {
   ".ttf": "font/ttf",
   ".txt": "text/plain; charset=utf-8",
 };
-const publicFiles = new Set(["/account-navigation.css", "/account-navigation.js", "/account-privacy.html", "/account.html", "/account.css", "/account.js","/index.html", "/music.html", "/content.html", "/projects.html", "/support.html", "/faq.html", "/dashboard.html", "/privacy.html", "/tanktopia-eula.html", "/steady-privacy.html", "/steady-terms.html", "/styles.css", "/script.js", "/theme.js", "/support.js", "/dashboard.js", "/favicon.ico"]);
+const publicFiles = new Set(["/account-navigation.css", "/account-navigation.js", "/account-privacy.html", "/account.html", "/account.css", "/account.js","/index.html", "/music.html", "/content.html", "/projects.html", "/dashboard.html", "/privacy.html", "/tanktopia-eula.html", "/steady-privacy.html", "/steady-terms.html", "/styles.css", "/script.js", "/theme.js", "/dashboard.js", "/favicon.ico"]);
 
 publicFiles.add("/tanktopia-privacy.html");
 publicFiles.add("/fishadise.html");
@@ -80,7 +84,7 @@ async function readJson(request) {
 async function handleSupport(request, response, validate = validateSupportSubmission, successMessage = "Support request sent.") {
   if (request.method !== "POST") return json(response, 405, { message: "Method not allowed." });
   if (!String(request.headers["content-type"] || "").startsWith("application/json")) return json(response, 415, { message: "Content type must be application/json." });
-  if (!isAllowedOrigin(request.headers, process.env.ALLOWED_ORIGINS)) return json(response, 403, { message: "Request origin is not allowed." });
+  if (!isAllowedSupportOrigin(request.headers, process.env)) return json(response, 403, { message: "Request origin is not allowed." });
   if (isRateLimited(supportAttempts, clientAddress(request), 5, 10 * 60 * 1000)) return json(response, 429, { message: "Too many requests. Try again in a few minutes." });
 
   let body;
@@ -275,6 +279,23 @@ createServer(async (request, response) => {
       return json(response, 503, { message: "Reels are temporarily unavailable." });
     }
   }
+  if (url.pathname === "/api/account/tickets" || url.pathname.startsWith("/api/account/tickets/")) {
+    const write = request.method === "POST";
+    // Trust only the configured public host for TLS termination, never a caller-provided forwarded origin.
+    if (url.hostname === "broadwaypixels.com" || url.hostname === "www.broadwaypixels.com") url.protocol = "https:";
+    const input = new Request(url, {method: request.method, headers: request.headers,
+      ...(write ? {body: request, duplex: "half"} : {})});
+    const result = await customerTickets(input, ticketStore, () => isRateLimited(write ? customerWriteAttempts : customerReadAttempts,
+      clientAddress(request), write ? 40 : 180, 600000));
+    response.writeHead(result.status, Object.fromEntries(result.headers));
+    return response.end(await result.text());
+  }
+  if (request.method === "GET" && /^\/api\/dashboard\/tickets\/B\d{10}$/.test(url.pathname)) {
+    if (!dashboardAuthorized(request)) return json(response, 401, {message: "Sign in to view tickets."});
+    const ticket = await ticketStore.get(url.pathname.split("/").at(-1));
+    if (!ticket) return json(response, 404, {message: "Ticket not found."});
+    return json(response, 200, {replies: (ticket.replies || []).map(publicReply)});
+  }
   const ticketAction = url.pathname.match(/^\/api\/dashboard\/tickets\/(B\d{10})(?:\/(reply|archive|unarchive))?$/);
   if (ticketAction) return handleDashboardTicketAction(request, response, ticketAction[1], ticketAction[2] || "delete");
   if (url.pathname === "/api/support") return handleSupport(request, response);
@@ -286,6 +307,15 @@ createServer(async (request, response) => {
   if (url.pathname === "/api/dashboard/logout") return handleDashboardLogout(request, response);
   if (url.pathname === "/api/dashboard/session") return handleDashboardSession(request, response);
   if (!["GET", "HEAD"].includes(request.method)) return json(response, 405, { message: "Method not allowed." });
+
+  if (url.pathname === '/sitemap.xml' || url.pathname === '/robots.txt') {
+    const isSitemap = url.pathname === '/sitemap.xml';
+    response.writeHead(200, {
+      'Content-Type': isSitemap ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    return response.end(request.method === 'HEAD' ? undefined : isSitemap ? sitemapXml() : robotsTxt);
+  }
 
   const route = resolvePublicRequest(url.pathname);
   if (route.type === "redirect") {

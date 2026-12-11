@@ -16,7 +16,7 @@ Then open `http://localhost:8080`.
 - `/music`: year-grouped releases with direct Spotify and verified SoundCloud links
 - `/videos`: featured videos and the three newest Broadway Pixels YouTube Shorts; links to Instagram Reels and TikTok
 - `/projects`: apps, games, and software projects
-- `/support`: single form for project support, collaborations, press, and general questions
+- [Support](https://support.broadwaypixels.com/): help articles and contact form. The main site redirects old contact and FAQ bookmarks to the help center.
 - `/dashboard`: private dashboard for replying to, archiving, restoring, and deleting support tickets plus page views, sessions, sources, devices, and recent activity
 - `/privacy`: public Tanktopia privacy policy used by the store metadata handoff
 - `/tanktopia/eula`: public Tanktopia end user license agreement used by the store metadata handoff
@@ -27,7 +27,7 @@ Then open `http://localhost:8080`.
 - `theme.js`: early time-based theme selection with light, dark, and automatic visitor controls
 - `script.js`: mobile navigation, scroll reveals, current year, and privacy-preserving page-view collection
 - `dashboard.js`: authenticated analytics and support-ticket dashboard rendering
-- `support.js`: support form submission and UI states
+- [Support site](support-site/README.md): help center source and deployment instructions
 - `server.mjs`: dependency-free static server with Resend support, private ticket storage, first-party analytics, and dashboard endpoints
 - `api/support.js`: serverless support endpoint for Vercel-compatible hosting
 - `assets/broadway-pixels-logo-v2.png`: transparent Broadway Pixels wordmark used in the header, footer, and support emails
@@ -80,6 +80,6 @@ Latest Reels reads the public Broadway Pixels YouTube Shorts feed through `/api/
 3. Store `RESEND_API_KEY` as a Cloudflare Worker secret. Public email addresses and allowed origins are configured in `wrangler.jsonc`.
 4. Run `npm test`, `npm run build`, and `npm run cf:deploy`.
 
-The API key must only exist on the server. Never add the real key to `support.js`, HTML, Git, or Squarespace code injection. If the frontend remains on Squarespace, deploy `/api/support` separately and change the form fetch URL in `support.js` to that HTTPS endpoint.
+The API key belongs in the Worker’s secrets. The form on the support subdomain uses the ticket service through a Worker binding.
 
 The contact email is `Support@BroadwayPixels.com`. Before launch, confirm project status language, final domain DNS, analytics, privacy copy, and social preview image.

@@ -119,6 +119,38 @@ async function ticketAction(ticketId, action, options = {}) {
   return result;
 }
 
+function ticketConversation(ticket) {
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Conversation (" + ticket.replyCount + ")";
+  const thread = document.createElement("div");
+  thread.setAttribute("aria-live", "polite");
+  details.append(summary, thread);
+  let loading = false;
+  details.addEventListener("toggle", async () => {
+    if (!details.open || loading) return;
+    loading = true;
+    thread.textContent = "Loading replies…";
+    try {
+      const result = await fetch("/api/dashboard/tickets/" + ticket.ticketId, {headers: {Accept: "application/json"}});
+      if (!result.ok) throw new Error();
+      const {replies} = await result.json();
+      thread.replaceChildren();
+      for (const reply of replies) {
+        const byline = document.createElement("strong");
+        byline.textContent = (reply.author === "customer" ? "Customer" : "Support") + " · " + new Date(reply.sentAt).toLocaleString();
+        const body = document.createElement("p");
+        body.className = "ticket-card-message";
+        body.textContent = reply.message;
+        thread.append(byline, body);
+      }
+    } catch {
+      thread.textContent = "Replies could not be loaded. Close and reopen the conversation to retry.";
+    } finally { loading = false; }
+  });
+  return details;
+}
+
 function renderTickets() {
   const target = document.querySelector("#ticket-list");
   const count = document.querySelector("#ticket-count");
@@ -307,7 +339,9 @@ function renderTickets() {
       }
     });
 
-    card.append(header, topic, message, footer, replyForm);
+    card.append(header, topic, message);
+    if (ticket.replyCount) card.append(ticketConversation(ticket));
+    card.append(footer, replyForm);
     target.append(card);
   });
 }

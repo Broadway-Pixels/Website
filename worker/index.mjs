@@ -1,3 +1,4 @@
+import { customerTickets } from "../lib/customer-tickets.mjs";
 import {
   clearDashboardSessionCookie,
   createDashboardSession,
@@ -7,7 +8,7 @@ import {
   verifyDashboardCredentials,
   verifyDashboardSession,
 } from "./auth.mjs";
-import { isAllowedOrigin, sendSupportEmails, sendTicketReply, validateDeletionRequest, validateSupportSubmission, validateTicketReply } from "../lib/support.mjs";
+import { isAllowedOrigin, isAllowedSupportOrigin, sendSupportEmails, sendTicketReply, validateDeletionRequest, validateSupportSubmission, validateTicketReply } from "../lib/support.mjs";
 import { D1Store, validatePageView } from "./store.mjs";
 import { handleFleeterbaseVerification } from "../lib/fleeterbase-email.mjs";
 import { handleReels } from "../lib/reels.mjs";
@@ -72,7 +73,7 @@ async function dashboardAuthorized(request, env) {
 async function handleSupport(request, env, store, validate = validateSupportSubmission, successMessage = "Support request sent.") {
   if (request.method !== "POST") return json(405, { message: "Method not allowed." });
   if (!String(request.headers.get("Content-Type") || "").startsWith("application/json")) return json(415, { message: "Content type must be application/json." });
-  if (!allowed(request, env)) return json(403, { message: "Request origin is not allowed." });
+  if (!isAllowedSupportOrigin(requestHeaders(request), env)) return json(403, { message: "Request origin is not allowed." });
   if (await rateLimited(store, request, "support", 5, 10 * 60 * 1000)) return json(429, { message: "Too many requests. Try again in a few minutes." });
   let body;
   try {
@@ -215,6 +216,16 @@ async function handleRequest(request, env, ctx) {
     });
   }
   const store = new D1Store(env.DB);
+  if (url.pathname === "/api/account/tickets" || url.pathname.startsWith("/api/account/tickets/")) {
+    const write = request.method === "POST";
+    return customerTickets(request, store, () => rateLimited(store, request, write ? "ticket-write" : "ticket-read", write ? 40 : 180, 600000));
+  }
+  if (request.method === "GET" && /^\/api\/dashboard\/tickets\/B\d{10}$/.test(url.pathname)) {
+    if (!await dashboardAuthorized(request, env)) return json(401, {message: "Sign in to view tickets."});
+    const id = url.pathname.split("/").at(-1);
+    if (!await store.getTicket(id)) return json(404, {message: "Ticket not found."});
+    return json(200, {replies: await store.listTicketReplies(id)});
+  }
   const ticketAction = url.pathname.match(/^\/api\/dashboard\/tickets\/(B\d{10})(?:\/(reply|archive|unarchive))?$/);
   if (ticketAction) return handleTicketAction(request, env, store, ticketAction[1], ticketAction[2] || "delete");
   if (url.pathname === "/api/support") return handleSupport(request, env, store);

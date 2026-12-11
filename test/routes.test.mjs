@@ -7,8 +7,6 @@ test("serves clean public page routes from the existing HTML templates", () => {
   assert.deepEqual(resolvePublicRequest("/music"), { type: "file", file: "/music.html" });
   assert.deepEqual(resolvePublicRequest("/videos"), { type: "file", file: "/content.html" });
   assert.deepEqual(resolvePublicRequest("/projects"), { type: "file", file: "/projects.html" });
-  assert.deepEqual(resolvePublicRequest("/support"), { type: "file", file: "/support.html" });
-  assert.deepEqual(resolvePublicRequest("/faq"), { type: "file", file: "/faq.html" });
   assert.deepEqual(resolvePublicRequest("/dashboard"), { type: "file", file: "/dashboard.html" });
   assert.deepEqual(resolvePublicRequest("/privacy"), { type: "file", file: "/privacy.html" });
   assert.deepEqual(resolvePublicRequest("/fishadise/eula"), { type: "file", file: "/tanktopia-eula.html" });
@@ -19,9 +17,6 @@ test("serves clean public page routes from the existing HTML templates", () => {
 test("redirects legacy HTML and trailing-slash URLs", () => {
   assert.deepEqual(resolvePublicRequest("/index.html"), { type: "redirect", location: "/" });
   assert.deepEqual(resolvePublicRequest("/content.html"), { type: "redirect", location: "/videos" });
-  assert.deepEqual(resolvePublicRequest("/support/"), { type: "redirect", location: "/support" });
-  assert.deepEqual(resolvePublicRequest("/faq.html"), { type: "redirect", location: "/faq" });
-  assert.deepEqual(resolvePublicRequest("/faq/"), { type: "redirect", location: "/faq" });
   assert.deepEqual(resolvePublicRequest("/dashboard.html"), { type: "redirect", location: "/dashboard" });
   assert.deepEqual(resolvePublicRequest("/privacy.html"), { type: "redirect", location: "/privacy" });
   assert.deepEqual(resolvePublicRequest("/tanktopia-eula.html"), { type: "redirect", location: "/fishadise/eula" });
@@ -57,5 +52,15 @@ test("serves the shared game deletion page and preserves Match Mania links", () 
     "/match-mania-delete-account.html",
   ]) {
     assert.deepEqual(resolvePublicRequest(path), { type: "redirect", location: "/delete-account" });
+  }
+});
+
+test("old contact and FAQ addresses point at their support center pages", () => {
+  for (const [path, destination] of [["support", "contact"], ["contact", "contact"], ["faq", "faq"]]) {
+    for (const suffix of ["", "/", ".html"]) {
+      assert.deepEqual(resolvePublicRequest(`/${path}${suffix}`), {
+        type: "redirect", location: `https://support.broadwaypixels.com/${destination}`,
+      });
+    }
   }
 });

@@ -11,7 +11,7 @@ test('label page preserves four artist identities and real destinations', async 
   assert.match(html, /aria-current="page" href="\/label"/);
   assert.match(html, /href="https:\/\/ryzforge.com\/"/);
   assert.match(html, /href="https:\/\/socialimpaired.com\/"/);
-  assert.match(html, /href="\/support\?project=Music&amp;topic=Label%20inquiry"/);
+  assert.ok(html.includes('href="https://support.broadwaypixels.com/contact?category=Music&amp;topic=Inquiry"'));
   assert.match(html, /data-theme-toggle/);
   assert.match(html, /rel="canonical" href="https:\/\/broadwaypixels.com\/label"/);
   for (const [, asset] of html.matchAll(/src="(\/assets\/[^"?]+)"/g)) await readFile(new URL(`..${asset}`, import.meta.url));
@@ -23,7 +23,7 @@ test('label clean route and legacy links resolve', () => {
 });
 
 test('main site navigation exposes the label without removing Music', async () => {
-  for (const file of ['index', 'music', 'content', 'projects', 'support', 'faq']) {
+  for (const file of ['index', 'music', 'content', 'projects']) {
     const html = await readFile(new URL(`../${file}.html`, import.meta.url), 'utf8');
     assert.match(html, /href="\/label">Label<\/a>/);
     assert.match(html, /href="\/music">Music<\/a>/);

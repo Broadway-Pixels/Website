@@ -1,0 +1,57 @@
+"""Check the release build, including every indexed destination and illustrated step."""
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+dist = Path(__file__).resolve().parent / "dist"
+
+
+class Document(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.ids = set()
+        self.images = []
+        self.links = set()
+        self.feed(html)
+
+    def handle_starttag(self, tag, attributes):
+        values = dict(attributes)
+        if values.get("id"):
+            self.ids.add(values["id"])
+        if tag == "a":
+            self.links.add(values.get("href", ""))
+        if tag == "img":
+            self.images.append(values)
+
+
+def path_file(path):
+    if path.startswith("/assets/"):
+        return dist / path[1:]
+    return dist / (path.strip("/") + ".html" if path != "/" else "index.html")
+
+
+index = json.loads((dist / "assets/search-index.json").read_text())
+docs = {}
+for file in dist.rglob("*.html"):
+    route = "/" if file.name == "index.html" else "/" + file.relative_to(dist).with_suffix("").as_posix()
+    docs[route] = Document(file.read_text())
+for item in index:
+    url = urlsplit(item["url"])
+    if url.netloc:
+        assert url.scheme == "https" and url.netloc == "broadwaypixels.com" and url.path == "/account", item["url"]
+        continue
+    assert url.path in docs, item["url"]
+    assert not url.fragment or url.fragment in docs[url.path].ids, item["url"]
+for route, doc in docs.items():
+    for image in doc.images:
+        assert path_file(image["src"]).is_file() and "alt" in image, (route, image)
+    for link in doc.links:
+        url = urlsplit(link)
+        if not url.scheme and url.path.startswith("/"):
+            assert path_file(url.path).is_file(), (route, link)
+assert "/faq" in docs["/"].links
+assert "https://broadwaypixels.com/account#tickets" in docs["/"].links
+assert "https://broadwaypixels.com/" in docs["/"].links
+assert len([image for image in docs["/themes"].images if image.get("class") == "guide-step"]) == 2
+print(f"Verified {len(docs)} help pages and {len(index)} search destinations.")

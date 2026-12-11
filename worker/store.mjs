@@ -80,7 +80,7 @@ export class D1Store {
       SELECT tickets.*,
         (SELECT COUNT(*) FROM ticket_replies WHERE ticket_replies.ticket_id = tickets.ticket_id) AS reply_count,
         (SELECT MAX(sent_at) FROM ticket_replies WHERE ticket_replies.ticket_id = tickets.ticket_id) AS last_replied_at
-      FROM tickets ORDER BY created_at DESC LIMIT ?
+      FROM tickets ORDER BY updated_at DESC, ticket_id DESC LIMIT ?
     `).bind(safeLimit).all();
     return result.results.map(ticketFromRow);
   }
@@ -103,6 +103,57 @@ export class D1Store {
       this.database.prepare("UPDATE tickets SET updated_at = ? WHERE ticket_id = ?").bind(timestamp, ticketId),
     ]);
     return results.every((result) => result.success);
+  }
+
+  async claimTickets({uid, email}) {
+    await this.database.prepare("UPDATE tickets SET owner_uid = ? WHERE owner_uid IS NULL AND email = ? COLLATE NOCASE")
+      .bind(uid, email).run();
+  }
+
+  async listCustomerTickets(uid, date, id, limit) {
+    const cursor = date ? " AND (created_at, ticket_id) < (?, ?)" : "";
+    const params = date ? [uid, date, id, limit] : [uid, limit];
+    const rows = await this.database.prepare("SELECT ticket_id, topic, status, created_at, updated_at FROM tickets WHERE owner_uid = ?" +
+      cursor + " ORDER BY created_at DESC, ticket_id DESC LIMIT ?").bind(...params).all();
+    return rows.results.map(ticketFromRow);
+  }
+
+  async customerThread(uid, id) {
+    const [tickets, replies] = await this.database.batch([
+      this.database.prepare("SELECT * FROM tickets WHERE owner_uid = ? AND ticket_id = ?").bind(uid, id),
+      this.database.prepare(`SELECT r.author, r.message, r.sent_at AS sentAt FROM ticket_replies r
+        JOIN tickets t ON r.ticket_id = t.ticket_id WHERE t.owner_uid = ? AND t.ticket_id = ? ORDER BY r.id`).bind(uid, id),
+    ]);
+    return tickets.results.length ? {...ticketFromRow(tickets.results[0]), replies: replies.results} : null;
+  }
+
+  async listTicketReplies(id) {
+    const rows = await this.database.prepare("SELECT author, message, sent_at AS sentAt FROM ticket_replies WHERE ticket_id = ? ORDER BY id").bind(id).all();
+    return rows.results;
+  }
+
+  async closeCustomerTicket(uid, id) {
+    const result = await this.database.prepare(`UPDATE tickets SET updated_at = CASE WHEN status = 'open' THEN ? ELSE updated_at END,
+      status = 'archived' WHERE owner_uid = ? AND ticket_id = ?`).bind(new Date().toISOString(), uid, id).run();
+    return result.meta.changes > 0;
+  }
+
+  async customerReply(uid, id, message, requestId) {
+    const stamp = new Date().toISOString();
+    const [, , result] = await this.database.batch([
+      this.database.prepare(`INSERT INTO ticket_replies(ticket_id, message, sent_at, author, request_id)
+        SELECT ticket_id, ?, ?, 'customer', ? FROM tickets WHERE ticket_id = ? AND owner_uid = ? AND status = 'open'
+        ON CONFLICT(ticket_id, request_id) WHERE request_id IS NOT NULL DO NOTHING`).bind(message, stamp, requestId, id, uid),
+      this.database.prepare(`UPDATE tickets SET updated_at = (SELECT MAX(sent_at) FROM ticket_replies WHERE ticket_id = ?)
+        WHERE owner_uid = ? AND ticket_id = ? AND updated_at < (SELECT sent_at FROM ticket_replies WHERE ticket_id = ? AND request_id = ?)`)
+        .bind(id, uid, id, id, requestId),
+      this.database.prepare(`SELECT t.status, r.message FROM tickets t LEFT JOIN ticket_replies r ON t.ticket_id = r.ticket_id AND r.request_id = ?
+        WHERE t.ticket_id = ? AND t.owner_uid = ?`).bind(requestId, id, uid),
+    ]);
+    const row = result.results[0];
+    if (!row) return "missing";
+    if (row.message != null) return row.message === message ? "saved" : "conflict";
+    return "closed";
   }
 
   async removeTicket(ticketId) {

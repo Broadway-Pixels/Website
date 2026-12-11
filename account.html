@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your account | Broadway Pixels</title>
-<meta name="description" content="Manage your Broadway Pixels account and connected Fishadise progress.">
+<title>My Account | Broadway Pixels</title>
+<meta name="description" content="Manage your support tickets, account details, and Fishadise progress.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://broadwaypixels.com/account">
 <link rel="icon" href="/assets/broadway-pixels-favicon-48.png">
@@ -11,9 +11,9 @@
 <script src="/account.js" type="module"></script>
 </head>
 <body>
-<header><a href="/" aria-label="Broadway Pixels home"><img src="/account-logo.png" width="180" height="100" alt="Broadway Pixels"></a><nav aria-label="Main"><a href="https://fishadise.com">Fishadise</a><a href="/support">Support</a></nav></header>
+<header><a href="/" aria-label="Broadway Pixels home"><img src="/account-logo.png" width="180" height="100" alt="Broadway Pixels"></a><nav aria-label="Main"><a href="https://fishadise.com">Fishadise</a><a href="https://support.broadwaypixels.com/">Support</a></nav></header>
 <main>
-<h1>Your Broadway Pixels account</h1>
+<h1>My Account</h1>
 <p id="status" role="status" aria-live="polite">Connecting securely…</p>
 <section id="guest" hidden>
 <div class="modes"><button id="sign-in-mode" class="selected" type="button" aria-pressed="true">Sign in</button><button id="create-mode" type="button" aria-pressed="false">Create account</button></div>
@@ -28,6 +28,27 @@
 </form>
 </section>
 <section id="member" hidden>
+<section id="tickets" aria-labelledby="tickets-heading" tabindex="-1">
+  <div class="section-heading ticket-heading"><h2 id="tickets-heading">Support Tickets</h2><a href="https://support.broadwaypixels.com/contact">New ticket</a></div>
+  <p id="ticket-status" role="status" aria-live="polite"></p>
+  <fieldset id="ticket-controls"><legend class="visually-hidden">Manage tickets</legend>
+    <div id="ticket-overview">
+      <ul id="ticket-list"></ul>
+      <div class="actions"><button id="ticket-more" type="button" hidden>Load more</button><button id="ticket-refresh" type="button" hidden>Refresh tickets</button></div>
+    </div>
+    <article id="ticket-detail" hidden>
+      <button type="button" id="ticket-back" class="text-button">All tickets</button>
+      <h3 id="ticket-title" tabindex="-1"></h3><p id="ticket-meta" class="help"></p>
+      <ol id="ticket-thread" aria-label="Conversation"></ol>
+      <form id="ticket-reply-form"><label for="ticket-reply">Your reply</label><textarea id="ticket-reply" rows="4" maxlength="5000" required></textarea>
+        <div class="actions"><button type="submit">Send reply</button><button id="ticket-close" class="text-button" type="button">Close ticket</button></div>
+      </form>
+      <div id="ticket-close-confirm" hidden><p>Close this ticket? You can still read the conversation.</p>
+        <div class="actions"><button id="ticket-confirm-close" type="button">Close ticket</button><button id="ticket-cancel-close" type="button">Keep open</button></div>
+      </div>
+    </article>
+  </fieldset>
+</section>
 <div class="section-heading"><h2>Profile</h2><button id="sign-out" class="text-button" type="button">Sign out</button></div>
 <form id="profile-form"><img id="profile-avatar" class="profile-avatar" src="/account/avatars/goldfish.png" alt="Your cartoon fish profile icon" width="96" height="96"><fieldset><legend>Choose your fish icon</legend><div id="avatar-picker" class="avatar-picker"></div></fieldset><label for="player-name">Player name</label><input id="player-name" autocomplete="nickname" minlength="1" maxlength="32" required><button type="submit">Save profile</button></form>
 <dl><dt>Email</dt><dd id="account-email"></dd><dt>Email status</dt><dd id="email-status"></dd><dt>Connected sign-ins</dt><dd id="providers"></dd></dl>
@@ -38,5 +59,5 @@
 </section>
 <noscript><p>Turn on JavaScript to securely sign in and manage your account.</p></noscript>
 </main>
-<footer><a href="/account/privacy">Privacy</a><a href="https://fishadise.com/terms">Terms</a><a href="/support">Get help</a><span>Broadway Pixels</span></footer>
+<footer><a href="/account/privacy">Privacy</a><a href="https://fishadise.com/terms">Terms</a><a href="https://support.broadwaypixels.com/">Get help</a><span>Broadway Pixels</span></footer>
 </body></html>

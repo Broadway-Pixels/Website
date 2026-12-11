@@ -1,4 +1,4 @@
-import { isAllowedOrigin, sendSupportEmails, validateSupportSubmission } from "../lib/support.mjs";
+import { isAllowedSupportOrigin, sendSupportEmails, validateSupportSubmission } from "../lib/support.mjs";
 import { createTicketId } from "../lib/tickets.mjs";
 
 const attempts = new Map();
@@ -18,7 +18,7 @@ export default async function handler(request, response) {
   response.setHeader("Cache-Control", "no-store");
   if (request.method !== "POST") return response.status(405).json({ message: "Method not allowed." });
   if (!String(request.headers["content-type"] || "").startsWith("application/json")) return response.status(415).json({ message: "Content type must be application/json." });
-  if (!isAllowedOrigin(request.headers, process.env.ALLOWED_ORIGINS)) return response.status(403).json({ message: "Request origin is not allowed." });
+  if (!isAllowedSupportOrigin(request.headers, process.env)) return response.status(403).json({ message: "Request origin is not allowed." });
 
   const ip = String(request.headers["x-forwarded-for"] || request.socket?.remoteAddress || "unknown").split(",")[0].trim();
   if (isRateLimited(ip)) return response.status(429).json({ message: "Too many requests. Try again in a few minutes." });

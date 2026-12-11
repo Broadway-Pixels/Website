@@ -3,18 +3,21 @@ import { copyFile, mkdir, readdir, rm, writeFile, cp } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { legacyPages } from "../lib/routes.mjs";
+import { sitemapXml, robotsTxt } from "../lib/seo.mjs";
 
 const root = new URL("../", import.meta.url);
 const output = new URL("../dist/", import.meta.url);
 const files = [
   "account.html", "account.css", "account-navigation.css",
   "label.html", "label.css",
-  "index.html", "music.html", "projects.html", "support.html", "faq.html", "dashboard.html",
-  "privacy.html", "delete-account.html", "delete-account.js", "fishadise.html", "fishadise.css", "styles.css", "script.js", "reels.js", "theme.js", "support.js", "dashboard.js", "favicon.ico", "app-ads.txt",
+  "index.html", "music.html", "projects.html", "dashboard.html",
+  "privacy.html", "delete-account.html", "delete-account.js", "fishadise.html", "fishadise.css", "styles.css", "script.js", "reels.js", "theme.js", "dashboard.js", "favicon.ico", "app-ads.txt",
 ];
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
+await writeFile(new URL('sitemap.xml', output), sitemapXml(), 'utf8');
+await writeFile(new URL('robots.txt', output), robotsTxt, 'utf8');
 await build({ entryPoints: [fileURLToPath(new URL('../account/client.mjs', import.meta.url))], bundle: true,
   outfile: fileURLToPath(new URL('account.js', output)), format: 'esm', minify: true,
   define: { ACCOUNT_EMULATOR: 'false' } });

@@ -7,7 +7,7 @@ test('avatars accept only the shared cartoon catalogue, including safe defaults'
  for(const url of [null,'https://example.com/tracker.png','https://broadwaypixels.com/account/avatars/goldfish.png?other=1','javascript:alert(1)'])assert.equal(avatarId(url),'goldfish');
 });
 test('main pages expose the account link and signed-in avatar navigation',async()=>{
- for(const name of ['index','music','content','projects','support','faq','privacy']){
+ for(const name of ['index','music','content','projects','privacy']){
   const html=await readFile(new URL('../'+name+'.html',import.meta.url),'utf8');assert.match(html,/href="\/account" data-account-link/);assert.match(html,/account-navigation.js/);
  }
 });

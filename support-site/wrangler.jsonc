@@ -1,0 +1,29 @@
+{
+  "name": "broadwaypixels-support",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-08-29",
+  "account_id": "74e5863d8bfe799ac2e60352b3a05007",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "support.broadwaypixels.com",
+      "custom_domain": true
+    }
+  ],
+  "build": {
+    "command": "python3 build.py"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "services": [
+    {
+      "binding": "TICKETS",
+      "service": "broadwaypixels"
+    }
+  ]
+}

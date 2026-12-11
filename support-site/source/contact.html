@@ -1,0 +1,40 @@
+<main id="main"><div class="wrap guide request">
+  <header class="guide-head" id="account-deletion"><h1>Contact Us</h1></header>
+  <div class="contact-layout">
+    <form id="support-form" class="support-form" action="/contact" method="post" aria-label="Contact Support">
+      <div class="form-grid">
+        <div class="form-field"><label for="support-name">Your name</label><input id="support-name" name="name" autocomplete="name" minlength="2" maxlength="80" required></div>
+        <div class="form-field"><label for="support-email">Email address</label><input id="support-email" type="email" name="email" autocomplete="email" maxlength="254" required></div>
+      </div>
+      <div class="form-field"><label for="request-category">Category</label><select id="request-category" name="category"><option value="">General</option>{{categories}}</select></div>
+      <div id="request-followup" class="form-grid" hidden>
+        <div class="form-field" id="request-product-field" hidden><label for="request-product">Product</label><select id="request-product" name="product" disabled></select></div>
+        <div class="form-field"><label for="request-reason">Topic</label><select id="request-reason" name="reason" disabled></select></div>
+      </div>
+      <fieldset id="message-fields" class="contact-fields">
+        <legend class="sr">Message</legend>
+        <div class="form-field"><label for="support-message">How can we help?</label><textarea id="support-message" name="message" rows="5" minlength="20" maxlength="5000" required></textarea></div>
+        <div class="form-field"><label for="support-link">Helpful link <span>(optional)</span></label><input id="support-link" name="link" type="url" inputmode="url" maxlength="500" placeholder="https://"></div>
+        <p id="request-guide" hidden></p>
+      </fieldset>
+      <fieldset id="deletion-fields" class="contact-fields" disabled hidden>
+        <legend class="sr">Account Deletion</legend>
+        <div class="form-grid">
+          <div class="form-field"><label for="deletion-game">Product</label><select id="deletion-game" name="game" required><option value="">Choose a product</option><option>Website</option>{{products}}<option value="other">Other</option></select><small id="deletion-product-note" hidden></small></div>
+          <div class="form-field" id="deletion-other-game-field" hidden><label for="deletion-other-game">Product name</label><input id="deletion-other-game" name="otherGame" minlength="2" maxlength="100" disabled></div>
+        </div>
+        <div class="form-field"><label for="deletion-details">Account details <span>(optional)</span></label><textarea id="deletion-details" name="details" rows="3" maxlength="1000" aria-describedby="deletion-note"></textarea><small id="deletion-note">Leave out passwords and sign-in codes.</small></div>
+        <label class="deletion-acknowledgment"><input id="deletion-acknowledged" name="acknowledged" type="checkbox" autocomplete="off" required><span>I understand that deleting my account is permanent.</span></label>
+      </fieldset>
+      <div class="honeypot" aria-hidden="true"><label for="support-company">Company</label><input id="support-company" name="company" tabindex="-1" autocomplete="off"></div>
+      <div class="support-submit-row"><button type="submit" disabled>Send</button>{{submit_notice}}</div>
+      <p id="send-status" role="status" aria-live="polite"></p>
+    </form>
+    <aside class="contact-aside" aria-labelledby="contact-tip">
+      <img src="/assets/support-waterfront-clouds.jpg" alt="" width="1024" height="768" decoding="async">
+      <div><h2 id="contact-tip">Help Us Reply Faster</h2><p id="contact-tip-copy">Tell us what happened and what you expected. For app issues, include your device and app version.</p></div>
+    </aside>
+  </div>
+</div></main>
+<script type="application/json" id="request-options">{{options}}</script>
+{{submit_script}}

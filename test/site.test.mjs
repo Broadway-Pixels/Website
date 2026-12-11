@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const publicPages = ["index.html", "music.html", "content.html", "projects.html", "support.html", "faq.html", "privacy.html", "delete-account.html", "tanktopia-eula.html", "steady-privacy.html", "steady-terms.html"];
+const publicPages = ["index.html", "music.html", "content.html", "projects.html", "privacy.html", "delete-account.html", "tanktopia-eula.html", "steady-privacy.html", "steady-terms.html"];
 
 test("Broadway Pixels does not promote the legacy Steady legal pages", async () => {
   const privacy = await readFile(new URL("../privacy.html", import.meta.url), "utf8");
@@ -133,26 +133,15 @@ test("projects page includes Electric Buddy with its existing artwork and live a
   assert.match(icon, /<svg/);
 });
 
-test("FAQ page answers common music and AI questions", async () => {
-  const faq = await readFile(new URL("../faq.html", import.meta.url), "utf8");
-  const support = await readFile(new URL("../support.html", import.meta.url), "utf8");
-  assert.match(faq, /<h1>Questions, answered\.<\/h1>/);
-  assert.match(faq, /Is any of your music made with AI\?/);
-  assert.match(faq, /Every release is written, arranged, produced, and finished by myself\./);
-  assert.doesNotMatch(faq, /Every Broadway Pixels release/);
-  assert.match(faq, /AI is used in some software projects and video workflows, but never to make the songs\./);
-  assert.match(faq, /"@type": "FAQPage"/);
-  assert.doesNotMatch(support, /<section class="faq-section"/);
-});
-
-test("every public page offers Contact and FAQ under Support", async () => {
-  const pages = await Promise.all(publicPages.map((file) => readFile(new URL(`../${file}`, import.meta.url), "utf8")));
-  pages.forEach((page) => {
-    assert.match(page, /<details class="nav-group">/);
-    assert.match(page, /href="\/support"[^>]*>Contact<\/a>/);
-    assert.match(page, /href="\/faq"[^>]*>FAQ<\/a>/);
-    assert.ok(page.indexOf('href="/faq"') < page.indexOf('href="/support"'));
-  });
+test("every public page links straight to the support center and the brand links home", async () => {
+  for (const file of publicPages) {
+    const html = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
+    const nav = html.match(/<nav id="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav, file);
+    assert.ok(nav.includes('<a href="https://support.broadwaypixels.com/">Support</a>'), file);
+    assert.doesNotMatch(nav, /<summary>Support|href="\/(?:faq|support|contact)"/);
+    assert.match(html, /<a class="brand brand-image" href="\/" aria-label="Broadway Pixels home">/);
+  }
 });
 
 test("game account deletion uses a dedicated form for current and future games", async () => {
@@ -166,7 +155,7 @@ test("game account deletion uses a dedicated form for current and future games",
     assert.ok(page.includes(`>${game}</option>`));
   }
   assert.doesNotMatch(page, /\/support\?project=|What happens next|Broadway Pixels Games/);
-  const referringPages = ["support.html", "match-mania-privacy.html"];
+  const referringPages = ["match-mania-privacy.html"];
   for (const file of referringPages) {
     const referringPage = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
     assert.match(referringPage, /href="\/delete-account"/);

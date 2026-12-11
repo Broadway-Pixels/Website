@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isAllowedOrigin, sendSupportEmails, sendTicketReply, validateSupportSubmission, validateTicketReply } from "../lib/support.mjs";
+import { isAllowedOrigin, isAllowedSupportOrigin, sendSupportEmails, sendTicketReply, validateSupportSubmission, validateTicketReply } from "../lib/support.mjs";
 
 const validSubmission = {
   name: "River Samsel",
@@ -139,4 +139,14 @@ test("validates and sends a branded dashboard reply", async () => {
   assert.match(payload.subject, /^\[B4829173056\] Re:/);
   assert.match(payload.html, /A reply from Broadway Pixels/);
   assert.match(payload.html, /broadway-pixels-logo-v2\.png/);
+});
+
+test("accepts the help center origin for public forms only", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { vars } = JSON.parse(await readFile(new URL("../wrangler.jsonc", import.meta.url), "utf8"));
+  const host = "broadwaypixels.com";
+  const origin = "https://support.broadwaypixels.com";
+  assert.equal(isAllowedSupportOrigin({ origin, host }, vars), true);
+  assert.equal(isAllowedOrigin({ origin, host }, vars.ALLOWED_ORIGINS), false);
+  assert.equal(isAllowedSupportOrigin({ origin: "https://unrelated.example", host }, vars), false);
 });

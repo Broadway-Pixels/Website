@@ -29,18 +29,15 @@ Then open `http://localhost:8080`.
 - `dashboard.js`: authenticated analytics and support-ticket dashboard rendering
 - [Support site](support-site/README.md): help center source and deployment instructions
 - `server.mjs`: dependency-free static server with Resend support, private ticket storage, first-party analytics, and dashboard endpoints
-- `api/support.js`: serverless support endpoint for Vercel-compatible hosting
 - `assets/broadway-pixels-logo-v2.png`: transparent Broadway Pixels wordmark used in the header, footer, and support emails
 - `assets/broadway-pixels-favicon.png`: circular Broadway Pixels logo used in browser tabs
-- `assets/artist-hero.webp` and `assets/artist-portrait.webp`: current artist photography from the live site
+- `assets/artist-hero.webp` and `assets/artist-portrait-car.jpeg`: current artist photography from the live site
 - `assets/anything-cover.jpg`: Spotify artwork for the latest release, Anything
 - `assets/youtube-*.jpg`: current Broadway Pixels YouTube thumbnails
 - `assets/vidioza-app-preview.png`: current Vidioza product website preview
 - `assets/autoclicker-app-icon.png`: Autoclicker project icon used on the Projects page
-- `assets/tanktopia-background.png` and `assets/tanktopia-logo.png`: Tanktopia project art and wordmark
+- `assets/tanktopia-background.png` and `assets/fishadise-logo.png`: Fishadise project art and wordmark
 - `assets/kixkan-preview.jpg`: branded KixKan Linux project preview
-- `assets/app-worlds.jpg`: optimized app-development artwork
-- `assets/app-worlds.png`: original generated Broadway Pixels illustration
 
 ## Squarespace path
 
@@ -58,8 +55,6 @@ npm run cf:dev
 ```
 
 Production configuration lives in `wrangler.jsonc`. Store `RESEND_API_KEY`, `DASHBOARD_USERNAME`, `DASHBOARD_PASSWORD`, and `DASHBOARD_SESSION_SECRET` with `wrangler secret`; never place their real values in the repository. Apply migrations with `npm run cf:migrate:remote`, then deploy with `npm run cf:deploy`.
-
-The legacy Node/Nginx files remain temporarily for rollback while the Cloudflare deployment is proven. They are no longer the intended production hosting path after cutover.
 
 Latest Reels reads the public Broadway Pixels YouTube Shorts feed through `/api/reels`. The Worker caches the feed and serves thumbnails through the same origin; no social account credentials or extra Cloudflare resources are required. The Videos page keeps its bundled cards if the feed cannot load. Instagram- or TikTok-only uploads do not appear in this feed.
 

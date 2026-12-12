@@ -148,7 +148,7 @@ test("only the current reel IDs can fetch JPEG thumbnails, with a shared cache a
     requests.push(url);
     assert.deepEqual(Object.keys(init.headers), ["Accept"]);
     if (url === feedUrl) return atom(completeFeed());
-    assert.equal(url, `https://i.ytimg.com/vi/${first}/hqdefault.jpg`);
+    assert.equal(url, `https://i.ytimg.com/vi/${first}/maxresdefault.jpg`);
     return new Response(jpeg, { headers: { "Content-Type": "image/jpeg", "Set-Cookie": "upstream=private" } });
   } };
   const thumb = (id) => handleReels(new Request(`${origin}/api/reels/thumbnail/${id}`, { headers: { Cookie: "visitor=private" } }), options);

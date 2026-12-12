@@ -5,7 +5,7 @@
     "category": "Apps",
     "title": "Quickstart",
     "summary": "Sign in to Steady, log your first glass of water, and choose which reminders you want.",
-    "body": "## How do I sign in with Apple?\nOn iPhone, tap **Sign in with Apple**. If you already use Steady with email, choose **Have an account? Sign in**. You can connect Apple later in **Settings → Account**.\n\n## Log your first glass of water\n1. Open **Food** and find **Water** in your diary. Tap the **+** next to your daily total.\n2. Choose an amount or enter your own in ounces, then tap **Add water**. Your diary shows the updated total.\n\n## Where can I change reminders?\nOpen **Settings → Smart reminders**. Turn on the check-ins you want. Reminders use your device’s local time.\n\n## How do I connect Apple Health?\nOpen Settings, find Apple Health above Account, then choose Continue to view Apple's permission options. Sharing is optional. You control each permission in the Apple Health app and can disconnect at any time.\n\n## Why does a food scan need review?\nBarcode databases and photo estimates can be incomplete. Steady asks you to verify the serving and label values before logging so uncertain nutrition is never presented as exact.\n\n## How do I manage or cancel Steady Pro?\nOpen Settings and choose Manage subscription. Apple handles billing, renewals, cancellations, and trial eligibility through your App Store account.\n\n## How is my account data handled?\nSigned-in data is kept private with account-level access controls. You can sign out or permanently delete your account and app data from Settings.",
+    "body": "## How Do I Sign In With Apple?\nOn iPhone, tap **Sign in with Apple**. If you already use Steady with email, choose **Have an account? Sign in**. You can connect Apple later in **Settings → Account**.\n\n## Log Your First Glass of Water\n1. Open **Food** and find **Water** in your diary. Tap the **+** next to your daily total.\n2. Choose an amount or enter your own in ounces, then tap **Add water**. Your diary shows the updated total.\n\n## Where Can I Change Reminders?\nOpen **Settings → Smart reminders**. Turn on the check-ins you want. Reminders use your device’s local time.\n\n## How Do I Connect Apple Health?\nOpen Settings, find Apple Health above Account, then choose Continue to view Apple's permission options. Sharing is optional. You control each permission in the Apple Health app and can disconnect at any time.\n\n## Why Does a Food Scan Need Review?\nBarcode databases and photo estimates can be incomplete. Steady asks you to verify the serving and label values before logging so uncertain nutrition is never presented as exact.\n\n## How Do I Manage or Cancel Steady Pro?\nOpen Settings and choose Manage subscription. Apple handles billing, renewals, cancellations, and trial eligibility through your App Store account.\n\n## How Is My Account Data Handled?\nSigned-in data is kept private with account-level access controls. You can sign out or permanently delete your account and app data from Settings.",
     "topics": [
       "iPhone",
       "settings",
@@ -22,9 +22,9 @@
     "slug": "fleeterbase-help",
     "product": "Fleeterbase",
     "category": "Apps",
-    "title": "Using the Fleeterbase app and web workspace",
+    "title": "Using the Fleeterbase App and Web Workspace",
     "summary": "Get help with account access, vehicles, reservations, location updates and billing.",
-    "body": "## Account access\n\nCreate and verify an account at fleeterbase.com, then use the same email and password in the iPhone app. If a verification message is delayed, open the website sign-in panel and request a new one.\n\n## Vehicles and VIN autofill\n\nOpen Vehicles to add or edit a vehicle. Enter a 17-character VIN and choose Decode VIN to fill available details from the NHTSA database. Confirm decoded information before saving.\n\n## Reservations and connected services\n\nReservations saved in your Fleeterbase cloud workspace appear across supported devices. Turo CSV import, Gmail import, and Bouncie tracking are configured from the web workspace. Google, Bouncie, Turo, and Stripe are separate services with their own requirements.\n\n## Map and location data\n\nThe map shows the most recent stored location for each mapped vehicle. GPS, cellular, and provider data can be delayed or unavailable. Do not rely on Fleeterbase as an emergency or theft-recovery service.\n\n## Plans and billing\n\nThe Free plan supports up to three vehicles. Eligible accounts can start one 14-day Pro trial without a card. Existing subscribers can open Account in the app to reach billing management.\n\n## Delete your account\n\nIn the iPhone app, open Account → Privacy → Delete account permanently. Enter your current password and confirm the warning. Active Pro subscriptions must be canceled before account deletion.",
+    "body": "## Account Access\n\nCreate and verify an account at fleeterbase.com, then use the same email and password in the iPhone app. If a verification message is delayed, open the website sign-in panel and request a new one.\n\n## Vehicles and VIN Autofill\n\nOpen Vehicles to add or edit a vehicle. Enter a 17-character VIN and choose Decode VIN to fill available details from the NHTSA database. Confirm decoded information before saving.\n\n## Reservations and Connected Services\n\nReservations saved in your Fleeterbase cloud workspace appear across supported devices. Turo CSV import, Gmail import, and Bouncie tracking are configured from the web workspace. Google, Bouncie, Turo, and Stripe are separate services with their own requirements.\n\n## Map and Location Data\n\nThe map shows the most recent stored location for each mapped vehicle. GPS, cellular, and provider data can be delayed or unavailable. Do not rely on Fleeterbase as an emergency or theft-recovery service.\n\n## Plans and Billing\n\nThe Free plan supports up to three vehicles. Eligible accounts can start one 14-day Pro trial without a card. Existing subscribers can open Account in the app to reach billing management.\n\n## Delete Your Account\n\nIn the iPhone app, open Account → Privacy → Delete account permanently. Enter your current password and confirm the warning. Active Pro subscriptions must be canceled before account deletion.",
     "topics": [
       "VIN",
       "map",
@@ -38,7 +38,7 @@
     "category": "Apps",
     "title": "Gameplay Walkthrough",
     "summary": "Play through Level 1, spot a three-dog match and use the move counter to earn your first star.",
-    "body": "## Play a level\n1. Open Doggy Match Mania, go to the map and tap **1**. The target card tells you what earns the first star. In the Level 1 example below, you need **100 points**.\n   ![The Level 1 target card asks for 100 points and one star.](/assets/doggy-step-target.webp 640x260)\n2. Tap **Play**. Check **Moves** above the board. You start this level with six swaps. You can play it without choosing a booster.\n\n## Make your first match\nSwipe a dog one square up, down, left or right to trade places with its neighbor. Line up three dogs with the same face in a row or column. Matching dogs disappear, and more dogs drop into the open spaces.\n**Spot the match.** Look at the two pointy-eared brown dogs at the left of the third row. Which dog could you move to put a third one beside them?\n{{doggy-first-match}}\nOn your own board, look beside the pair as well as above and below it. If an ordinary swap makes no match, the dogs slide back and you keep the move.\n\n## Reach the target\n1. Compare **Score** with **Target** after the dogs settle. In this example you have 90 points, three moves left and a target of 100. You only need 10 more points for the first star.\n   ![The counters show a score of 90, three moves left, and a target of 100.](/assets/doggy-step-score.webp 704x137)\n2. Look for another pair you can complete in one swap. When a match drops dogs into a second match, that second one clears on its own.\n3. On the **Level completed!** screen, tap **Next**. Read the next level’s target card before you play. If you run out of moves below the target, tap **Again** on the **Level failed!** screen to retry.\n\n## Download\nDoggy Match Mania is currently available on [iOS](https://apps.apple.com/us/app/doggy-match-mania/id1130796915).",
+    "body": "## Play a Level\n1. Open Doggy Match Mania, go to the map and tap **1**. The target card tells you what earns the first star. In the Level 1 example below, you need **100 points**.\n   ![The Level 1 target card asks for 100 points and one star.](/assets/doggy-step-target.webp 640x260)\n2. Tap **Play**. Check **Moves** above the board. You start this level with six swaps. You can play it without choosing a booster.\n\n## Make Your First Match\nSwipe a dog one square up, down, left or right to trade places with its neighbor. Line up three dogs with the same face in a row or column. Matching dogs disappear, and more dogs drop into the open spaces.\n**Spot the match.** Look at the two pointy-eared brown dogs at the left of the third row. Which dog could you move to put a third one beside them?\n{{doggy-first-match}}\nOn your own board, look beside the pair as well as above and below it. If an ordinary swap makes no match, the dogs slide back and you keep the move.\n\n## Reach the Target\n1. Compare **Score** with **Target** after the dogs settle. In this example you have 90 points, three moves left and a target of 100. You only need 10 more points for the first star.\n   ![The counters show a score of 90, three moves left, and a target of 100.](/assets/doggy-step-score.webp 704x137)\n2. Look for another pair you can complete in one swap. When a match drops dogs into a second match, that second one clears on its own.\n3. On the **Level completed!** screen, tap **Next**. Read the next level’s target card before you play. If you run out of moves below the target, tap **Again** on the **Level failed!** screen to retry.\n\n## Download\nDoggy Match Mania is currently available on [iOS](https://apps.apple.com/us/app/doggy-match-mania/id1130796915).",
     "topics": [
       "iOS",
       "iPhone",
@@ -62,7 +62,7 @@
     "category": "Apps",
     "title": "Gameplay Walkthrough",
     "summary": "Play Level 1, spot a swap that clears two groups of cats, and read the score bar to see when you’ve earned a star.",
-    "body": "## Play a level\n1. On the map, tap **1** to open the level card. Read **Target** before you tap **Play**. Here, 100 points earns the first star.\n   ![Kitty’s Level 1 target card asks for 100 points and one star.](/assets/kitty-step-target.webp 640x262)\n2. Tap **Play**. Level 1 gives you six moves. Look across each row and down each column for two cats with the same face and a third cat close by.\n\n## Make your first match\nSwipe one cat into a neighboring square. Three or more matching faces in a straight line clear from the board. The cats above them drop into the gaps.\n**Spot the double match.** On the top row, two yellow tabbies sit side by side. Farther right, two pink cats sit together. Can you complete both lines with one swap?\n{{kitty-first-match}}\nOn your own board, check where both cats will land before you swipe. If an ordinary swap makes no match, the cats slide back and your move counter stays the same.\n\n## Reach the target\n1. Compare **Score** with **Target**. In the example below, the score is 150, the target is 100 and three moves remain. The first star is already lit.\n   ![Kitty’s score counter shows 150 points, three moves remaining and a target of 100.](/assets/kitty-step-score.webp 704x131)\n2. Use the remaining moves to aim for another star. After each swap, let the board settle. Falling cats can make another match on their own.\n3. At **Level completed!**, tap **Next**. If you fall short of the target, tap **Again** on the **Level failed!** screen to replay the level.\n\n## Download\nKitty Match Mania is currently available on [iOS](https://apps.apple.com/us/app/kitty-match-mania/id1263900904).",
+    "body": "## Play a Level\n1. On the map, tap **1** to open the level card. Read **Target** before you tap **Play**. Here, 100 points earns the first star.\n   ![Kitty’s Level 1 target card asks for 100 points and one star.](/assets/kitty-step-target.webp 640x262)\n2. Tap **Play**. Level 1 gives you six moves. Look across each row and down each column for two cats with the same face and a third cat close by.\n\n## Make Your First Match\nSwipe one cat into a neighboring square. Three or more matching faces in a straight line clear from the board. The cats above them drop into the gaps.\n**Spot the double match.** On the top row, two yellow tabbies sit side by side. Farther right, two pink cats sit together. Can you complete both lines with one swap?\n{{kitty-first-match}}\nOn your own board, check where both cats will land before you swipe. If an ordinary swap makes no match, the cats slide back and your move counter stays the same.\n\n## Reach the Target\n1. Compare **Score** with **Target**. In the example below, the score is 150, the target is 100 and three moves remain. The first star is already lit.\n   ![Kitty’s score counter shows 150 points, three moves remaining and a target of 100.](/assets/kitty-step-score.webp 704x131)\n2. Use the remaining moves to aim for another star. After each swap, let the board settle. Falling cats can make another match on their own.\n3. At **Level completed!**, tap **Next**. If you fall short of the target, tap **Again** on the **Level failed!** screen to replay the level.\n\n## Download\nKitty Match Mania is currently available on [iOS](https://apps.apple.com/us/app/kitty-match-mania/id1263900904).",
     "topics": [
       "iOS",
       "iPhone",
@@ -85,7 +85,7 @@
     "slug": "electric-buddy-charging-cost-calculator",
     "product": "Electric Buddy",
     "category": "Apps",
-    "title": "Compare two charging costs",
+    "title": "Compare Two Charging Costs",
     "summary": "Calculate an energy-based session in US dollars, including each station’s flat fee.",
     "source_url": "https://electricbuddy.org/charging-cost-calculator/",
     "topics": [
@@ -98,7 +98,7 @@
     "slug": "electric-buddy-highway-charging",
     "product": "Electric Buddy",
     "category": "Apps",
-    "title": "Plan a highway charging stop",
+    "title": "Plan a Highway Charging Stop",
     "summary": "Find compatible stops and compare the whole cost for the energy you plan to buy.",
     "source_url": "https://electricbuddy.org/highway-charging/",
     "topics": [
@@ -111,20 +111,20 @@
     "slug": "electric-buddy-charging-price-field-notes",
     "product": "Electric Buddy",
     "category": "Apps",
-    "title": "Read a charging-price field note",
+    "title": "Read a Charging-Price Field Note",
     "summary": "Compare charging rates and fees, and check whether a field note includes a confirmed price.",
     "source_url": "https://electricbuddy.org/",
     "topics": [
       "charging",
       "station"
     ],
-    "body": "## Compare the total cost\nCompare both rates using the same amount of energy. For a 40 kWh charge, a rate that is 1¢ per kWh lower saves 40¢. If that charger also has a $1 session fee and the other has none, it costs 60¢ more overall.\n## When a price is missing\nA field note can confirm a station’s connector type even when the operator hasn’t posted a price. Check the operator’s app or the charger screen for the rate before you start.\n## Check the rate before your trip\n1. Match the station and connector in the note to the charger you plan to use.\n2. Check when the rate was recorded and whether you qualify for it. Add any session fees when estimating your total.\n3. If the rate has changed, [request a station price check](/docs/electric-buddy-support)."
+    "body": "## Compare the Total Cost\nCompare both rates using the same amount of energy. For a 40 kWh charge, a rate that is 1¢ per kWh lower saves 40¢. If that charger also has a $1 session fee and the other has none, it costs 60¢ more overall.\n## When a Price Is Missing\nA field note can confirm a station’s connector type even when the operator hasn’t posted a price. Check the operator’s app or the charger screen for the rate before you start.\n## Check the Rate Before Your Trip\n1. Match the station and connector in the note to the charger you plan to use.\n2. Check when the rate was recorded and whether you qualify for it. Add any session fees when estimating your total.\n3. If the rate has changed, [request a station price check](/docs/electric-buddy-support)."
   },
   {
     "slug": "electric-buddy-verified-prices",
     "product": "Electric Buddy",
     "category": "Apps",
-    "title": "Find published station price research",
+    "title": "Find Published Station Price Research",
     "summary": "Look up a property, check its equipment and read the dates behind a recorded price.",
     "source_url": "https://electricbuddy.org/verified-prices/",
     "topics": [
@@ -137,20 +137,20 @@
     "slug": "electric-buddy-support",
     "product": "Electric Buddy",
     "category": "Apps",
-    "title": "Report a charging price or app issue",
+    "title": "Report a Charging Price or App Issue",
     "summary": "Send a station-specific correction or give the team enough detail to investigate a problem.",
     "source_url": "https://electricbuddy.org/feedback/",
     "topics": [
       "charging",
       "station"
     ],
-    "body": "## A station price looks wrong\n1. Find the exact station in the Electric Buddy finder and choose **Request price update** on its record.\n2. Include the address, operator, observed price, billing unit, time checked and any session fee. A link to the operator’s published rate helps the team check it.\n3. Add an email if you want a reply and choose **Send for review**. The team reviews the evidence before changing a verified price.\n## Something went wrong in the app\nOn the [feedback page](https://electricbuddy.org/feedback/), select **App or website feedback**. Describe the screen, the action you tried, what happened and the app version if known. Leave passwords and payment details out of the report."
+    "body": "## A Station Price Looks Wrong\n1. Find the exact station in the Electric Buddy finder and choose **Request price update** on its record.\n2. Include the address, operator, observed price, billing unit, time checked and any session fee. A link to the operator’s published rate helps the team check it.\n3. Add an email if you want a reply and choose **Send for review**. The team reviews the evidence before changing a verified price.\n## Something Went Wrong in the App\nOn the [feedback page](https://electricbuddy.org/feedback/), select **App or website feedback**. Describe the screen, the action you tried, what happened and the app version if known. Leave passwords and payment details out of the report."
   },
   {
     "slug": "music-releases",
     "product": "Music",
     "category": "Music",
-    "title": "Find a release and choose where to listen",
+    "title": "Find a Release and Choose Where to Listen",
     "summary": "Find a Broadway Pixels single or album by year and open its listening links.",
     "source_url": "https://broadwaypixels.com/music#releases-title",
     "topics": [
@@ -164,7 +164,7 @@
     "slug": "label-artists",
     "product": "Music",
     "category": "Music",
-    "title": "Find an artist on the Broadway Pixels label",
+    "title": "Find an Artist on the Broadway Pixels Label",
     "summary": "Follow the artist directory to a release or an individual artist’s website.",
     "source_url": "https://broadwaypixels.com/label#artists-title",
     "topics": [
@@ -177,7 +177,7 @@
     "slug": "label-inquiries",
     "product": "Music",
     "category": "Music",
-    "title": "Send a music collaboration inquiry",
+    "title": "Send a Music Collaboration Inquiry",
     "summary": "Prepare a track, production or partnership question for the label.",
     "source_url": "https://broadwaypixels.com/label#inquiries-title",
     "topics": [
@@ -191,7 +191,7 @@
     "product": "Electric Buddy",
     "category": "Apps",
     "source_url": "https://electricbuddy.org/charging-guide/",
-    "title": "Choose a charging level and read the rate",
+    "title": "Choose a Charging Level and Read the Rate",
     "summary": "Match the connector to your car and compare energy, time and session charges.",
     "body": "1. Match the station connector to your vehicle or an approved adapter, then check its charging level. Level 1 fits a long stay with a modest energy need. Level 2 is useful for stops lasting several hours. A compatible DC fast charger can suit a shorter stop.\n2. Read the units. **kW** describes charging power. **kWh** measures energy delivered. The maximum kW on a station listing is a ceiling; actual power can change during the session.\n3. Read the price on the operator’s screen. Multiply a per-kWh price by your expected energy or a per-minute price by your expected time. Include session, parking or idle fees that apply.\n4. Check whether the quote requires a membership or applies only at certain hours. For two energy-based quotes, [compare session costs](/docs/electric-buddy-charging-cost-calculator).",
     "topics": [
@@ -209,7 +209,7 @@
     "product": "Electric Buddy",
     "category": "Apps",
     "source_url": "https://electricbuddy.org/price-research/",
-    "title": "How Electric Buddy verifies a station price",
+    "title": "How Electric Buddy Verifies a Station Price",
     "summary": "Check the source, location and validity window behind a price observation.",
     "body": "1. Match the property address, operator and charging equipment. The same property can have several chargers with different rates.\n2. Open the linked operator source. Check which connector, billing unit, fees and customer plan the quote covers. A directory that confirms the charger exists may say nothing about the price.\n3. Read the check and expiry times. Once the verification window ends, a fresh source is needed to use the observation in a current comparison. Confirm what the operator quotes when you start the session.\n4. Found a different posted price? [Request a price check](/docs/electric-buddy-support) on that station and include the supporting source.",
     "topics": [

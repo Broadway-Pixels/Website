@@ -25,40 +25,40 @@
 <p id="create-terms" class="help" hidden>By creating an account, you agree to the <a href="/terms">Terms of Use</a> and acknowledge our <a href="/account/privacy">Account Privacy Policy</a>.</p>
 <div id="account-challenge" data-sitekey="0x4AAAAAAGqWlu6fAPCVcb8Q"></div>
 <p id="challenge-help" class="help" role="status"></p>
-<button id="retry-challenge" class="text-button" type="button" hidden>Retry security check</button>
+<button id="retry-challenge" class="text-button" type="button" hidden>Retry Security Check</button>
 <button id="login-submit" class="primary" type="submit">Sign In</button>
-<button id="reset-password" class="text-button" type="button">Forgot password?</button>
+<button id="reset-password" class="text-button" type="button">Forgot Password?</button>
 </form>
 </section>
 <section id="member" hidden>
 <section id="tickets" aria-labelledby="tickets-heading" tabindex="-1">
   <div class="section-heading ticket-heading"><h2 id="tickets-heading">Support Tickets</h2><a href="https://support.broadwaypixels.com/contact">New ticket</a></div>
   <p id="ticket-status" role="status" aria-live="polite"></p>
-  <fieldset id="ticket-controls"><legend class="visually-hidden">Manage tickets</legend>
+  <fieldset id="ticket-controls"><legend class="visually-hidden">Manage Tickets</legend>
     <div id="ticket-overview">
       <ul id="ticket-list"></ul>
-      <div class="actions"><button id="ticket-more" type="button" hidden>Load more</button><button id="ticket-refresh" type="button" hidden>Refresh tickets</button></div>
+      <div class="actions"><button id="ticket-more" type="button" hidden>Load More</button><button id="ticket-refresh" type="button" hidden>Refresh Tickets</button></div>
     </div>
     <article id="ticket-detail" hidden>
-      <button type="button" id="ticket-back" class="text-button">All tickets</button>
+      <button type="button" id="ticket-back" class="text-button">All Tickets</button>
       <h3 id="ticket-title" tabindex="-1"></h3><p id="ticket-meta" class="help"></p>
       <ol id="ticket-thread" aria-label="Conversation"></ol>
       <form id="ticket-reply-form"><label for="ticket-reply">Your reply</label><textarea id="ticket-reply" rows="4" maxlength="5000" required></textarea>
-        <div class="actions"><button type="submit">Send reply</button><button id="ticket-close" class="text-button" type="button">Close ticket</button></div>
+        <div class="actions"><button type="submit">Send Reply</button><button id="ticket-close" class="text-button" type="button">Close Ticket</button></div>
       </form>
       <div id="ticket-close-confirm" hidden><p>Close this ticket? You can still read the conversation.</p>
-        <div class="actions"><button id="ticket-confirm-close" type="button">Close ticket</button><button id="ticket-cancel-close" type="button">Keep open</button></div>
+        <div class="actions"><button id="ticket-confirm-close" type="button">Close Ticket</button><button id="ticket-cancel-close" type="button">Keep Open</button></div>
       </div>
     </article>
   </fieldset>
 </section>
-<div class="section-heading"><h2>Profile</h2><button id="sign-out" class="text-button" type="button">Sign out</button></div>
-<form id="profile-form"><img id="profile-avatar" class="profile-avatar" src="/account/avatars/goldfish.png" alt="Your cartoon fish profile icon" width="96" height="96"><fieldset><legend>Choose your fish icon</legend><div id="avatar-picker" class="avatar-picker"></div></fieldset><label for="player-name">Username</label><input id="player-name" autocomplete="nickname" minlength="1" maxlength="32" required><button type="submit">Save profile</button></form>
+<div class="section-heading"><h2>Profile</h2><button id="sign-out" class="text-button" type="button">Sign Out</button></div>
+<form id="profile-form"><img id="profile-avatar" class="profile-avatar" src="/account/avatars/goldfish.png" alt="Your cartoon fish profile icon" width="96" height="96"><fieldset><legend>Choose Your Fish Icon</legend><div id="avatar-picker" class="avatar-picker"></div></fieldset><label for="player-name">Username</label><input id="player-name" autocomplete="nickname" minlength="1" maxlength="32" required><button type="submit">Save Profile</button></form>
 <dl><dt>Email</dt><dd id="account-email"></dd><dt>Email status</dt><dd id="email-status"></dd><dt>Connected sign-ins</dt><dd id="providers"></dd></dl>
-<div class="actions"><button id="verify-email" type="button">Send verification email</button><button id="refresh-account" type="button">Refresh account</button><button id="member-reset" type="button">Reset password</button></div>
-<h2>Fishadise progress</h2><p id="save-status">Checking your cloud save…</p><p class="help">Sign in with the same account in Fishadise to sync progress automatically. Your username and fish icon update in the game when it reconnects.</p>
-<details><summary>Change email</summary><form id="email-form"><label for="updated-email">New email</label><input id="updated-email" type="email" maxlength="254" required><label for="email-password">Current password</label><input id="email-password" type="password" autocomplete="current-password" required><button type="submit">Verify new email</button></form></details>
-<details class="delete-section"><summary>Delete account</summary><p>Delete your Broadway Pixels account and Fishadise cloud save permanently. Local progress on your device remains. This cannot be undone.</p><p id="apple-delete-help" hidden>This account is connected to Apple. Delete it in Fishadise → Settings → Account so Apple access is also revoked.</p><form id="delete-form"><label for="delete-password">Current password</label><input id="delete-password" type="password" autocomplete="current-password" required><label class="check"><input id="delete-confirm" type="checkbox" required>I understand that my account and cloud save will be deleted.</label><button class="danger" type="submit">Permanently delete account</button></form></details>
+<div class="actions"><button id="verify-email" type="button">Send Verification Email</button><button id="refresh-account" type="button">Refresh Account</button><button id="member-reset" type="button">Reset Password</button></div>
+<h2>Fishadise Progress</h2><p id="save-status">Checking your cloud save…</p><p class="help">Sign in with the same account in Fishadise to sync progress automatically. Your username and fish icon update in the game when it reconnects.</p>
+<details><summary>Change Email</summary><form id="email-form"><label for="updated-email">New email</label><input id="updated-email" type="email" maxlength="254" required><label for="email-password">Current password</label><input id="email-password" type="password" autocomplete="current-password" required><button type="submit">Verify New Email</button></form></details>
+<details class="delete-section"><summary>Delete Account</summary><p>Delete your Broadway Pixels account and Fishadise cloud save permanently. Local progress on your device remains. This cannot be undone.</p><p id="apple-delete-help" hidden>This account is connected to Apple. Delete it in Fishadise → Settings → Account so Apple access is also revoked.</p><form id="delete-form"><label for="delete-password">Current password</label><input id="delete-password" type="password" autocomplete="current-password" required><label class="check"><input id="delete-confirm" type="checkbox" required>I understand that my account and cloud save will be deleted.</label><button class="danger" type="submit">Permanently Delete Account</button></form></details>
 </section>
 <noscript><p>Turn on JavaScript to securely sign in and manage your account.</p></noscript>
 </main>

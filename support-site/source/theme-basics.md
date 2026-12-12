@@ -1,4 +1,4 @@
-## Add a theme to your store
+## Add a Theme to Your Store
 
 If you’re trying a paid theme from the Shopify Theme Store, open its listing and select **Try theme**. It will appear under **Draft themes** in your Shopify admin.
 
@@ -9,7 +9,7 @@ If you already have a theme ZIP file, follow these steps in your Shopify admin.
    ![The open Import menu with Upload zip file as the first option.](/assets/theme-step-import.webp 182x116)
 3. Select **Add file**, choose your theme ZIP file, then select **Upload file**.
 
-## Preview your draft theme
+## Preview Your Draft Theme
 
 1. Find the theme under **Draft themes**.
 2. Open the **…** menu for that draft and select **Preview**. Your storefront preview opens in a new browser tab or window.

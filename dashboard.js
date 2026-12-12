@@ -224,7 +224,7 @@ function renderTickets() {
     const emailLink = document.createElement("a");
     emailLink.className = "ticket-action";
     emailLink.href = `mailto:${ticket.email}?subject=${encodeURIComponent(`[${ticket.ticketId}] ${ticket.topic}`)}`;
-    emailLink.textContent = "Email app";
+    emailLink.textContent = "Email App";
     const archiveButton = document.createElement("button");
     archiveButton.className = "ticket-action";
     archiveButton.type = "button";
@@ -240,7 +240,7 @@ function renderTickets() {
       helpfulLink.href = ticket.link;
       helpfulLink.target = "_blank";
       helpfulLink.rel = "noreferrer";
-      helpfulLink.textContent = "Helpful link";
+      helpfulLink.textContent = "Helpful Link";
       actions.insertBefore(helpfulLink, archiveButton);
     }
     const delivery = document.createElement("div");
@@ -275,7 +275,7 @@ function renderTickets() {
     const sendButton = document.createElement("button");
     sendButton.className = "ticket-action ticket-action-primary";
     sendButton.type = "submit";
-    sendButton.textContent = "Send reply";
+    sendButton.textContent = "Send Reply";
     const cancelButton = document.createElement("button");
     cancelButton.className = "ticket-action";
     cancelButton.type = "button";

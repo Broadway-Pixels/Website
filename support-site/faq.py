@@ -9,7 +9,7 @@ QUESTIONS = (
     {
         "id": "listen-to-the-music",
         "category": "Music",
-        "question": "Where can I listen to your music?",
+        "question": "Where Can I Listen to Your Music?",
         "answer": (
             "You can listen to most of my songs on [Spotify](https://open.spotify.com/artist/1zA0bZhQMFDwZSfKV5O6Oz), "
             "[Apple Music](https://music.apple.com/us/artist/broadway-pixels/1247560054), "
@@ -22,34 +22,34 @@ QUESTIONS = (
     {
         "id": "music-collaboration",
         "category": "Music",
-        "question": "How can I pitch a collaboration?",
+        "question": "How Can I Pitch a Collaboration?",
         "answer": "If you’re looking for production on a track, [send me a demo](/contact?category=Music&topic=Collaboration). For other collaborations, tell me what you have in mind and share a link to your work.",
     },
     {
         "id": "music-copyright",
         "category": "Music",
-        "question": "Who do I contact about copyright?",
+        "question": "Who Do I Contact About Copyright?",
         "answer": "If you’d like to use one of our songs, feel free to [request permission](/contact?category=Music&topic=Copyright). You can also [report a rights issue](/contact?category=Music&topic=Copyright) if you have a concern about a recording.",
     },
     {
         "id": "music-and-ai",
         "category": "Music",
         "topics": ('AI-generated music', 'artificial intelligence'),
-        "question": "Do you use AI to make your music?",
+        "question": "Do You Use AI to Make Your Music?",
         "answer": "No. I write, arrange, and produce each track myself.",
     },
     {
         "id": "ai-in-projects",
         "category": "Studio",
         "topics": ('artificial intelligence',),
-        "question": "How do you use AI?",
+        "question": "How Do You Use AI?",
         "answer": "I use AI for some app features and to make visuals for videos.",
     },
     {
         "id": "follow-projects",
         "category": "Studio",
         "topics": ('project updates',),
-        "question": "Where can I follow your projects?",
+        "question": "Where Can I Follow Your Projects?",
         "answer": "You can check out [my latest projects](https://broadwaypixels.com/projects).",
     },
 

@@ -11,7 +11,12 @@ let selectedDays = 30;
 let selectedTicketView = "open";
 let dashboardTickets = [];
 
+let loadVersion = 0;
 function setAuthenticated(authenticated) {
+  if (!authenticated) {
+    loadVersion++;
+    siteViews.clear();
+  }
   loginSection.hidden = authenticated;
   contentSection.hidden = !authenticated;
   logoutButton.hidden = !authenticated;
@@ -360,18 +365,35 @@ function renderStats(stats) {
 }
 
 async function loadStats() {
+  const version = ++loadVersion;
+  const showingViews = siteViews.active();
+  siteViews.layout(showingViews);
   dashboardStatus.textContent = "Loading dashboard.";
   try {
+    if (showingViews) {
+      const response = await fetch(siteViews.url(selectedDays), { cache: "no-store" });
+      if (version !== loadVersion) return;
+      if (response.status === 401) return setAuthenticated(false);
+      const report = await response.json();
+      if (version !== loadVersion) return;
+      if (!response.ok) throw new Error(report.message || "Site views could not be loaded.");
+      setAuthenticated(true);
+      siteViews.render(report);
+      setDashboardMessage("");
+      return;
+    }
     const [statsResponse, ticketsResponse] = await Promise.all([
       fetch(`/api/dashboard/stats?days=${selectedDays}`, { headers: { Accept: "application/json" } }),
       fetch("/api/dashboard/tickets?limit=100", { headers: { Accept: "application/json" } }),
     ]);
+    if (version !== loadVersion) return;
     if (statsResponse.status === 401 || ticketsResponse.status === 401) {
       setAuthenticated(false);
       dashboardStatus.textContent = "";
       return;
     }
     const [result, ticketResult] = await Promise.all([statsResponse.json(), ticketsResponse.json()]);
+    if (version !== loadVersion) return;
     if (!statsResponse.ok) throw new Error(result.message || "Stats could not be loaded.");
     if (!ticketsResponse.ok) throw new Error(ticketResult.message || "Tickets could not be loaded.");
     setAuthenticated(true);
@@ -380,6 +402,12 @@ async function loadStats() {
     renderTickets();
     setDashboardMessage("");
   } catch (error) {
+    if (version !== loadVersion) return;
+    if (contentSection.hidden) {
+      loginStatus.textContent = error.message;
+      loginStatus.className = "form-status form-status-error";
+      return;
+    }
     dashboardStatus.textContent = error.message;
     dashboardStatus.className = "dashboard-status dashboard-status-error";
   }
@@ -400,6 +428,7 @@ loginForm?.addEventListener("submit", async (event) => {
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.message || "Sign in failed.");
+    setAuthenticated(true);
     loginForm.reset();
     loginStatus.textContent = "";
     await loadStats();
@@ -435,11 +464,17 @@ async function initializeDashboard() {
   try {
     const response = await fetch("/api/dashboard/session", { headers: { Accept: "application/json" } });
     const result = await response.json();
-    if (result.authenticated) await loadStats();
+    if (result.authenticated) { setAuthenticated(true); await loadStats(); }
     else setAuthenticated(false);
   } catch {
     setAuthenticated(false);
   }
 }
 
+window.addEventListener("hashchange", () => {
+  if (!contentSection.hidden && /^(#views(?:\/.*)?|#overview|)$/.test(location.hash)) {
+    window.scrollTo({ top:0, behavior:'instant' });
+    loadStats();
+  }
+});
 initializeDashboard();

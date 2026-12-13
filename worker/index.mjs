@@ -1,3 +1,4 @@
+import { readSiteViews } from "../lib/site-views.mjs";
 import { customerTickets } from "../lib/customer-tickets.mjs";
 import {
   clearDashboardSessionCookie,
@@ -237,6 +238,15 @@ async function handleRequest(request, env, ctx) {
   if (url.pathname === "/api/deletion-requests") return handleSupport(request, env, store, validateDeletionRequest, "Deletion request sent.");
   if (url.pathname === "/api/analytics/view") return handleAnalytics(request, env, store);
   if (url.pathname === "/api/dashboard/login") return handleDashboardLogin(request, env, store);
+  if (url.pathname === "/api/dashboard/site-views") {
+    if (request.method !== "GET") return json(405, { message: "Method not allowed." });
+    if (!await dashboardAuthorized(request, env)) return json(401, { message: "Sign in to view site data." });
+    try {
+      return json(200, await readSiteViews(env.DB, url.searchParams));
+    } catch {
+      return json(503, { message: "Site views are temporarily unavailable. Try again shortly." });
+    }
+  }
   if (url.pathname === "/api/dashboard/stats") return handleDashboardStats(request, env, store, url);
   if (url.pathname === "/api/dashboard/tickets") return handleDashboardTickets(request, env, store, url);
   if (url.pathname === "/api/dashboard/logout") {

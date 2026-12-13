@@ -1,4 +1,6 @@
 import { customerTickets, publicReply } from "./lib/customer-tickets.mjs";
+import { readFile } from "node:fs/promises";
+import { siteReport, viewRange, easternPeriod } from "./lib/site-views.mjs";
 import { createReadStream, existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
@@ -43,7 +45,7 @@ const mimeTypes = {
   ".ttf": "font/ttf",
   ".txt": "text/plain; charset=utf-8",
 };
-const publicFiles = new Set(["/account-navigation.css", "/account-navigation.js", "/account-privacy.html", "/account.html", "/account.css", "/account.js","/index.html", "/music.html", "/content.html", "/projects.html", "/dashboard.html", "/privacy.html", "/tanktopia-eula.html", "/steady-privacy.html", "/steady-terms.html", "/styles.css", "/script.js", "/theme.js", "/dashboard.js", "/favicon.ico"]);
+const publicFiles = new Set(["/account-navigation.css", "/account-navigation.js", "/account-privacy.html", "/account.html", "/account.css", "/account.js","/index.html", "/music.html", "/content.html", "/projects.html", "/dashboard.html", "/privacy.html", "/tanktopia-eula.html", "/steady-privacy.html", "/steady-terms.html", "/styles.css", "/script.js", "/theme.js", "/dashboard.js", "/site-views.js", "/site-views.css", "/favicon.ico"]);
 
 publicFiles.add("/tanktopia-privacy.html");
 publicFiles.add("/fishadise.html");
@@ -313,6 +315,29 @@ createServer(async (request, response) => {
   if (url.pathname === "/api/deletion-requests") return handleSupport(request, response, validateDeletionRequest, "Deletion request sent.");
   if (url.pathname === "/api/analytics/view") return handleAnalytics(request, response);
   if (url.pathname === "/api/dashboard/login") return handleDashboardLogin(request, response);
+  if (url.pathname === "/api/dashboard/site-views") {
+    if (request.method !== "GET") return json(response, 405, {message:"Method not allowed."});
+    if (!dashboardAuthorized(request)) return json(response, 401, {message:"Sign in to view site data."});
+    try {
+      const data = JSON.parse(await readFile(join(root, "data/site-views.json"), "utf8"));
+      const range = viewRange(url.searchParams);
+      let pages = null;
+      const site = data.sites.find(s => s.host === url.searchParams.get("site"));
+      if (site?.counter === "eastern") {
+        const period = easternPeriod(range, site);
+        const paths = new Map();
+        for (const {path,views,day,captured_at} of data.pages) {
+          if (day < period.start || day > period.end) continue;
+          paths.set(path, {path, views:(paths.get(path)?.views ?? 0) + views, captured:captured_at});
+        }
+        pages = {...period,rows:[...paths.values()].sort((a,b)=>b.views-a.views)};
+      }
+      return json(response, 200, siteReport(range, data.sites, data.rows, pages));
+    } catch (error) {
+      if (error.code === "ENOENT") return json(response, 200, siteReport(viewRange(url.searchParams), [], []));
+      return json(response, 503, {message:"The site views snapshot is unavailable."});
+    }
+  }
   if (url.pathname === "/api/dashboard/stats") return handleDashboardStats(request, response, url);
   if (url.pathname === "/api/dashboard/tickets") return handleDashboardTickets(request, response, url);
   if (url.pathname === "/api/dashboard/logout") return handleDashboardLogout(request, response);

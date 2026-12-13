@@ -12,7 +12,9 @@
     <script src="/theme.js?v=20260722-2"></script>
     <link rel="stylesheet" href="/styles.css?v=20261110-13" />
     <script src="/script.js?v=20260724-1" defer></script>
-    <script src="/dashboard.js?v=20260723-1" defer></script>
+    <link rel="stylesheet" href="/site-views.css?v=20261213-1" />
+    <script src="/site-views.js?v=20261213-1" defer></script>
+    <script src="/dashboard.js?v=20261213-1" defer></script>
   </head>
   <body class="dashboard-page">
     <a class="skip-link" href="#main">Skip to dashboard</a>
@@ -29,7 +31,7 @@
         <div class="dashboard-login-copy">
           <p class="dashboard-label">Private website analytics</p>
           <h1 id="login-title">See What People Are Visiting.</h1>
-          <p>First-party traffic stats for BroadwayPixels.com, without third-party trackers or stored IP addresses.</p>
+          <p>Sign in to compare site traffic, review Broadway Pixels analytics and manage support requests.</p>
         </div>
         <form id="dashboard-login-form" class="dashboard-login-form">
           <div class="form-field">
@@ -46,9 +48,13 @@
       </section>
 
       <section id="dashboard-content" class="dashboard-content" hidden aria-labelledby="dashboard-title">
+        <nav class="dashboard-nav" aria-label="Dashboard">
+          <a href="#overview" aria-current="page">Overview</a>
+          <a href="#views">Site Views</a>
+        </nav>
         <header class="dashboard-intro">
           <div>
-            <p class="dashboard-label">BroadwayPixels.com</p>
+            <p class="dashboard-label" id="dashboard-brand">BroadwayPixels.com</p>
             <h1 id="dashboard-title">Website Stats</h1>
             <p id="dashboard-updated">Loading the latest activity.</p>
           </div>
@@ -61,6 +67,15 @@
 
         <div id="dashboard-status" class="dashboard-status" role="status" aria-live="polite"></div>
 
+        <section id="site-views" hidden aria-labelledby="dashboard-title">
+          <div class="view-tools">
+            <label>Search sites<input type="search" id="site-search" placeholder="Name or domain" autocomplete="off" /></label>
+            <label>Category<select id="site-filter"><option value="">All categories</option></select></label>
+            <button type="button" class="dashboard-text-button" id="views-download">Export CSV</button>
+          </div>
+          <div id="site-results"></div>
+        </section>
+        <div id="dashboard-overview">
         <section class="dashboard-metrics" aria-label="Traffic summary">
           <article><span>Page views</span><strong id="metric-views">0</strong><small id="metric-range">Last 30 days</small></article>
           <article><span>Sessions</span><strong id="metric-sessions">0</strong><small>Anonymous browser sessions</small></article>
@@ -103,6 +118,7 @@
             <div class="dashboard-panel-heading"><h2 id="privacy-title">Privacy Built In</h2></div>
             <p>Analytics use anonymous session IDs and do not retain visitor IP addresses or full referrer URLs. Support tickets are stored separately and visible only in this private dashboard.</p>
           </section>
+        </div>
         </div>
       </section>
     </main>

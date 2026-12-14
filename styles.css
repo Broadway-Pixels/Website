@@ -205,32 +205,12 @@
   .project-preview-fleeterbase figure { background: #061a32; }
   .project-preview-electric-buddy .electric-buddy-art { display: grid; place-items: center; background: #143c30; }
   .project-preview-electric-buddy .electric-buddy-art img { width: 45%; height: 80%; object-fit: contain; }
-  .project-preview-autoclicker .autoclicker-art { background: radial-gradient(circle at 70% 10%, #1fcbff 0, #1156e7 44%, #2810a4 100%); }
-  .project-preview-autoclicker .autoclicker-art img { object-fit: contain; padding: clamp(18px, 2.5vw, 34px); }
-  .project-preview-steady .steady-art { background: #042449; }
-  .project-preview-steady .steady-art img {
-    object-fit: contain;
-    padding: clamp(18px, 2.5vw, 34px);
-    mix-blend-mode: lighten;
-    -webkit-mask-image:
-      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
-      linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
-      linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-    mask-composite: intersect;
-  }
+  .project-preview .name-art { display: grid; place-items: center; background: linear-gradient(145deg, #0b3da7, #08142d); color: white; font-size: clamp(2rem, 3.5vw, 3.6rem); font-weight: 900; letter-spacing: -0.04em; }
+  .project-preview > a { text-decoration: none; }
   .project-preview-game figure { min-height: 0; }
-  .tanktopia-art { position: relative; isolation: isolate; }
-  .project-preview .tanktopia-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
-  .project-preview .tanktopia-logo { position: absolute; inset: 50% auto auto 50%; z-index: 1; width: min(78%, 540px); height: auto; object-fit: contain; filter: drop-shadow(0 12px 20px rgb(10 55 100 / .24)); transform: translate(-50%, -50%); }
-  .project-preview:hover .tanktopia-logo { scale: 1; transform: translate(-50%, -50%); }
   .project-preview-kixkan { background: var(--sky); color: var(--ink); }
   .project-preview-kixkan .project-preview-copy > span { color: var(--muted); }
   .project-preview-kixkan .project-preview-copy strong { color: var(--blue-dark); }
-  .project-preview-kixkan .kixkan-art { aspect-ratio: 16 / 9; background: #02052d; }
-  .project-preview-kixkan .kixkan-art img { object-position: center; }
   .project-preview-pixelated .pixelated-art { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; background: linear-gradient(145deg, #0b3da7, #08142d); }
   .project-preview-pixelated .pixelated-art img { width: clamp(74px, 7vw, 110px); height: auto; object-fit: contain; filter: brightness(0) invert(1); }
   .project-preview-pixelated .pixelated-art span { color: white; font-size: clamp(2rem, 3.5vw, 3.6rem); font-weight: 900; letter-spacing: -0.04em; }
@@ -465,7 +445,6 @@
     .release-year { grid-template-columns: 1fr; gap: 18px; }
     .song-row { grid-template-columns: 1fr; gap: 10px; padding-block: 14px; }
     .release-links { display: flex; flex-wrap: wrap; }
-    .project-preview .tanktopia-logo { width: 68%; }
     .shorts-grid { grid-template-columns: 1fr; width: min(100%, 360px); margin-inline: auto; }
     .contact-section { align-items: flex-start; flex-direction: column; }
     .contact-section .button { width: 100%; }

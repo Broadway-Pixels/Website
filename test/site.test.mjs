@@ -105,7 +105,7 @@ test("projects page leads with Match Mania and keeps Autoclicker between Vidioza
   assert.match(projects, /records and replays complete mouse paths, clicks, timing, and repeatable sequences/);
   assert.match(projects, /macOS, Windows, and Linux/);
   assert.doesNotMatch(projects, /Toontown players/);
-  assert.match(projects, /assets\/autoclicker-app-icon\.png/);
+  assert.match(projects, /<span>Autoclicker<\/span>/);
   const projectOrder = [...projects.matchAll(/<(?:article|a) id="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(projectOrder.slice(0, 6), ["doggy-match-mania", "kitty-match-mania", "fleeterbase", "vidioza", "autoclicker", "steady"]);
 });
@@ -116,8 +116,7 @@ test("projects page includes the Steady fitness app", async () => {
   assert.match(projects, /id="steady"/);
   assert.match(projects, /<h2>Steady<\/h2>/);
   assert.match(projects, /mobile fitness and weight-management coach/);
-  assert.match(projects, /assets\/steady-app-icon\.png/);
-  assert.match(projects, /Steady fitness and weight-management app icon/);
+  assert.match(projects, /<span>Steady<\/span>/);
 });
 
 test("projects page includes Electric Buddy with its existing artwork and live app", async () => {

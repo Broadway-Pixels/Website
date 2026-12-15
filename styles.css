@@ -224,6 +224,11 @@
     mask-composite: intersect;
   }
   .project-preview-game figure { min-height: 0; }
+  .project-preview-kixkan { background: var(--sky); color: var(--ink); }
+  .project-preview-kixkan .project-preview-copy > span { color: var(--muted); }
+  .project-preview-kixkan .project-preview-copy strong { color: var(--blue-dark); }
+  .project-preview-kixkan .kixkan-art { aspect-ratio: 16 / 9; background: #02052d; }
+  .project-preview-kixkan .kixkan-art img { object-position: center; }
   .project-preview-pixelated .pixelated-art { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; background: linear-gradient(145deg, #0b3da7, #08142d); }
   .project-preview-pixelated .pixelated-art img { width: clamp(74px, 7vw, 110px); height: auto; object-fit: contain; filter: brightness(0) invert(1); }
   .project-preview-pixelated .pixelated-art span { color: white; font-size: clamp(2rem, 3.5vw, 3.6rem); font-weight: 900; letter-spacing: -0.04em; }

@@ -34,7 +34,7 @@ test("leaves asset and unknown paths for the public-file allowlist", () => {
 });
 
 test("Fishadise preserves former landing and policy links", () => {
-  assert.deepEqual(resolvePublicRequest("/fishadise"), { type: "file", file: "/fishadise.html" });
+  assert.deepEqual(resolvePublicRequest("/fishadise"), { type: "redirect", location: "/projects" });
   for (const suffix of ["", "/privacy", "/eula"]) {
     assert.deepEqual(resolvePublicRequest(`/tanktopia${suffix}`), { type: "redirect", location: `/fishadise${suffix}` });
   }

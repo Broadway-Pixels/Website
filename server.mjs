@@ -15,7 +15,7 @@ import {
   verifyDashboardCredentials,
   verifyDashboardSession,
 } from "./lib/dashboard-auth.mjs";
-import { resolvePublicRequest } from "./lib/routes.mjs";
+import { hiddenPages, resolvePublicRequest } from "./lib/routes.mjs";
 import { sitemapXml, robotsTxt } from "./lib/seo.mjs";
 import { handleReels } from "./lib/reels.mjs";
 import { accountAccess, isAccountAccessPath } from "./lib/account-access.mjs";
@@ -48,8 +48,6 @@ const mimeTypes = {
 const publicFiles = new Set(["/account-navigation.css", "/account-navigation.js", "/account-privacy.html", "/account.html", "/account.css", "/account.js","/index.html", "/music.html", "/content.html", "/projects.html", "/dashboard.html", "/privacy.html", "/tanktopia-eula.html", "/steady-privacy.html", "/steady-terms.html", "/styles.css", "/script.js", "/theme.js", "/dashboard.js", "/site-views.js", "/site-views.css", "/favicon.ico"]);
 
 publicFiles.add("/tanktopia-privacy.html");
-publicFiles.add("/fishadise.html");
-publicFiles.add("/fishadise.css");
 publicFiles.add("/label.html");
 publicFiles.add("/label.css");
 publicFiles.add("/match-mania-privacy.html");
@@ -355,7 +353,7 @@ createServer(async (request, response) => {
 
   const route = resolvePublicRequest(url.pathname);
   if (route.type === "redirect") {
-    response.writeHead(308, { Location: `${route.location}${url.search}`, "Cache-Control": "public, max-age=3600" });
+    response.writeHead(hiddenPages.has(url.pathname) ? 302 : 308, { Location: `${route.location}${url.search}`, "Cache-Control": "public, max-age=3600" });
     return response.end();
   }
 

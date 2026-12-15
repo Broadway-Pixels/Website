@@ -2,7 +2,7 @@ import { build } from 'esbuild';
 import { copyFile, mkdir, readdir, rm, writeFile, cp } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { legacyPages } from "../lib/routes.mjs";
+import { hiddenPages, legacyPages } from "../lib/routes.mjs";
 import { sitemapXml, robotsTxt } from "../lib/seo.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -11,7 +11,7 @@ const files = [
   "account.html", "account.css", "account-navigation.css",
   "label.html", "label.css",
   "index.html", "music.html", "projects.html", "dashboard.html",
-  "privacy.html", "terms.html", "delete-account.html", "delete-account.js", "fishadise.html", "fishadise.css", "styles.css", "script.js", "reels.js", "theme.js", "dashboard.js", "site-views.js", "site-views.css", "favicon.ico", "app-ads.txt",
+  "privacy.html", "terms.html", "delete-account.html", "delete-account.js", "styles.css", "script.js", "reels.js", "theme.js", "dashboard.js", "site-views.js", "site-views.css", "favicon.ico", "app-ads.txt",
 ];
 
 await rm(output, { recursive: true, force: true });
@@ -66,6 +66,7 @@ https://:version.:subdomain.workers.dev/*
 await writeFile(new URL("_redirects", output), [
   "/content /videos 308", "/videos.html /videos 308",
   "/steady-privacy /steady/privacy 308", "/steady-terms /steady/terms 308",
+  ...[...hiddenPages].map(([from, to]) => `${from} ${to} 302`),
   ...[...legacyPages].map(([from, to]) => `${from} ${to} 308`),
 ].join("\n") + "\n", "utf8");
 

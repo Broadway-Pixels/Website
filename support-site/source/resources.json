@@ -19,20 +19,6 @@
     ]
   },
   {
-    "slug": "fleeterbase-help",
-    "product": "Fleeterbase",
-    "category": "Apps",
-    "title": "Using the Fleeterbase App and Web Workspace",
-    "summary": "Get help with account access, vehicles, reservations, location updates and billing.",
-    "body": "## Account Access\n\nCreate and verify an account at fleeterbase.com, then use the same email and password in the iPhone app. If a verification message is delayed, open the website sign-in panel and request a new one.\n\n## Vehicles and VIN Autofill\n\nOpen Vehicles to add or edit a vehicle. Enter a 17-character VIN and choose Decode VIN to fill available details from the NHTSA database. Confirm decoded information before saving.\n\n## Reservations and Connected Services\n\nReservations saved in your Fleeterbase cloud workspace appear across supported devices. Turo CSV import, Gmail import, and Bouncie tracking are configured from the web workspace. Google, Bouncie, Turo, and Stripe are separate services with their own requirements.\n\n## Map and Location Data\n\nThe map shows the most recent stored location for each mapped vehicle. GPS, cellular, and provider data can be delayed or unavailable. Do not rely on Fleeterbase as an emergency or theft-recovery service.\n\n## Plans and Billing\n\nThe Free plan supports up to three vehicles. Eligible accounts can start one 14-day Pro trial without a card. Existing subscribers can open Account in the app to reach billing management.\n\n## Delete Your Account\n\nIn the iPhone app, open Account → Privacy → Delete account permanently. Enter your current password and confirm the warning. Active Pro subscriptions must be canceled before account deletion.",
-    "topics": [
-      "VIN",
-      "map",
-      "tracking",
-      "iPhone"
-    ]
-  },
-  {
     "slug": "doggy-match-mania",
     "product": "Doggy Match Mania",
     "category": "Apps",

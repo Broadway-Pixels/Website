@@ -218,7 +218,6 @@ if (contactForm) {
     otherProduct.required = other;
     const hints = {
       "Electric Buddy": "For a submitted charging report, describe the data you want removed.",
-      "Fleeterbase": "You can also delete your account in the iPhone app under Account → Privacy.",
       "Steady": "You can also choose Delete account and data in the app’s Settings."
     };
     const note = field("deletion-product-note");

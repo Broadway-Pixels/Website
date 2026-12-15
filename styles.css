@@ -140,6 +140,7 @@
   .releases-section { width: var(--container); margin-inline: auto; padding-block: 20px clamp(90px, 12vw, 160px); }
   .releases-heading { max-width: 680px; margin-bottom: 52px; }
   .release-year { display: grid; grid-template-columns: minmax(150px, 0.28fr) 1fr; gap: clamp(30px, 7vw, 100px); padding-block: 36px; border-top: 1px solid var(--line); }
+  .release-year:first-of-type { border-top: 0; }
   .release-year h3 { color: var(--blue); font-size: clamp(1.7rem, 3vw, 2.8rem); }
   .song-list { display: grid; }
   .song-row { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: 24px; min-height: 72px; padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--ink); transition: background-color 160ms ease; }

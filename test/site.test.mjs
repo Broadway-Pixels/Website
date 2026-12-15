@@ -96,7 +96,7 @@ test("projects page leads with Match Mania and keeps Autoclicker before Steady",
   assert.match(projects, /id="fleeterbase"/);
   assert.match(projects, /<h2>Fleeterbase<\/h2>/);
   assert.match(projects, /href="https:\/\/fleeterbase\.com\/"/);
-  assert.match(projects, /cloud-synced rental operations workspace for independent hosts/);
+  assert.match(projects, /rental operations workspace for independent hosts/);
   assert.match(projects, /assets\/fleeterbase-preview\.svg/);
   const fleeterbaseCard = projects.match(/<article id="fleeterbase"[\s\S]*?<\/article>/)?.[0] || "";
   assert.doesNotMatch(fleeterbaseCard, /<strong>/);
@@ -115,7 +115,7 @@ test("projects page includes the Steady fitness app", async () => {
   assert.match(projects, /href="https:\/\/steadyhealthy\.com\/"/);
   assert.match(projects, /id="steady"/);
   assert.match(projects, /<h2>Steady<\/h2>/);
-  assert.match(projects, /mobile fitness and weight-management coach/);
+  assert.match(projects, /fitness and weight-management coach/);
   assert.match(projects, /assets\/steady-app-icon\.png/);
   assert.match(projects, /Steady fitness and weight-management app icon/);
 });

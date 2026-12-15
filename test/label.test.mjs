@@ -4,12 +4,11 @@ import test from 'node:test';
 import { resolvePublicRequest } from '../lib/routes.mjs';
 import { validatePageView } from '../worker/store.mjs';
 
-test('label page preserves three artist identities and real destinations', async () => {
+test('label page preserves two artist identities and real destinations', async () => {
   const html = await readFile(new URL('../label.html', import.meta.url), 'utf8');
-  assert.equal((html.match(/class="label-artist"/g) || []).length, 3);
-  for (const name of ['Broadway Pixels', 'Roma Williams', 'Ryzforge']) assert.ok(html.includes(`<h3>${name}</h3>`));
+  assert.equal((html.match(/class="label-artist"/g) || []).length, 2);
+  for (const name of ['Broadway Pixels', 'Roma Williams']) assert.ok(html.includes(`<h3>${name}</h3>`));
   assert.match(html, /aria-current="page" href="\/label"/);
-  assert.match(html, /href="https:\/\/ryzforge.com\/"/);
   assert.ok(html.includes('href="https://support.broadwaypixels.com/contact?category=Music&amp;topic=Inquiry"'));
   assert.match(html, /data-theme-toggle/);
   assert.match(html, /rel="canonical" href="https:\/\/broadwaypixels.com\/label"/);

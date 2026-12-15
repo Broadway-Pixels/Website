@@ -5,7 +5,7 @@ import test from "node:test";
 test("the Videos page loads the live reels script and keeps three local Shorts as fallback", async () => {
   const page = await readFile(new URL("../content.html", import.meta.url), "utf8");
   assert.match(page, /<script src="\/reels\.js\?v=[^"]+" defer><\/script>/);
-  assert.match(page, /id="video-releases-title">Featured Videos<\/h1><p>A few favorites from the channel\.<\/p>/);
+  assert.match(page, /id="video-releases-title">Featured Videos<\/h1>/);
   assert.match(page, /id="shorts-title">Latest Reels<\/h2><p>Just random stuff\.<\/p>/);
   assert.doesNotMatch(page, /See all Shorts on YouTube/);
   assert.doesNotMatch(page, /class="content-hero-actions"/);

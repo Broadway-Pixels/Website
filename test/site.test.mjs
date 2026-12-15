@@ -91,7 +91,7 @@ test("projects page includes the Pixelated Discord bot", async () => {
   assert.match(projects, /A Discord bot for moderation logs, community commands, XP, and custom rank cards\./);
 });
 
-test("projects page leads with Match Mania and keeps Autoclicker between Vidioza and Steady", async () => {
+test("projects page leads with Match Mania and keeps Autoclicker before Steady", async () => {
   const projects = await readFile(new URL("../projects.html", import.meta.url), "utf8");
   assert.match(projects, /id="fleeterbase"/);
   assert.match(projects, /<h2>Fleeterbase<\/h2>/);
@@ -105,9 +105,9 @@ test("projects page leads with Match Mania and keeps Autoclicker between Vidioza
   assert.match(projects, /records and replays complete mouse paths, clicks, timing, and repeatable sequences/);
   assert.match(projects, /macOS, Windows, and Linux/);
   assert.doesNotMatch(projects, /Toontown players/);
-  assert.match(projects, /<span>Autoclicker<\/span>/);
+  assert.match(projects, /assets\/autoclicker-app-icon\.png/);
   const projectOrder = [...projects.matchAll(/<(?:article|a) id="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(projectOrder.slice(0, 6), ["doggy-match-mania", "kitty-match-mania", "fleeterbase", "vidioza", "autoclicker", "steady"]);
+  assert.deepEqual(projectOrder.slice(0, 5), ["doggy-match-mania", "kitty-match-mania", "fleeterbase", "autoclicker", "steady"]);
 });
 
 test("projects page includes the Steady fitness app", async () => {
@@ -116,7 +116,8 @@ test("projects page includes the Steady fitness app", async () => {
   assert.match(projects, /id="steady"/);
   assert.match(projects, /<h2>Steady<\/h2>/);
   assert.match(projects, /mobile fitness and weight-management coach/);
-  assert.match(projects, /<span>Steady<\/span>/);
+  assert.match(projects, /assets\/steady-app-icon\.png/);
+  assert.match(projects, /Steady fitness and weight-management app icon/);
 });
 
 test("projects page includes Electric Buddy with its existing artwork and live app", async () => {

@@ -204,7 +204,6 @@
   .project-preview-copy h2 { margin-block: 0 14px; font-size: clamp(2rem, 3vw, 3.5rem); }
   .project-preview-copy > span { display: block; max-width: 42ch; color: var(--muted); }
   .project-preview-copy strong { display: block; align-self: end; margin-top: 24px; color: var(--blue-dark); }
-  .project-preview-fleeterbase figure { background: #061a32; }
   .project-preview-electric-buddy .electric-buddy-art { display: grid; place-items: center; background: #143c30; }
   .project-preview-electric-buddy .electric-buddy-art img { width: 45%; height: 80%; object-fit: contain; }
   .project-preview .name-art { display: grid; place-items: center; background: linear-gradient(145deg, #0b3da7, #08142d); color: white; font-size: clamp(2rem, 3.5vw, 3.6rem); font-weight: 900; letter-spacing: -0.04em; }

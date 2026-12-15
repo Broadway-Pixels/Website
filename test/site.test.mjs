@@ -79,13 +79,6 @@ test("projects page includes the Pixelated Discord bot", async () => {
 
 test("projects page leads with Match Mania and keeps Autoclicker before Steady", async () => {
   const projects = await readFile(new URL("../projects.html", import.meta.url), "utf8");
-  assert.match(projects, /id="fleeterbase"/);
-  assert.match(projects, /<h2>Fleeterbase<\/h2>/);
-  assert.match(projects, /href="https:\/\/fleeterbase\.com\/"/);
-  assert.match(projects, /rental operations workspace for independent hosts/);
-  assert.match(projects, /assets\/fleeterbase\.svg/);
-  const fleeterbaseCard = projects.match(/<article id="fleeterbase"[\s\S]*?<\/article>/)?.[0] || "";
-  assert.doesNotMatch(fleeterbaseCard, /<strong>/);
   assert.match(projects, /id="autoclicker"/);
   assert.match(projects, /<h2>Autoclicker<\/h2>/);
   assert.match(projects, /records and replays complete mouse paths, clicks, timing, and repeatable sequences/);
@@ -93,7 +86,7 @@ test("projects page leads with Match Mania and keeps Autoclicker before Steady",
   assert.doesNotMatch(projects, /Toontown players/);
   assert.match(projects, /assets\/autoclicker\.png/);
   const projectOrder = [...projects.matchAll(/<(?:article|a) id="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(projectOrder.slice(0, 5), ["doggy-match-mania", "kitty-match-mania", "fleeterbase", "autoclicker", "steady"]);
+  assert.deepEqual(projectOrder.slice(0, 4), ["doggy-match-mania", "kitty-match-mania", "autoclicker", "steady"]);
 });
 
 test("projects page includes the Steady fitness app", async () => {

@@ -8,7 +8,6 @@ for(const file of ['account.html','account.css','projects.html','index.html','mu
 await copyFile(new URL('../account-privacy.html',import.meta.url),new URL('account/privacy.html',output));
 await copyFile(new URL('../assets/broadway-pixels-logo-v2.png',import.meta.url),new URL('account-logo.png',output));
 await mkdir(new URL('assets/',output),{recursive:true});
-await copyFile(new URL('../assets/fishadise-logo.png',import.meta.url),new URL('assets/fishadise-logo.png',output));
 await copyFile(new URL('../content.html',import.meta.url),new URL('videos.html',output));
 await cp(new URL('../account/avatars/',import.meta.url),new URL('account/avatars/',output),{recursive:true});
 await build({entryPoints:[fileURLToPath(new URL('../account/navigation.mjs',import.meta.url))],outfile:fileURLToPath(new URL('account-navigation.js',output)),bundle:true,format:'esm',minify:true});

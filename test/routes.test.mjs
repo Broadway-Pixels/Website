@@ -9,7 +9,7 @@ test("serves clean public page routes from the existing HTML templates", () => {
   assert.deepEqual(resolvePublicRequest("/projects"), { type: "file", file: "/projects.html" });
   assert.deepEqual(resolvePublicRequest("/dashboard"), { type: "file", file: "/dashboard.html" });
   assert.deepEqual(resolvePublicRequest("/privacy"), { type: "file", file: "/privacy.html" });
-  assert.deepEqual(resolvePublicRequest("/fishadise/eula"), { type: "file", file: "/tanktopia-eula.html" });
+  assert.deepEqual(resolvePublicRequest("/fishadise/eula"), { type: "redirect", location: "https://fishadise.com/terms" });
   assert.deepEqual(resolvePublicRequest("/steady/privacy"), { type: "file", file: "/steady-privacy.html" });
   assert.deepEqual(resolvePublicRequest("/steady/terms"), { type: "file", file: "/steady-terms.html" });
 });
@@ -19,9 +19,9 @@ test("redirects legacy HTML and trailing-slash URLs", () => {
   assert.deepEqual(resolvePublicRequest("/content.html"), { type: "redirect", location: "/videos" });
   assert.deepEqual(resolvePublicRequest("/dashboard.html"), { type: "redirect", location: "/dashboard" });
   assert.deepEqual(resolvePublicRequest("/privacy.html"), { type: "redirect", location: "/privacy" });
-  assert.deepEqual(resolvePublicRequest("/tanktopia-eula.html"), { type: "redirect", location: "/fishadise/eula" });
+  assert.deepEqual(resolvePublicRequest("/tanktopia-eula.html"), { type: "redirect", location: "https://fishadise.com/terms" });
   assert.deepEqual(resolvePublicRequest("/privacy/"), { type: "redirect", location: "/privacy" });
-  assert.deepEqual(resolvePublicRequest("/tanktopia/eula/"), { type: "redirect", location: "/fishadise/eula" });
+  assert.deepEqual(resolvePublicRequest("/tanktopia/eula/"), { type: "redirect", location: "https://fishadise.com/terms" });
   assert.deepEqual(resolvePublicRequest("/steady-privacy.html"), { type: "redirect", location: "/steady/privacy" });
   assert.deepEqual(resolvePublicRequest("/steady-terms.html"), { type: "redirect", location: "/steady/terms" });
   assert.deepEqual(resolvePublicRequest("/steady/privacy/"), { type: "redirect", location: "/steady/privacy" });
@@ -35,8 +35,10 @@ test("leaves asset and unknown paths for the public-file allowlist", () => {
 
 test("Fishadise preserves former landing and policy links", () => {
   assert.deepEqual(resolvePublicRequest("/fishadise"), { type: "redirect", location: "/projects" });
-  for (const suffix of ["", "/privacy", "/eula"]) {
-    assert.deepEqual(resolvePublicRequest(`/tanktopia${suffix}`), { type: "redirect", location: `/fishadise${suffix}` });
+  assert.deepEqual(resolvePublicRequest("/tanktopia"), { type: "redirect", location: "/fishadise" });
+  for (const base of ["fishadise", "tanktopia"]) {
+    assert.deepEqual(resolvePublicRequest(`/${base}/privacy`), { type: "redirect", location: "https://fishadise.com/privacy" });
+    assert.deepEqual(resolvePublicRequest(`/${base}/eula`), { type: "redirect", location: "https://fishadise.com/terms" });
   }
 });
 

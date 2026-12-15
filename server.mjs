@@ -45,9 +45,8 @@ const mimeTypes = {
   ".ttf": "font/ttf",
   ".txt": "text/plain; charset=utf-8",
 };
-const publicFiles = new Set(["/account-navigation.css", "/account-navigation.js", "/account-privacy.html", "/account.html", "/account.css", "/account.js","/index.html", "/music.html", "/content.html", "/projects.html", "/dashboard.html", "/privacy.html", "/tanktopia-eula.html", "/steady-privacy.html", "/steady-terms.html", "/styles.css", "/script.js", "/theme.js", "/dashboard.js", "/site-views.js", "/site-views.css", "/favicon.ico"]);
+const publicFiles = new Set(["/account-navigation.css", "/account-navigation.js", "/account-privacy.html", "/account.html", "/account.css", "/account.js","/index.html", "/music.html", "/content.html", "/projects.html", "/dashboard.html", "/privacy.html", "/steady-privacy.html", "/steady-terms.html", "/styles.css", "/script.js", "/theme.js", "/dashboard.js", "/site-views.js", "/site-views.css", "/favicon.ico"]);
 
-publicFiles.add("/tanktopia-privacy.html");
 publicFiles.add("/label.html");
 publicFiles.add("/label.css");
 publicFiles.add("/match-mania-privacy.html");

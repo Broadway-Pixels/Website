@@ -35,7 +35,6 @@ Then open `http://localhost:8080`.
 - `assets/anything-cover.jpg`: Spotify artwork for the latest release, Anything
 - `assets/youtube-*.jpg`: current Broadway Pixels YouTube thumbnails
 - `assets/autoclicker-app-icon.png`: Autoclicker project icon used on the Projects page
-- `assets/tanktopia-background.png` and `assets/fishadise-logo.png`: Fishadise project art and wordmark
 - `assets/kixkan-preview.jpg`: branded KixKan Linux project preview
 
 ## Squarespace path

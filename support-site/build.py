@@ -110,7 +110,7 @@ shortcuts = [
     ('Report an App Issue', '/contact?category=Apps&topic=Bug'),
     ('Music Inquiry', '/contact?category=Music&topic=Inquiry'),
 ]
-copyfile(root.parent / 'assets/support-waterfront-clouds.jpg', out / 'assets/support-waterfront-clouds.jpg')
+copyfile(root.parent / 'assets/clouds.jpg', out / 'assets/clouds.jpg')
 app_guides = [
     ('Steady','Quickstart','Log water in your diary and set up reminders.','/docs/steady-help','steady.webp'),
     ('Electric Buddy','Charging Guide','Compare charging speeds and fees.','/docs/electric-buddy-charging-guide','electric-buddy.svg'),

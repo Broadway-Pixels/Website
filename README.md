@@ -29,13 +29,13 @@ Then open `http://localhost:8080`.
 - `dashboard.js`: authenticated analytics and support-ticket dashboard rendering
 - [Support site](support-site/README.md): help center source and deployment instructions
 - `server.mjs`: dependency-free static server with Resend support, private ticket storage, first-party analytics, and dashboard endpoints
-- `assets/broadway-pixels-logo-v2.png`: transparent Broadway Pixels wordmark used in the header, footer, and support emails
-- `assets/broadway-pixels-favicon.png`: circular Broadway Pixels logo used in browser tabs
-- `assets/home-water-view.webp` and `assets/about-blue-car.jpeg`: current artist photography from the live site
+- `assets/broadwaypixels-logo.png`: transparent Broadway Pixels wordmark used in the header, footer, and support emails
+- `assets/broadwaypixels.png`: circular Broadway Pixels logo used in browser tabs
+- `assets/waterview.webp` and `assets/bluecar.jpeg`: current artist photography from the live site
 - `assets/anything-cover.jpg`: Spotify artwork for the latest release, Anything
 - `assets/youtube-short-*.jpg` and `assets/video-*.jpg`: current Broadway Pixels YouTube thumbnails
-- `assets/autoclicker-app-icon.png`: Autoclicker project icon used on the Projects page
-- `assets/kixkan-preview.jpg`: branded KixKan Linux project preview
+- `assets/autoclicker.png`: Autoclicker project icon used on the Projects page
+- `assets/kixkan.jpg`: branded KixKan Linux project preview
 
 ## Squarespace path
 

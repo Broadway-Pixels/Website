@@ -23,9 +23,9 @@ test("homepage uses the Broadway Pixels creator and developer SEO title", async 
 test("every public page uses the search-optimized Broadway Pixels favicon", async () => {
   const pages = await Promise.all(publicPages.map((file) => readFile(new URL(`../${file}`, import.meta.url), "utf8")));
   pages.forEach((page) => {
-    assert.match(page, /rel="icon" type="image\/png" sizes="48x48" href="\/assets\/broadway-pixels-favicon-48\.png\?v=20260902-1"/);
+    assert.match(page, /rel="icon" type="image\/png" sizes="48x48" href="\/assets\/broadwaypixels-48\.png\?v=20260902-1"/);
     assert.match(page, /rel="shortcut icon" href="\/favicon\.ico\?v=20260902-1"/);
-    assert.match(page, /rel="apple-touch-icon" href="\/assets\/broadway-pixels-favicon\.png/);
+    assert.match(page, /rel="apple-touch-icon" href="\/assets\/broadwaypixels\.png/);
   });
 });
 
@@ -75,11 +75,11 @@ test("label roster includes Social Impaired using approved artwork and its artis
   const card = page.match(/<article class="label-artist" id="social-impaired">[\s\S]*?<\/article>/)?.[0] || "";
   assert.match(card, /<h3>Social Impaired<\/h3>/);
   assert.match(card, /href="https:\/\/socialimpaired\.com\/"/);
-  assert.match(card, /src="\/assets\/social-impaired-profile\.png"/);
+  assert.match(card, /src="\/assets\/socialimpaired\.png"/);
   assert.match(card, /Raw thoughts\. Real feelings\. Music for the ones who feel out of place\./);
   assert.doesNotMatch(card, /shattered-revised-master|secret_token|Out now/i);
   assert.equal((page.match(/class="label-artist"/g) || []).length, 4);
-  const image = await readFile(new URL("../assets/social-impaired-profile.png", import.meta.url));
+  const image = await readFile(new URL("../assets/socialimpaired.png", import.meta.url));
   assert.equal(image.readUInt32BE(16), 1254);
   assert.equal(image.readUInt32BE(20), 1254);
 });
@@ -97,7 +97,7 @@ test("projects page leads with Match Mania and keeps Autoclicker before Steady",
   assert.match(projects, /<h2>Fleeterbase<\/h2>/);
   assert.match(projects, /href="https:\/\/fleeterbase\.com\/"/);
   assert.match(projects, /rental operations workspace for independent hosts/);
-  assert.match(projects, /assets\/fleeterbase-preview\.svg/);
+  assert.match(projects, /assets\/fleeterbase\.svg/);
   const fleeterbaseCard = projects.match(/<article id="fleeterbase"[\s\S]*?<\/article>/)?.[0] || "";
   assert.doesNotMatch(fleeterbaseCard, /<strong>/);
   assert.match(projects, /id="autoclicker"/);
@@ -105,7 +105,7 @@ test("projects page leads with Match Mania and keeps Autoclicker before Steady",
   assert.match(projects, /records and replays complete mouse paths, clicks, timing, and repeatable sequences/);
   assert.match(projects, /macOS, Windows, and Linux/);
   assert.doesNotMatch(projects, /Toontown players/);
-  assert.match(projects, /assets\/autoclicker-app-icon\.png/);
+  assert.match(projects, /assets\/autoclicker\.png/);
   const projectOrder = [...projects.matchAll(/<(?:article|a) id="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(projectOrder.slice(0, 5), ["doggy-match-mania", "kitty-match-mania", "fleeterbase", "autoclicker", "steady"]);
 });
@@ -116,7 +116,7 @@ test("projects page includes the Steady fitness app", async () => {
   assert.match(projects, /id="steady"/);
   assert.match(projects, /<h2>Steady<\/h2>/);
   assert.match(projects, /fitness and weight-management coach/);
-  assert.match(projects, /assets\/steady-app-icon\.png/);
+  assert.match(projects, /assets\/steady\.png/);
   assert.match(projects, /Steady fitness and weight-management app icon/);
 });
 
@@ -125,11 +125,11 @@ test("projects page includes Electric Buddy with its existing artwork and live a
   const card = projects.match(/<article id="electric-buddy"[\s\S]*?<\/article>/)?.[0] || "";
   assert.match(card, /<h2>Electric Buddy<\/h2>/);
   assert.match(card, /Find nearby EV charging stations/);
-  assert.match(card, /assets\/electric-buddy-icon\.svg/);
+  assert.match(card, /assets\/electricbuddy\.svg/);
   assert.doesNotMatch(card, /In development/);
   assert.match(card, /href="https:\/\/electricbuddy\.org\/"/);
   assert.doesNotMatch(projects, /class="project-links"|>Open app<|>Website</);
-  const icon = await readFile(new URL("../assets/electric-buddy-icon.svg", import.meta.url), "utf8");
+  const icon = await readFile(new URL("../assets/electricbuddy.svg", import.meta.url), "utf8");
   assert.match(icon, /<svg/);
 });
 

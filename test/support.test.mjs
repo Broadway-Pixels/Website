@@ -81,7 +81,7 @@ test("sends the support notification and branded confirmation with the ticket nu
   assert.equal(confirmation.to[0], validSubmission.email);
   assert.equal(confirmation.reply_to, "Support@BroadwayPixels.com");
   assert.match(confirmation.subject, /B4829173056/);
-  assert.match(confirmation.html, /broadway-pixels-logo-v2\.png/);
+  assert.match(confirmation.html, /broadwaypixels-logo\.png/);
   assert.doesNotMatch(confirmation.html, /border-radius:50%/);
   assert.match(confirmation.html, /We received your message\./);
 });
@@ -138,7 +138,7 @@ test("validates and sends a branded dashboard reply", async () => {
   assert.equal(payload.reply_to, "Support@BroadwayPixels.com");
   assert.match(payload.subject, /^\[B4829173056\] Re:/);
   assert.match(payload.html, /A reply from Broadway Pixels/);
-  assert.match(payload.html, /broadway-pixels-logo-v2\.png/);
+  assert.match(payload.html, /broadwaypixels-logo\.png/);
 });
 
 test("accepts the help center origin for public forms only", async () => {

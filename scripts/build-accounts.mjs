@@ -6,7 +6,7 @@ const output=new URL('../dist-accounts/',import.meta.url);
 await rm(output,{recursive:true,force:true});await mkdir(new URL('account/',output),{recursive:true});
 for(const file of ['account.html','account.css','projects.html','index.html','music.html','privacy.html','account-navigation.css'])await copyFile(new URL('../'+file,import.meta.url),new URL(file,output));
 await copyFile(new URL('../account-privacy.html',import.meta.url),new URL('account/privacy.html',output));
-await copyFile(new URL('../assets/broadway-pixels-logo-v2.png',import.meta.url),new URL('account-logo.png',output));
+await copyFile(new URL('../assets/broadwaypixels-logo.png',import.meta.url),new URL('account-logo.png',output));
 await mkdir(new URL('assets/',output),{recursive:true});
 await copyFile(new URL('../content.html',import.meta.url),new URL('videos.html',output));
 await cp(new URL('../account/avatars/',import.meta.url),new URL('account/avatars/',output),{recursive:true});

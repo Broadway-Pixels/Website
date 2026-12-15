@@ -28,7 +28,7 @@ await copyFile(new URL('account.js', output), new URL('account.js', root));
 await copyFile(new URL('account-navigation.js', output), new URL('account-navigation.js', root));
 await mkdir(new URL('account/', output), {recursive:true});
 await copyFile(new URL('account-privacy.html', root), new URL('account/privacy.html', output));
-await copyFile(new URL('assets/broadway-pixels-logo-v2.png', root), new URL('account-logo.png', output));
+await copyFile(new URL('assets/broadwaypixels-logo.png', root), new URL('account-logo.png', output));
 await copyFile(new URL("content.html", root), new URL("videos.html", output));
 await mkdir(new URL("steady/", output), { recursive: true });
 await copyFile(new URL("steady-privacy.html", root), new URL("steady/privacy.html", output));

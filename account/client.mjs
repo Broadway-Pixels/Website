@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, connectAuthEmulator, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendEmailVerification, sendPasswordResetEmail, reload, signOut, EmailAuthProvider, reauthenticateWithCredential, verifyBeforeUpdateEmail, deleteUser } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator, doc, getDocFromServer, deleteDoc } from 'firebase/firestore';
+import { getFirestore, connectFirestoreEmulator, doc, deleteDoc } from 'firebase/firestore';
 import { authenticateForm } from './form-auth.mjs';
 import { accountErrorMessage } from './errors.mjs';
 import { accountWidget } from './turnstile.mjs';
@@ -46,7 +46,7 @@ async function render(user){
   $('guest').hidden=!!user; $('member').hidden=!user;
   if (user) challenge.hide(); else showChallenge();
   setTicketUser(user);
-  if(!user){$('player-name').value='';$('save-status').textContent='';return;}
+  if(!user){$('player-name').value='';return;}
   $('player-name').value=user.displayName||'';
   selectAvatar(avatarId(user.photoURL));
   $('account-email').textContent=user.email||'No email login';
@@ -55,13 +55,6 @@ async function render(user){
   const ids=user.providerData.map(provider=>provider.providerId);
   $('providers').textContent=ids.map(id=>({'password':'Broadway Pixels email','apple.com':'Apple','gc.apple.com':'Game Center'}[id]||id)).join(', ');
   $('apple-delete-help').hidden=!ids.includes('apple.com');$('delete-form').hidden=ids.includes('apple.com');
-  $('save-status').textContent='Checking your cloud save…';
-  try{
-    const save=await getDocFromServer(doc(db,'players',user.uid,'saves','main'));
-    if(auth.currentUser?.uid!==user.uid)return;
-    const date=save.data()?.savedAt?.toDate?.();
-    $('save-status').textContent=save.exists() ? `Cloud save connected${date?'. Last saved '+date.toLocaleString():'.'}` : 'No cloud save yet. Sign in with this account in Fishadise. Progress syncs automatically while you play.';
-  }catch{if(auth.currentUser?.uid===user.uid)$('save-status').textContent='Could not check your cloud save. Your account is signed in; refresh to try again.';}
 }
 onAuthStateChanged(auth,user=>{render(user);if(!busy)status(user?'You’re signed in.':'');},()=>status('Account connection failed. Refresh to try again.',true));
 $('sign-in-mode').onclick=()=>mode(false);$('create-mode').onclick=()=>mode(true);

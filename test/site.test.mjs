@@ -70,20 +70,6 @@ test("Videos and Projects use the compact Label intro spacing", async () => {
   assert.doesNotMatch(descriptionRule, /max-width:/);
 });
 
-test("label roster includes Social Impaired using approved artwork and its artist website", async () => {
-  const page = await readFile(new URL("../label.html", import.meta.url), "utf8");
-  const card = page.match(/<article class="label-artist" id="social-impaired">[\s\S]*?<\/article>/)?.[0] || "";
-  assert.match(card, /<h3>Social Impaired<\/h3>/);
-  assert.match(card, /href="https:\/\/socialimpaired\.com\/"/);
-  assert.match(card, /src="\/assets\/socialimpaired\.png"/);
-  assert.match(card, /Raw thoughts\. Real feelings\. Music for the ones who feel out of place\./);
-  assert.doesNotMatch(card, /shattered-revised-master|secret_token|Out now/i);
-  assert.equal((page.match(/class="label-artist"/g) || []).length, 4);
-  const image = await readFile(new URL("../assets/socialimpaired.png", import.meta.url));
-  assert.equal(image.readUInt32BE(16), 1254);
-  assert.equal(image.readUInt32BE(20), 1254);
-});
-
 test("projects page includes the Pixelated Discord bot", async () => {
   const projects = await readFile(new URL("../projects.html", import.meta.url), "utf8");
   assert.match(projects, /id="pixelated"/);

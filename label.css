@@ -1,6 +1,6 @@
 @layer components {
   .label-page { width: var(--container); margin-inline: auto; }
-  .label-intro { padding-block: 48px 32px; border-bottom: 1px solid var(--line); }
+  .label-intro { padding-block: 48px 32px; }
   .label-intro h1 { font-size: clamp(3rem, 5.2vw, 4.5rem); }
   .label-intro p { margin-top: 16px; color: var(--muted); font-size: 1.2rem; }
   .label-roster { padding-block: 32px; }

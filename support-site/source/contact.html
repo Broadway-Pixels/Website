@@ -3,7 +3,7 @@
   <div class="contact-layout">
     <form id="support-form" class="support-form" action="/contact" method="post" aria-label="Contact Support">
       <div class="form-grid">
-        <div class="form-field"><label for="support-name">Your name</label><input id="support-name" name="name" autocomplete="name" minlength="2" maxlength="80" required></div>
+        <div class="form-field"><label for="support-name">First and last name</label><input id="support-name" name="name" autocomplete="name" minlength="2" maxlength="80" required></div>
         <div class="form-field"><label for="support-email">Email</label><input id="support-email" type="email" name="email" autocomplete="email" maxlength="254" required></div>
       </div>
       <div class="form-field"><label for="request-category">Category</label><select id="request-category" name="category"><option value="">General</option>{{categories}}</select></div>
@@ -14,7 +14,12 @@
       <fieldset id="message-fields" class="contact-fields">
         <legend class="sr">Message</legend>
         <div class="form-field"><label for="support-message">How can we help?</label><textarea id="support-message" name="message" rows="5" minlength="20" maxlength="5000" required></textarea></div>
-        <div class="form-field"><label for="support-link">Helpful link <span>(optional)</span></label><input id="support-link" name="link" type="url" inputmode="url" maxlength="500" placeholder="https://"></div>
+        <div class="form-field"><label for="support-link"><span id="link-label">Helpful link <span>(optional)</span></span></label><input id="support-link" name="link" type="url" inputmode="url" maxlength="500" placeholder="https://"></div>
+        <div class="form-field" id="theme-shot-field" hidden>
+          <label for="theme-shot">Screenshot <span>(optional)</span></label>
+          <input id="theme-shot" name="screenshot" type="file" accept="image/jpeg,image/png" aria-describedby="theme-shot-help" disabled>
+          <small id="theme-shot-help">Choose a PNG or JPEG up to 2 MB. Crop out passwords, payment details and customer information.</small>
+        </div>
         <p id="request-guide" hidden></p>
       </fieldset>
       <fieldset id="deletion-fields" class="contact-fields" disabled hidden>

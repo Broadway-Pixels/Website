@@ -208,6 +208,10 @@ if (contactForm) {
   const guide = field("request-guide");
   const tip = field("contact-tip-copy");
   const generalTip = tip.textContent;
+  const link = field("support-link");
+  const linkLabel = field("link-label");
+  const initialLinkLabel = linkLabel.cloneNode(true);
+  const shot = field("theme-shot");
   let guidesPromise;
   let selection = 0;
 
@@ -260,6 +264,14 @@ if (contactForm) {
     const hasProducts = Boolean(config?.products.length);
     const hasReasons = Boolean(config?.reasons.length);
     category.value = name;
+    const theme = name === "Themes";
+    link.required = theme;
+    link.placeholder = theme ? "https://your-store.myshopify.com" : "https://";
+    if (theme) linkLabel.textContent = "Store URL";
+    else linkLabel.replaceChildren(...initialLinkLabel.cloneNode(true).childNodes);
+    field("theme-shot-field").hidden = !theme;
+    shot.disabled = !theme;
+    if (!theme) shot.value = "";
     field("request-followup").hidden = !hasReasons;
     field("request-product-field").hidden = !hasProducts;
     product.disabled = !hasProducts;
@@ -281,6 +293,7 @@ if (contactForm) {
     field("deletion-acknowledged").checked = false;
     updateDeletionProduct();
     tip.textContent = deleting ? "Use the email address associated with the account you want to delete."
+      : theme ? "Include the theme version, device and steps to reproduce the problem."
       : name === "Music" ? "Include the artist or release name and a link to the track when relevant." : generalTip;
     updateSuggestion();
   }

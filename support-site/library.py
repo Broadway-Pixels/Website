@@ -31,6 +31,12 @@ def extend_library(root, out, shell, contents, inline, index, slug, published, p
         'body': (root / 'source/brightline/guide.md').read_text(),
     }
     supplied.append(brightline_guide)
+    supplied.append({
+        'slug': 'keybay', 'title': 'Keybay Documentation', 'category': 'Themes', 'product': 'Keybay',
+        'theme_version': '1.0.1', 'summary': 'Connect aquarium collections, feature products and set up family activities.',
+        'topics': ['Keybay', 'fish', 'aquarium', 'tank', 'theme setup', 'quiz'],
+        'body': (root / 'source/keybay.md').read_text(),
+    })
     all_items = []
     for entry in supplied:
         if not re.fullmatch(r'[a-z0-9-]+', entry['slug']):

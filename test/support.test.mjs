@@ -150,3 +150,25 @@ test("accepts the help center origin for public forms only", async () => {
   assert.equal(isAllowedOrigin({ origin, host }, vars.ALLOWED_ORIGINS), false);
   assert.equal(isAllowedSupportOrigin({ origin: "https://unrelated.example", host }, vars), false);
 });
+
+test("only the staff notification includes a validated theme screenshot", async () => {
+  const image = Buffer.from([0xff,0xd8,0xff,0xe0,...Array(96).fill(1),0xff,0xd9]).toString("base64");
+  const data = {...validSubmission, topic: "Themes · Keybay · Setup", screenshot: image};
+  for (const change of [{link:""}, {project:"Music"}, {topic:"General"}, {screenshot:"broken"},
+    {screenshot:"A".repeat(100)}, {screenshot:"A".repeat(1400004)}]) {
+    assert.equal(validateSupportSubmission({...data, ...change}).ok, false);
+  }
+  const {ok, submission} = validateSupportSubmission(data);
+  assert.equal(ok, true);
+  const mail = [];
+  const result = await sendSupportEmails(submission, "B4829173056", {
+    RESEND_API_KEY: "test", SUPPORT_FROM_EMAIL: "example@example.invalid",
+  }, async (url, options) => {
+    mail.push(JSON.parse(options.body));
+    return {ok: true, json: async () => ({id: String(mail.length)})};
+  });
+  assert.equal(result.confirmationSent, true);
+  assert.deepEqual(mail[0].attachments, [{filename:"storefront.jpg",content:image}]);
+  assert.equal(JSON.stringify(mail[1]).includes(image), false);
+  assert.equal(mail[1].attachments, undefined);
+});

@@ -24,6 +24,10 @@ def reasons_for(name):
 # Each identifier is the library resource slug, optionally followed by a heading ID.
 # Unmatched topics use the product's support page, project overview or directory.
 PICKS = {
+    'Keybay': {
+        'default': 'keybay', START: 'keybay#first-setup',
+        SETUP: 'keybay#connect-your-catalog', TROUBLE: 'keybay#frequently-asked-questions',
+    },
     'Electric Buddy': {
         'default': 'electric-buddy-support', START: 'electric-buddy-charging-guide',
     },

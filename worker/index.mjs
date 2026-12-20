@@ -44,11 +44,11 @@ function allowed(request, env, requireOrigin = false) {
   return isAllowedOrigin(headers, env.ALLOWED_ORIGINS || "");
 }
 
-async function readJson(request) {
+async function readJson(request, limit = 20_000) {
   const declaredLength = Number(request.headers.get("Content-Length") || 0);
-  if (declaredLength > 20_000) throw new Error("Request too large");
+  if (declaredLength > limit) throw new Error("Request too large");
   const body = await request.text();
-  if (body.length > 20_000) throw new Error("Request too large");
+  if (body.length > limit) throw new Error("Request too large");
   return JSON.parse(body || "{}");
 }
 
@@ -80,7 +80,13 @@ async function handleSupport(request, env, store, validate = validateSupportSubm
   if (await rateLimited(store, request, "support", 5, 10 * 60 * 1000)) return json(429, { message: "Too many requests. Try again in a few minutes." });
   let body;
   try {
-    body = await readJson(request);
+    const isThemeUpload = validate === validateSupportSubmission &&
+      request.headers.get("Origin") === env.SUPPORT_FORM_ORIGIN;
+    body = await readJson(request, isThemeUpload ? 1_420_000 : 20_000);
+    if (isThemeUpload) {
+      const { screenshot, ...details } = body;
+      if (JSON.stringify(details).length > 20_000) throw new Error("Request too large");
+    }
   } catch {
     return json(400, { message: "Request body must be valid JSON." });
   }

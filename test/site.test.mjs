@@ -146,7 +146,7 @@ test("Steady legal pages disclose wellness, Coach, subscription, and data-reques
   const terms = await readFile(new URL("../steady-terms.html", import.meta.url), "utf8");
   for (const page of [privacy, terms]) {
     assert.match(page, /Last updated 2026-08-27/);
-    assert.match(page, /support@broadwaypixels\.com/);
+    assert.match(page, /support\.broadwaypixels\.com\/contact/);
     assert.match(page, /not (?:a medical service|medical care)/i);
     assert.match(page, /Steady privacy policy|Privacy policy/i);
   }

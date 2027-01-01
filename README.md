@@ -32,7 +32,7 @@ Then open `http://localhost:8080`.
 - `assets/broadwaypixels-logo.png`: transparent Broadway Pixels wordmark used in the header, footer, and support emails
 - `assets/broadwaypixels.png`: circular Broadway Pixels logo used in browser tabs
 - `assets/waterview.webp` and `assets/bluecar.jpeg`: current artist photography from the live site
-- `assets/anything-cover.jpg`: Spotify artwork for the latest release, Anything
+- `assets/halogen-cover.jpg`: Spotify artwork for the latest release, Halogen
 - `assets/youtube-short-*.jpg` and `assets/video-*.jpg`: current Broadway Pixels YouTube thumbnails
 - `assets/autoclicker.png`: Autoclicker project icon used on the Projects page
 - `assets/kixkan.jpg`: branded KixKan Linux project preview

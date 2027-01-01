@@ -36,6 +36,9 @@ PICKS = {
         SETUP: 'steady-help#how-do-i-connect-apple-health',
         ACCOUNT: 'steady-help#how-do-i-manage-or-cancel-steady-pro',
     },
+    'Fleeterbase': {
+        'default': 'fleeterbase-help', ACCOUNT: 'fleeterbase-help#plans-and-billing',
+    },
 }
 
 

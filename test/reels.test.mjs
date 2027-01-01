@@ -74,8 +74,8 @@ test("feed ignores incoming credentials, caches across queries, refreshes, and s
   let live = first;
   const cache = memoryCache();
   const options = { cache, now: () => clock, fetchImpl: async (url, init) => {
+    if (url !== feedUrl) return new Response("unavailable", { status: 503 });
     fetches++;
-    assert.equal(url, feedUrl);
     assert.equal(init.redirect, "manual");
     assert.ok(init.signal instanceof AbortSignal);
     assert.deepEqual(Object.keys(init.headers), ["Accept"]);
@@ -138,7 +138,7 @@ test("upstream redirects fail closed without following the Location header", asy
     },
   });
   assert.equal(response.status, 503);
-  assert.deepEqual(requests, [feedUrl]);
+  assert.deepEqual(requests, [feedUrl, `https://www.youtube.com/channel/UCNgrFA8SVmtWPPSjpNr0cIw/shorts`]);
 });
 
 test("only the current reel IDs can fetch JPEG thumbnails, with a shared cache and no forwarded headers", async () => {

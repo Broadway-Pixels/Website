@@ -23,8 +23,8 @@ test("homepage uses the Broadway Pixels creator and developer SEO title", async 
 test("every public page uses the search-optimized Broadway Pixels favicon", async () => {
   const pages = await Promise.all(publicPages.map((file) => readFile(new URL(`../${file}`, import.meta.url), "utf8")));
   pages.forEach((page) => {
-    assert.match(page, /rel="icon" type="image\/png" sizes="48x48" href="\/assets\/broadwaypixels-48\.png\?v=20270102-1"/);
-    assert.match(page, /rel="shortcut icon" href="\/favicon\.ico\?v=20270102-1"/);
+    assert.match(page, /rel="icon" type="image\/png" sizes="48x48" href="\/assets\/broadwaypixels-48\.png\?v=20270102-2"/);
+    assert.match(page, /rel="shortcut icon" href="\/favicon\.ico\?v=20270102-2"/);
     assert.match(page, /rel="apple-touch-icon" href="\/assets\/broadwaypixels\.png/);
   });
 });
